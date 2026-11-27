@@ -383,11 +383,11 @@ a.idx{text-decoration:none}
 .hs-l{font-size:.74rem;color:#7fd3df;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;font-weight:600}
 .hs-s{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:2px}
 .hs-note{grid-column:1/-1;font-size:.72rem;color:rgba(255,255,255,.45);margin-top:12px}
-.hcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:24px;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.sigcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:24px;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .hc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .hc-l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
-.hcard .pill{background:rgba(255,255,255,.12);color:#fff}
-.hcard .pill.r{background:rgba(240,122,111,.22)}.hcard .pill.a{background:rgba(227,169,78,.22)}.hcard .pill.g{background:rgba(92,195,145,.22)}.hcard .pill.b{background:rgba(121,169,222,.22)}
+.sigcard .pill{background:rgba(255,255,255,.12);color:#fff}
+.sigcard .pill.r{background:rgba(240,122,111,.22)}.sigcard .pill.a{background:rgba(227,169,78,.22)}.sigcard .pill.g{background:rgba(92,195,145,.22)}.sigcard .pill.b{background:rgba(121,169,222,.22)}
 .hc-verb{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:16px 0 14px;color:#fff}
 .hc-verb.g{color:#7fe0b0}.hc-verb.a{color:#f3c27a}.hc-verb.r{color:#ff9f95}.hc-verb.b{color:#a9cdf2}
 .hc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -398,8 +398,25 @@ a.idx{text-decoration:none}
 .hc-why{font-size:.8rem;color:rgba(255,255,255,.6);margin:14px 0 0;line-height:1.45}
 .hc-link{display:inline-block;margin-top:14px;font-size:.84rem;color:#7fd3df;text-decoration:none;font-weight:600}.hc-link:hover{color:#fff}
 @media (max-width:900px){.herogrid{grid-template-columns:1fr;gap:28px;padding-block:24px 44px}.hstats{max-width:none}}
-@media (max-width:900px){.herotext{display:contents}.herogrid>*,.herotext>*{min-width:0}.herotext .eyebrow{order:1}.htitle{order:2}.hsub{order:3}.hcard{order:4}.hcta{order:5;margin-top:4px}.hstats{order:6;margin-top:6px}.htitle{margin:0!important}.herogrid{gap:18px}}
-@media (max-width:520px){.hs-s{font-size:.7rem}.hs-l{font-size:.66rem}.htitle{font-size:2.3rem!important}.hcta .btn{flex:1 1 auto;justify-content:center}.hcta .btn.ghost{display:none}.hs-v{font-size:1.35rem}.hs+.hs{padding-left:12px}.hcard{padding:20px}}
+@media (max-width:900px){.herotext{display:contents}.herogrid>*,.herotext>*{min-width:0}.herotext .eyebrow{order:1}.htitle{order:2}.hsub{order:3}.sigcard{order:4}.hcta{order:5;margin-top:4px}.hstats{order:6;margin-top:6px}.htitle{margin:0!important}.herogrid{gap:18px}}
+@media (max-width:520px){.hs-s{font-size:.7rem}.hs-l{font-size:.66rem}.htitle{font-size:2.3rem!important}.hcta .btn{flex:1 1 auto;justify-content:center}.hcta .btn.ghost{display:none}.hs-v{font-size:1.35rem}.hs+.hs{padding-left:12px}.sigcard{padding:20px}}
+
+/* Mi cartera */
+.cxform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.cxform .seg2 button{padding:11px 8px}
+.btnp{font:600 .9rem var(--f);background:var(--navy);color:var(--bg);border:0;border-radius:3px;padding:13px 16px;cursor:pointer;width:100%}
+.btnp:hover{opacity:.9}
+.cxbar{position:relative;height:8px;background:var(--fill);border-radius:2px;margin:6px 0 4px}
+.cxbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px}
+.cxbar b{position:absolute;top:-4px;width:2px;height:16px;background:var(--teal)}
+@media (max-width:700px){.cxform{grid-template-columns:1fr 1fr}.cxform .cxbtn{grid-column:1/-1}}
+
+/* Selector de índice */
+.sp-only{display:none!important}
+body.idx-risews .sp-only{display:flex!important}
+body.idx-risews .nq-only{display:none!important}
+.idx[data-idx]{cursor:pointer}
+.sp-note{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -410,9 +427,9 @@ a.idx{text-decoration:none}
     <div class="brandbar">
       <a class="brand" href="#hoy" aria-label="RAGUE INDEXES, inicio" id="brandLogo"></a>
       <div class="idxsel" role="group" aria-label="Índice">
-        <button class="idx" aria-pressed="true" type="button">RINEWS <i>Nasdaq-100</i></button>
+        <button class="idx" aria-pressed="true" type="button" data-idx="rinews">RINEWS <i>Nasdaq-100</i></button>
         <button class="idx" disabled type="button" title="No superó la prueba nº 22 v2">RIEEWS <i>EURO STOXX 50 · no supera</i></button>
-        <button class="idx" disabled type="button" title="Superó la prueba nº 23; 6 meses de registro en vivo">RISEWS <i>S&amp;P 500 · en vivo</i></button>
+        <button class="idx" aria-pressed="false" type="button" data-idx="risews">RISEWS <i>S&amp;P 500</i></button>
       </div>
     </div>
     <div class="herogrid">
@@ -423,13 +440,13 @@ a.idx{text-decoration:none}
         <div class="hcta"><a class="btn pri" href="#hoy" id="ctaHoy">Ver la señal de hoy</a><a class="btn sec" href="#simulador">Simular con tu capital</a><a class="btn ghost" href="#ayuda">Cómo funciona</a></div>
         <div class="hstats" id="heroStats" aria-label="Resultados fuera de muestra"></div>
       </div>
-      <aside class="hcard" id="heroCard" aria-live="polite"><div class="hc-l">Señal de hoy</div><div class="hc-v">…</div></aside>
+      <aside class="sigcard" id="heroCard" aria-live="polite"><div class="hc-l">Señal de hoy</div><div class="hc-v">…</div></aside>
     </div>
   </div></div>
 </header>
 
 <nav class="nav gut" aria-label="Secciones"><div class="wrap navin">
-  <div class="seg" id="nav"><a href="#hoy">Hoy</a><a href="#simulador">Simulador</a><a href="#metricas">Métricas</a><a href="#mercados">Mercados</a><a href="#noticias">Noticias</a><a href="#validacion">Validación</a><a href="#ayuda">Ayuda</a><a href="#faq">FAQ</a></div>
+  <div class="seg" id="nav"><a href="#hoy">Hoy</a><a href="#cartera">Mi cartera</a><a href="#simulador">Simulador</a><a href="#metricas">Métricas</a><a href="#mercados">Mercados</a><a href="#noticias">Noticias</a><a href="#validacion">Validación</a><a href="#ayuda">Ayuda</a><a href="#faq">FAQ</a></div>
   <div class="stamp" id="stamp"></div>
 </div></nav>
 
@@ -437,30 +454,32 @@ a.idx{text-decoration:none}
   <a href="#hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/></svg>Hoy</a>
   <a href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-6 4 3 7-9"/><path d="M14 7h5v5"/></svg>Simulador</a>
   <a href="#metricas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Métricas</a>
-  <a href="#noticias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Noticias</a>
+  <a href="#cartera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 6V4H8v2M3 12h18"/></svg>Cartera</a>
   <button type="button" id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Más</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-label="Más secciones"><div class="pan"><div class="grab"></div>
-  <a href="#mercados">Otros mercados <span>›</span></a><a href="#validacion">Validación <span>›</span></a><a href="#ayuda">Ayuda: cómo funciona <span>›</span></a><a href="#legal">Aviso legal y privacidad <span>›</span></a><a href="#faq">Preguntas frecuentes <span>›</span></a>
+  <a href="#noticias">Noticias <span>›</span></a><a href="#mercados">Otros mercados <span>›</span></a><a href="#validacion">Validación <span>›</span></a><a href="#ayuda">Ayuda: cómo funciona <span>›</span></a><a href="#legal">Aviso legal y privacidad <span>›</span></a><a href="#faq">Preguntas frecuentes <span>›</span></a>
 </div></div>
 
 <main class="gut"><div class="wrap">
+<div class="callout b small sp-note" id="idxNote" hidden>Estás viendo <b>RISEWS (S&amp;P 500)</b>: su señal diaria está en «Hoy». Esta sección corresponde a RINEWS (Nasdaq-100). <a href="#hoy">Volver a la señal de RISEWS</a> · <a href="#" data-idx-switch="rinews">Ver RINEWS</a></div>
 
 <!-- ================= HOY ================= -->
 <section class="view" id="v-hoy">
-  <div class="signal">
+  <div class="sp-only stack" id="risewsHoy"></div>
+  <div class="nq-only signal">
     <div class="card stack" id="actionCard"><p class="muted">Cargando…</p></div>
     <div class="card gauge" id="gauge"></div>
   </div>
 
-  <div class="card stack">
+  <div class="nq-only card stack">
     <div class="row" style="justify-content:space-between"><h3>Los 2 ETF para seguir las señales de RINEWS</h3><span class="note">Datos de justETF a 26/11/2026</span></div>
     <div class="grid2" id="etfs"></div>
     <div class="alloc" id="allocBar" aria-label="Reparto de hoy"></div>
     <div class="legend" id="allocLeg"></div>
   </div>
 
-  <div class="card stack">
+  <div class="nq-only card stack">
     <div class="row" style="justify-content:space-between"><h3>Tu plan para la próxima sesión</h3><span class="note" id="planWhen"></span></div>
     <div class="grid3" style="gap:12px">
       <div class="field"><label for="cap">Tu capital (€)</label><input class="amt num" id="cap" type="text" inputmode="numeric" min="1000" step="1000" value="100000"></div>
@@ -473,7 +492,7 @@ a.idx{text-decoration:none}
     <div class="steps2" id="planSteps"></div>
   </div>
 
-  <div class="card stack" id="levCard">
+  <div class="nq-only card stack" id="levCard">
     <h3>Apalancamiento: qué es y cómo jugarlo con 2 ETF</h3>
     <p class="small"><b>Apalancarse es invertir más del 100 % de tu capital.</b> Con 100.000 € y una exposición del 125 %, tu cartera se mueve como si tuvieras 125.000 € en el índice: si el índice sube un 1 %, ganas un 1,25 %; si cae un 1 %, pierdes un 1,25 %. Las ganancias y las pérdidas se amplían por igual.</p>
     <p class="small">No hace falta pedir un préstamo ni operar con derivados. Basta combinar <b>dos ETF</b>: uno normal (1x), que sigue al índice uno a uno, y uno apalancado (2x), que busca moverse el doble que el índice <b>cada día</b>.</p>
@@ -544,13 +563,13 @@ a.idx{text-decoration:none}
       <div class="stack small"><b>EURO STOXX 50 · RIEEWS <span class="pill r">No supera</span></b>
         <span>1x: iShares Core EURO STOXX 50 UCITS (Acc)<br><span class="note">IE00B53L3W79</span></span>
         <span>2x: Amundi EURO STOXX 50 Daily (2x) Leveraged UCITS (Acc)<br><span class="note">FR0010468983</span></span></div>
-      <div class="stack small"><b>S&amp;P 500 · RISEWS <span class="pill b">Registro en vivo</span></b>
+      <div class="stack small"><b>S&amp;P 500 · RISEWS <span class="pill g">Activo</span></b>
         <span>1x: iShares Core S&amp;P 500 UCITS (Acc)<br><span class="note">SXR8 (Xetra) · ISIN pendiente de confirmar</span></span>
         <span>2x: Xtrackers S&amp;P 500 2x Leveraged Daily Swap UCITS 1C<br><span class="note">DBPG (Xetra) · ISIN pendiente de confirmar</span></span></div>
     </div>
   </div>
 
-  <div class="stack">
+  <div class="nq-only stack">
     <h3>Cómo leer las señales</h3>
     <div class="rules2">
       <div class="r2"><b><span class="dot" style="background:var(--green)"></span>Aumentar</b>RINEWS sube la exposición al menos 10 puntos: compra la diferencia en la apertura siguiente.</div>
@@ -560,11 +579,62 @@ a.idx{text-decoration:none}
     </div>
   </div>
 
-  <div class="card stack"><div class="label">Componentes de la señal de hoy</div><div class="comp" id="comps"></div></div>
-  <div class="grid3" id="hcards"></div>
-  <div class="card stack">
+  <div class="nq-only card stack"><div class="label">Componentes de la señal de hoy</div><div class="comp" id="comps"></div></div>
+  <div class="nq-only grid3" id="hcards"></div>
+  <div class="nq-only card stack">
     <div class="row" style="justify-content:space-between"><h3>Último año: exposición de RINEWS y Nasdaq-100</h3><div class="legend"><span><i style="background:var(--teal-soft);border:1px solid var(--teal)"></i>Exposición</span><span><i style="background:var(--ink)"></i>NDX</span></div></div>
     <div class="chart" id="yearChart"></div><p class="note">Pasa el dedo o el ratón por el gráfico para ver cada día.</p>
+  </div>
+</section>
+
+<!-- ================= MI CARTERA ================= -->
+<section class="view" id="v-cartera">
+  <div class="head"><h2>Mi cartera</h2><p>Registra tus compras y ventas de los dos ETF y la web te dice cuánto tienes invertido, si toca operar y cuándo hacer la siguiente entrada. Tus operaciones se guardan solo en este navegador: no se envían a ningún servidor.</p></div>
+  <div class="callout a small" id="cxWarn"><b>Importante: guarda una copia de tus operaciones.</b> Se conservan aunque cierres el navegador o apagues el ordenador, pero <b>se pierden</b> si borras los datos de navegación, si tu navegador está configurado para borrarlos al cerrarse, si usas una ventana privada o si entras desde otro dispositivo. Para no perderlas, pulsa <b>«Exportar copia»</b> después de cada operación y guarda el archivo; si algún día desaparecen, recupéralas con <b>«Importar»</b>. <span id="cxBackup"></span></div>
+
+  <div class="grid2">
+    <div class="card stack" id="cxNext"><p class="muted small">Añade tu capital y tu primera operación para ver el siguiente paso.</p></div>
+    <div class="card stack" id="cxPos"></div>
+  </div>
+
+  <div class="card stack">
+    <h3>Mi configuración</h3>
+    <div class="grid3" style="gap:12px">
+      <div class="field"><label for="cxCap">Capital destinado al Nasdaq (€)</label><input class="amt num" id="cxCap" type="text" inputmode="numeric" placeholder="100.000"></div>
+      <div class="field"><span class="lab">Forma de entrar</span><div class="seg2" id="cxStg"><button type="button" data-v="1" aria-pressed="false">De una vez</button><button type="button" data-v="3" aria-pressed="true">3 tramos</button><button type="button" data-v="5" aria-pressed="false">5 tramos</button></div></div>
+      <div class="field"><span class="lab">Separación entre tramos</span><div class="seg2" id="cxGap"><button type="button" data-v="1" aria-pressed="false">Cada sesión</button><button type="button" data-v="5" aria-pressed="true">Cada semana</button></div></div>
+    </div>
+    <div class="field" style="max-width:520px"><span class="lab">Apalancamiento</span><div class="seg2" id="cxLev"><button type="button" data-v="1.25" aria-pressed="true">Permitido (hasta 125 %)</button><button type="button" data-v="1" aria-pressed="false">Sin apalancar (máx. 100 %)</button></div></div>
+  </div>
+
+  <div class="card stack">
+    <h3>Registrar una operación</h3>
+    <form id="cxForm" class="cxform" autocomplete="off">
+      <div class="field"><label for="cxDate">Fecha</label><input id="cxDate" type="date" required></div>
+      <div class="field"><span class="lab">Tipo</span><div class="seg2" id="cxSide"><button type="button" data-v="buy" aria-pressed="true">Compra</button><button type="button" data-v="sell" aria-pressed="false">Venta</button></div></div>
+      <div class="field"><label for="cxEtf">ETF</label><select id="cxEtf"><option value="1x">ETF 1x · SXRV</option><option value="2x">ETF 2x · L8I7</option></select></div>
+      <div class="field"><label for="cxQty">Participaciones</label><input id="cxQty" type="text" inputmode="decimal" placeholder="35" required></div>
+      <div class="field"><label for="cxPx">Precio por participación (€)</label><input id="cxPx" type="text" inputmode="decimal" placeholder="1.050,25" required></div>
+      <div class="field"><label for="cxFee">Comisión (€, opcional)</label><input id="cxFee" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field cxbtn"><span class="lab">&nbsp;</span><button class="btnp" type="submit">Añadir operación</button></div>
+    </form>
+    <p class="note" id="cxFormNote"></p>
+  </div>
+
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Mis operaciones</h3>
+      <div class="row" style="gap:8px"><button class="more" type="button" id="cxExport">Exportar copia</button><label class="more" style="cursor:pointer">Importar<input type="file" id="cxImport" accept="application/json,.json" hidden></label><button class="more" type="button" id="cxClear">Borrar todo</button></div></div>
+    <div class="tw" style="box-shadow:none"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>ETF</th><th>Participaciones</th><th>Precio</th><th>Importe</th><th>Comisión</th><th></th></tr></thead><tbody id="cxBody"></tbody></table></div>
+    <p class="note">Se guardan en este navegador aunque lo cierres. Se pierden si borras los datos del navegador, usas una ventana privada o entras desde otro dispositivo: usa «Exportar copia» para guardar un archivo y «Importar» para recuperarlo.</p>
+  </div>
+
+  <div class="card stack small">
+    <h3>Precios de hoy para valorar la cartera</h3>
+    <div class="grid2" style="gap:12px">
+      <div class="field"><label for="cxP1">ETF 1x · SXRV (€)</label><input id="cxP1" type="text" inputmode="decimal"></div>
+      <div class="field"><label for="cxP2">ETF 2x · L8I7 (€)</label><input id="cxP2" type="text" inputmode="decimal"></div>
+    </div>
+    <p class="note" id="cxPxNote"></p>
   </div>
 </section>
 
@@ -645,7 +715,7 @@ a.idx{text-decoration:none}
   <div class="head"><h2>Otros mercados</h2><p>La misma fórmula, sin ajustar, aplicada a otros índices para comprobar si funciona fuera del Nasdaq.</p></div>
   <div class="grid2">
     <div class="card stack"><div class="row"><span class="pill r">No supera</span><h3>RIEEWS · EURO STOXX 50</h3></div><p class="small">Rague Index Eurostoxx Early Warning System. Versión europea completa (prueba nº 22 v2): decisión al cierre europeo (17:30), datos del BCE, euro, materias primas, activos refugio y bancos europeos. Reduce la caída máxima (−29,6 % frente a −37,6 %), pero su Sharpe es peor (0,45 frente a 0,57) y rinde menos (7,4 % frente a 9,9 % anual). No supera el criterio: queda en investigación.</p><p class="note">ETF previstos: iShares Core EURO STOXX 50 UCITS ETF (Acc), ISIN IE00B53L3W79 (1x) · Amundi EURO STOXX 50 Daily (2x) Leveraged UCITS ETF Acc, ISIN FR0010468983 (2x).</p></div>
-    <div class="card stack"><div class="row"><span class="pill b">Registro en vivo</span><h3>RISEWS · S&amp;P 500</h3></div><p class="small">Rague Index S&amp;P Early Warning System. La versión con el modelo del Nasdaq reducía la caída máxima, pero no mejoraba el Sharpe (prueba nº 20). La versión 2 (prueba nº 23) adapta el modelo a un índice amplio: volatilidad objetivo propia, materias primas y activos refugio, rotación entre sectores y noticias macro de EE. UU. Resultado: 11,5 % frente a 13,3 % anual, caída máxima −19,1 % frente a −32,0 % y Sharpe 0,76 frente a 0,75. Supera el criterio por la mínima; como el periodo ya se había visto en la prueba nº 20, se publicará solo tras 6 meses de registro en vivo.</p><div id="risewsLive"></div></div>
+    <div class="card stack"><div class="row"><span class="pill g">Activo</span><h3>RISEWS · S&amp;P 500</h3></div><p class="small">Rague Index S&amp;P Early Warning System. La versión con el modelo del Nasdaq reducía la caída máxima, pero no mejoraba el Sharpe (prueba nº 20). La versión 2 (prueba nº 23) adapta el modelo a un índice amplio: volatilidad objetivo propia, materias primas y activos refugio, rotación entre sectores y noticias macro de EE. UU. Resultado: 11,5 % frente a 13,3 % anual, caída máxima −19,1 % frente a −32,0 % y Sharpe 0,76 frente a 0,75. Supera el criterio por la mínima. Activado por decisión del autor el 27-11-2026, antes de completar los 6 meses de registro en vivo previstos (el periodo ya se había visto en la prueba nº 20); su señal se sigue registrando cada día. Consulta la señal en «Hoy» eligiendo RISEWS arriba.</p><div id="risewsLive"></div></div>
   </div>
   <div class="callout" id="mktNote"></div>
   <div class="tw" id="mktTable"></div>
@@ -765,7 +835,7 @@ a.idx{text-decoration:none}
 
   <div class="card stack small">
     <h3>3. Privacidad</h3>
-    <p><b>Este sitio no recoge datos personales:</b> no tiene formularios, registro, cookies ni publicidad. Para saber cuántas visitas recibe usa <b>Cloudflare Web Analytics</b> (Cloudflare, Inc.), un servicio de estadísticas que según su proveedor no usa cookies, no guarda nada en tu dispositivo ni identifica a los visitantes: registra de forma agregada la página visitada, el país, el tipo de navegador y la web de procedencia. Los importes que escribes en el plan, la calculadora o el simulador se procesan solo en tu navegador y no se envían a ningún servidor.</p>
+    <p><b>Este sitio no recoge datos personales:</b> no tiene formularios, registro, cookies ni publicidad. Para saber cuántas visitas recibe usa <b>Cloudflare Web Analytics</b> (Cloudflare, Inc.), un servicio de estadísticas que según su proveedor no usa cookies, no guarda nada en tu dispositivo ni identifica a los visitantes: registra de forma agregada la página visitada, el país, el tipo de navegador y la web de procedencia. Los importes que escribes en el plan, la calculadora o el simulador se procesan solo en tu navegador y no se envían a ningún servidor. Las operaciones que registras en «Mi cartera» se guardan solo en tu navegador (almacenamiento local, a petición tuya) y no se envían a ningún servidor; puedes borrarlas en cualquier momento con «Borrar todo».</p>
     <p><b>Alojamiento.</b> El sitio se sirve desde GitHub Pages (GitHub, Inc.). Como cualquier servidor web, GitHub puede registrar tu dirección IP por motivos técnicos y de seguridad, conforme a su propia declaración de privacidad.</p>
     <p><b>Contacto por correo.</b> Si escribes a <a href="mailto:jragueton@gmail.com">jragueton@gmail.com</a>, tus datos se usarán solo para responderte y se conservarán el tiempo necesario para ello. Responsable: el titular indicado en el punto 1. Base jurídica: tu consentimiento al escribir (art. 6.1.a del Reglamento (UE) 2016/679, RGPD).</p>
     <p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al mismo correo, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Normativa: RGPD y Ley Orgánica 3/2018 (LOPDGDD).</p>
@@ -827,7 +897,7 @@ let S,R,cur="rague";const charts=[];
 
 /* ---------- navegación ---------- */
 $("#brandLogo").innerHTML=LOGO;
-const VIEWS=["hoy","simulador","metricas","mercados","noticias","validacion","ayuda","faq","legal"];
+const VIEWS=["hoy","cartera","simulador","metricas","mercados","noticias","validacion","ayuda","faq","legal"];
 function route(){const h=(location.hash||"#hoy").slice(1),v=VIEWS.includes(h)?h:"hoy";
   VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
   document.querySelectorAll("#nav a,.tabbar a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
@@ -878,7 +948,7 @@ function lineChart(el,o){
 Promise.all([fetch("summary.json").then(r=>r.json()),fetch("series.json").then(r=>r.json())]).then(([s,ser])=>{
   S=s;R=ser.rows.map(r=>Object.fromEntries(ser.cols.map((c,i)=>[c,r[i]])));
   $("#stamp").textContent="Señal del cierre del "+fdate(S.current.t.slice(0,10));
-  route();renderHoy();initPlan();initCalc();initSim();renderMet();renderMkts();renderRisews();renderNews();renderVal("dd");renderAyuda();renderFaq();
+  route();renderHoy();applyIdx();initCartera();initPlan();initCalc();initSim();renderMet();renderMkts();renderRisews();renderNews();renderVal("dd");renderAyuda();renderFaq();
 }).catch(e=>{$("#actionCard").innerHTML='<p class="muted">No se pudieron cargar los datos: '+esc(e.message)+'</p>'});
 
 function seg(id,cb){document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v);}));}
@@ -1167,6 +1237,114 @@ function lvRender(){const cap=Math.max(0,val("lvCap")||0),E=+$("#lvE").value/100
   $("#lvOut").innerHTML=`<span>ETF 1x</span><span>${eur(cap*w1)} (${pct(w1,0)})</span><span>ETF 2x</span><span>${eur(cap*w2)} (${pct(w2,0)})</span><span>Liquidez</span><span>${eur(cap*cash)} (${pct(cash,0)})</span><span>Exposición total</span><span>${eur(cap*E)}</span>`;
   $("#lvMove").innerHTML=`Si el índice sube un 1 % en el día, la cartera gana unos ${eur(cap*E*0.01)}; si cae un 1 %, pierde unos ${eur(cap*E*0.01)}.`;}
 document.addEventListener("DOMContentLoaded",()=>{if($("#lvE")){$("#lvE").addEventListener("input",lvRender);$("#lvCap").addEventListener("input",lvRender);lvRender();}});
+
+/* ================= MI CARTERA (se guarda solo en este navegador) ================= */
+const CX_KEY="rague_cartera_v1";
+let CX={cfg:{cap:0,stg:3,gap:5,lev:1.25},ops:[],px:{},lastExport:null,changed:false};
+function cxLoad(){try{const j=JSON.parse(localStorage.getItem(CX_KEY)||"null");if(j&&j.ops)CX={cfg:{...CX.cfg,...(j.cfg||{})},ops:j.ops,px:j.px||{},lastExport:j.lastExport||null,changed:!!j.changed};}catch(e){}}
+function cxSave(){try{localStorage.setItem(CX_KEY,JSON.stringify(CX));}catch(e){}}
+const cxNum=v=>{const s=String(v??"").trim().replace(/\s/g,"");if(!s)return 0;const t=s.includes(",")?s.replace(/\./g,"").replace(",","."):(/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,""):s);return parseFloat(t)||0;};
+const NF2=x=>NF(x,2);
+function cxDateAdd(d,n){const x=new Date(d+"T12:00:00Z");let k=0;while(k<n){x.setUTCDate(x.getUTCDate()+1);const w=x.getUTCDay();if(w!==0&&w!==6)k++;}return x.toISOString().slice(0,10);}
+function cxSessions(a,b){if(b<=a)return 0;let k=0,d=a;while(d<b&&k<400){d=cxDateAdd(d,1);k++;}return k;}
+function cxPrice(k){const o=CX.px[k];if(o)return o;const e=(S.etf_prices||{})[k];if(e&&e.close)return e.close;const l=CX.ops.filter(x=>x.etf===k).slice(-1)[0];return l?l.px:0;}
+function cxState(){let q={"1x":0,"2x":0},cash=CX.cfg.cap,fees=0;
+  CX.ops.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(o=>{const amt=o.qty*o.px;if(o.side==="buy"){q[o.etf]+=o.qty;cash-=amt+o.fee;}else{q[o.etf]-=o.qty;cash+=amt-o.fee;}fees+=o.fee;});
+  const p1=cxPrice("1x"),p2=cxPrice("2x"),v1=q["1x"]*p1,v2=q["2x"]*p2,tot=cash+v1+v2;
+  return{q,cash,fees,p1,p2,v1,v2,tot,E:tot>0?(v1+2*v2)/tot:0};}
+function cxOrders(st,Et){const sp=split(Et),d1=sp.w1*st.tot-st.v1,d2=sp.w2*st.tot-st.v2;
+  const L=[];const add=(k,d,p,tk)=>{if(Math.abs(d)<50)return;if(!p){L.push({k,side:d>0?"buy":"sell",n:null,eur:Math.abs(d),tk});return;}const n=Math.floor(Math.abs(d)/p);if(n<1)return;L.push({k,side:d>0?"buy":"sell",n,eur:n*p,tk});};
+  add("2x",d2,st.p2,ETF[1].tk);add("1x",d1,st.p1,ETF[0].tk);return L.sort((a,b)=>(a.side==="sell"?0:1)-(b.side==="sell"?0:1));}
+function cxNext(){const st=cxState(),c=S.current,T=Math.min(c.exposure,CX.cfg.lev),today=String(c.t).slice(0,10),nextS=cxDateAdd(today,1);
+  const buys=[...new Set(CX.ops.filter(o=>o.side==="buy").map(o=>o.date))].sort(),last=CX.ops.map(o=>o.date).sort().slice(-1)[0];
+  const N=+CX.cfg.stg,gap=+CX.cfg.gap,done=Math.min(N,buys.length),gapE=T-st.E;
+  let r={verb:"Mantener",cl:"b",when:null,orders:[],why:""};
+  if(!(CX.cfg.cap>0)){r.why="Indica primero el capital que destinas al Nasdaq.";r.verb="Configura tu capital";return{r,st,T};}
+  if(st.E>T+0.0999){r={verb:"Reducir",cl:"a",when:nextS,orders:cxOrders(st,T),why:`Tienes un ${pct(st.E,0)} invertido y RINEWS recomienda un ${pct(T,0)}: la diferencia supera los 10 puntos.`};}
+  else if(gapE>0.01&&done<N){const rem=N-done,Et=st.E+gapE/rem,due=done===0?nextS:(cxDateAdd(buys[buys.length-1],gap)>nextS?cxDateAdd(buys[buys.length-1],gap):nextS);
+    r={verb:done===0?"Primera entrada":`Tramo ${done+1} de ${N}`,cl:"g",when:due,orders:cxOrders(st,Et),why:`Entrada escalonada: llevas ${done} de ${N} tramos. Te faltan ${NF(gapE*100,0)} puntos para el ${pct(T,0)} que recomienda hoy RINEWS; este tramo te deja en el ${pct(Et,0)}. Si la señal cambia antes, el importe se recalcula solo.`};
+    if(due>nextS){r.verb=`Próximo tramo (${done+1} de ${N})`;r.cl="b";}}
+  else if(Math.abs(gapE)>=0.0999){r={verb:"Aumentar",cl:"g",when:nextS,orders:cxOrders(st,T),why:`Tienes un ${pct(st.E,0)} invertido y RINEWS recomienda un ${pct(T,0)}: la diferencia supera los 10 puntos.`};}
+  else{const w2=st.tot>0?st.v2/st.tot:0,dw=Math.abs(w2-split(T).w2);
+    if(st.q["2x"]>0&&dw>0.02&&last&&cxSessions(last,today)>=21)r={verb:"Reajustar el 2x",cl:"a",when:nextS,orders:cxOrders(st,T),why:`El peso del ETF 2x (${pct(w2,0)}) se ha desviado más de 2 puntos de su objetivo (${pct(split(T).w2,0)}) y hace más de un mes de tu última operación.`};
+    else r={verb:"Mantener",cl:"b",when:null,orders:[],why:`Tu exposición (${pct(st.E,0)}) está a menos de 10 puntos del ${pct(T,0)} que recomienda RINEWS: no hace falta operar. La web lo revisa cada día tras el cierre de Nueva York.`};}
+  return{r,st,T};}
+function renderCartera(){if(!S)return;const {r,st,T}=cxNext();
+  const ord=r.orders.length?`<div class="steps2">${r.orders.map((o,i)=>`<div class="st2"><span class="k">${i+1}</span><span><b>${o.side==="buy"?"Comprar":"Vender"} ${o.n==null?"unos "+eur(o.eur)+" de":NF(o.n)+" participaciones de"} ${o.tk}</b><br><span class="note">ETF ${o.k} · ${o.n==null?"escribe abajo el precio actual del ETF para calcular las participaciones":"unos "+eur(o.eur)+" al precio de hoy"}</span></span><span class="amt ${o.side==="buy"?"up":"dn"}">${o.side==="buy"?"+":"−"}${eur(o.eur)}</span></div>`).join("")}</div>`:"";
+  $("#cxNext").innerHTML=`<div class="label">Siguiente paso</div><div class="verb ${r.cl}" style="font-size:2.2rem">${esc(r.verb)}</div>
+    ${r.when?`<p><b>Cuándo:</b> ${r.when>cxDateAdd(String(S.current.t).slice(0,10),1)?"a partir de la":"en la"} apertura del ${fdate(r.when)}${r.when>cxDateAdd(String(S.current.t).slice(0,10),1)?"":" (próxima sesión)"}.</p>`:""}
+    <p class="small">${r.why}</p>${ord}<p class="note">Señal del cierre del ${fdate(String(S.current.t).slice(0,10))}. Opera en la apertura con órdenes limitadas y, después, registra aquí lo que hayas comprado o vendido.</p>`;
+  const pl=st.tot-CX.cfg.cap;
+  $("#cxPos").innerHTML=`<div class="label">Mi situación hoy</div>
+    <div class="row" style="gap:28px;align-items:flex-end"><div><div class="bigpc">${pct(st.E,0)}</div><div class="note">exposición actual</div></div><div><div class="bigpc" style="color:var(--teal)">${pct(T,0)}</div><div class="note">recomendada hoy</div></div></div>
+    <div class="cxbar" aria-hidden="true"><i style="width:${Math.min(100,st.E/1.25*100)}%"></i><b style="left:${Math.min(100,T/1.25*100)}%"></b></div>
+    <div class="kv"><span>ETF 1x · ${ETF[0].tk}</span><span>${NF(st.q["1x"],st.q["1x"]%1?2:0)} part. · ${eur(st.v1)}</span><span>ETF 2x · ${ETF[1].tk}</span><span>${NF(st.q["2x"],st.q["2x"]%1?2:0)} part. · ${eur(st.v2)}</span><span>Liquidez</span><span>${eur(st.cash)}</span><span>Valor total</span><span>${eur(st.tot)}</span><span>Resultado</span><span class="${pl>=0?"up":"dn"}">${pl>=0?"+":"−"}${eur(Math.abs(pl))} (${CX.cfg.cap?spct(pl/CX.cfg.cap):"—"})</span></div>`;
+  const rows=CX.ops.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  $("#cxBody").innerHTML=rows.length?rows.map(o=>`<tr><td>${fdate(o.date)}</td><td class="${o.side==="buy"?"g":"r"}">${o.side==="buy"?"Compra":"Venta"}</td><td>${o.etf} · ${o.etf==="1x"?ETF[0].tk:ETF[1].tk}</td><td>${NF(o.qty,o.qty%1?2:0)}</td><td>${NF2(o.px)} €</td><td>${eur(o.qty*o.px)}</td><td>${o.fee?NF2(o.fee)+" €":"—"}</td><td><button class="more" type="button" data-del="${o.id}" aria-label="Borrar operación">Borrar</button></td></tr>`).join(""):`<tr><td colspan="8" class="muted" style="text-align:left">Todavía no hay operaciones.</td></tr>`;
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{CX.ops=CX.ops.filter(o=>o.id!==b.dataset.del);CX.changed=true;cxSave();renderCartera();});
+  const bk=$("#cxBackup");if(bk)bk.innerHTML=CX.ops.length?(CX.lastExport?`Última copia exportada: <b>${fdate(CX.lastExport.slice(0,10))}</b>.`:"<b>Todavía no has exportado ninguna copia.</b>")+(CX.changed?" Tienes cambios sin exportar.":""):"";
+  const e=S.etf_prices||{};$("#cxPxNote").textContent=(e["1x"]||e["2x"]?`Cierres descargados: ${["1x","2x"].filter(k=>e[k]).map(k=>`${e[k].ticker} ${NF2(e[k].close)} € (${fdate(e[k].date)})`).join(" · ")}. `:"Aún no hay cierres descargados de los ETF: se usa el precio de tu última operación. ")+"Puedes escribir el precio actual para afinar la valoración.";}
+function initCartera(){cxLoad();
+  const setSeg=(id,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v)===String(v)));
+  if(CX.cfg.cap)$("#cxCap").value=NF(CX.cfg.cap,0);setSeg("cxStg",CX.cfg.stg);setSeg("cxGap",CX.cfg.gap);setSeg("cxLev",CX.cfg.lev);
+  [["cxStg","stg"],["cxGap","gap"],["cxLev","lev"]].forEach(([id,k])=>document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{setSeg(id,b.dataset.v);CX.cfg[k]=+b.dataset.v;cxSave();renderCartera();})));
+  document.querySelectorAll("#cxSide button").forEach(b=>b.addEventListener("click",()=>setSeg("cxSide",b.dataset.v)));
+  $("#cxCap").addEventListener("change",()=>{CX.cfg.cap=cxNum($("#cxCap").value);$("#cxCap").value=CX.cfg.cap?NF(CX.cfg.cap,0):"";cxSave();renderCartera();});
+  ["1x","2x"].forEach((k,i)=>{const el=$(i?"#cxP2":"#cxP1");const e=(S.etf_prices||{})[k];el.value=CX.px[k]?NF2(CX.px[k]):(e&&e.close?NF2(e.close):"");
+    el.addEventListener("change",()=>{const v=cxNum(el.value);if(v>0)CX.px[k]=v;else delete CX.px[k];cxSave();renderCartera();});});
+  $("#cxDate").value=new Date().toISOString().slice(0,10);
+  $("#cxForm").addEventListener("submit",ev=>{ev.preventDefault();const side=document.querySelector('#cxSide [aria-pressed="true"]').dataset.v;
+    const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$("#cxDate").value,side,etf:$("#cxEtf").value,qty:cxNum($("#cxQty").value),px:cxNum($("#cxPx").value),fee:cxNum($("#cxFee").value)};
+    if(!o.date||!(o.qty>0)||!(o.px>0)){$("#cxFormNote").textContent="Revisa la fecha, las participaciones y el precio.";return;}
+    if(!(CX.cfg.cap>0)){$("#cxFormNote").textContent="Indica primero tu capital destinado al Nasdaq.";return;}
+    CX.ops.push(o);CX.changed=true;cxSave();$("#cxQty").value="";$("#cxPx").value="";$("#cxFee").value="";
+    $("#cxFormNote").textContent=`Guardada: ${side==="buy"?"compra":"venta"} de ${NF(o.qty,o.qty%1?2:0)} participaciones del ETF ${o.etf} a ${NF2(o.px)} €. Recuerda pulsar «Exportar copia» para no perderla.`;renderCartera();});
+  $("#cxExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({app:"RAGUE INDEXES",version:1,exported:new Date().toISOString(),cfg:CX.cfg,ops:CX.ops,px:CX.px},null,1)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`rague-cartera-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();CX.lastExport=new Date().toISOString();CX.changed=false;cxSave();renderCartera();});
+  $("#cxImport").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.ops))throw 0;
+    CX={cfg:{...CX.cfg,...(j.cfg||{})},ops:j.ops,px:j.px||{},lastExport:j.exported||CX.lastExport,changed:false};cxSave();initCarteraFields();renderCartera();$("#cxFormNote").textContent=`Importadas ${NF(j.ops.length)} operaciones.`;}catch(e){$("#cxFormNote").textContent="El archivo no es una copia válida de Mi cartera.";}ev.target.value="";});
+  $("#cxClear").addEventListener("click",()=>{if(!CX.ops.length)return;const b=$("#cxClear");if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Pulsa otra vez para borrar";setTimeout(()=>{b.dataset.ok="";b.textContent="Borrar todo";},4000);return;}
+    CX.ops=[];CX.changed=false;cxSave();b.dataset.ok="";b.textContent="Borrar todo";renderCartera();});
+  renderCartera();}
+function initCarteraFields(){$("#cxCap").value=CX.cfg.cap?NF(CX.cfg.cap,0):"";document.querySelectorAll("#cxStg button,#cxGap button,#cxLev button").forEach(b=>{const k=b.parentElement.id==="cxStg"?"stg":b.parentElement.id==="cxGap"?"gap":"lev";b.setAttribute("aria-pressed",String(+b.dataset.v===+CX.cfg[k]));});}
+
+/* ================= SELECTOR DE ÍNDICE: RINEWS / RISEWS ================= */
+let IDX="rinews";const HERO0={};
+function heroSave(){if(HERO0.t)return;HERO0.e=document.querySelector(".herotext .eyebrow").textContent;HERO0.t=$("#heroTitle").innerHTML;HERO0.s=$("#heroSub").textContent;}try{IDX=localStorage.getItem("rague_idx")==="risews"?"risews":"rinews";}catch(e){}
+const SP_ETF=[{k:"1x",tk:"SXR8",name:"iShares Core S&P 500 UCITS ETF (Acc)",isin:"pendiente de confirmar"},{k:"2x",tk:"DBPG",name:"Xtrackers S&P 500 2x Leveraged Daily Swap UCITS ETF 1C",isin:"pendiente de confirmar"}];
+function spRow(){return (S.markets||[]).find(m=>String(m.version).startsWith("RISEWS"));}
+function renderRisewsHero(){const r=S.risews,m=spRow();
+  document.querySelector(".herotext .eyebrow").textContent="RISEWS · Rague S&P 500 Early Warning System";
+  $("#heroTitle").innerHTML="Cuánto invertir hoy<br>en el <em>S&amp;P 500</em>";
+  $("#heroSub").textContent="La versión de RAGUE INDEXES para el S&P 500: volatilidad objetivo propia, materias primas, activos refugio y rotación entre sectores. Ajusta tu exposición entre el 30 % y el 125 %.";
+  if(r){const [lab,cl]=band(r.risews_index),sp=split(r.exposure),a=signalAction({exposure:r.exposure,exposure_prev:r.exposure_prev});
+    $("#heroCard").innerHTML=`<div class="hc-top"><span class="hc-l">RISEWS · próxima apertura</span><span class="pill ${cl}">${lab}</span></div><div class="hc-verb ${a.cl}">${a.verb}</div>
+      <div class="hc-row"><div><div class="hc-big">${pct(r.exposure,0)}</div><div class="hc-s">invertido</div></div><div><div class="hc-big">${Math.round(r.risews_index)}<small>/100</small></div><div class="hc-s">índice RISEWS</div></div></div>
+      <div class="hc-bar" aria-hidden="true"><i style="width:${Math.max(2,Math.min(100,r.risews_index))}%;background:${COL[cl]}"></i></div>
+      <div class="hc-split"><span><b>${pct(sp.w1,0)}</b> ${SP_ETF[0].tk}</span><span><b>${pct(sp.w2,0)}</b> ${SP_ETF[1].tk}</span><span><b>${pct(sp.cash,0)}</b> liquidez</span></div>
+      <p class="hc-why">Cierre del ${fdate(String(r.timestamp_decision).slice(0,10))} · ${NF(r.sessions_logged)} ${r.sessions_logged==1?"sesión":"sesiones"} en el registro en vivo.</p>`;}
+  else $("#heroCard").innerHTML=`<div class="hc-top"><span class="hc-l">RISEWS · próxima apertura</span></div><div class="hc-verb b" style="font-size:1.9rem">Primera señal esta noche</div><p class="hc-why">RISEWS anota su señal cada día tras el cierre de Nueva York. La primera aparecerá aquí después de la próxima actualización.</p>`;
+  if(m)$("#heroStats").innerHTML=[[pct(m.s.cagr),"rentabilidad anual",`S&P 500 ${pct(m.b.cagr)}`],[pct(m.s.max_dd),"caída máxima",`S&P 500 ${pct(m.b.max_dd)}`],[n2(m.s.sharpe),"ratio de Sharpe",`S&P 500 ${n2(m.b.sharpe)}`]]
+    .map(([v,l,s])=>`<div class="hs"><div class="hs-v">${v}</div><div class="hs-l">${l}</div><div class="hs-s">${s}</div></div>`).join("")+`<div class="hs-note">Validación fuera de muestra ${esc(m.period)} (prueba nº 23)</div>`;}
+function renderRisewsHoy(){const r=S.risews,m=spRow(),cap=Math.max(0,val("cap")||100000);
+  const notice=`<div class="callout a small"><b>Activado por decisión del autor el 27 de noviembre de 2026</b>, antes de completar los 6 meses de registro en vivo que preveía la prueba nº 23. Fuera de muestra (2011–2026) recortó la caída máxima del −32,0 % al −19,1 % con un Sharpe similar al del S&amp;P 500 (0,76 frente a 0,75) y 1,8 puntos menos de rentabilidad anual. Úsalo con más prudencia que RINEWS.</div>`;
+  if(!r){$("#risewsHoy").innerHTML=`<div class="card stack"><div class="label">Señal RISEWS</div><div class="verb b" style="font-size:2rem">Primera señal esta noche</div><p>RISEWS calcula su señal cada día tras el cierre de Nueva York. La primera se publicará después de la próxima actualización.</p></div>`+notice;return;}
+  const a=signalAction({exposure:r.exposure,exposure_prev:r.exposure_prev}),[lab,cl]=band(r.risews_index),sp=split(r.exposure);
+  $("#risewsHoy").innerHTML=`<div class="signal"><div class="card stack"><div class="label">Señal RISEWS para la apertura siguiente</div><div class="verb ${a.cl}">${a.verb}</div>
+    <div class="row"><span class="bigpc">${pct(r.exposure,0)}</span><span class="muted">invertido · ${pct(sp.cash,0)} en liquidez</span></div>
+    <p>${r.sessions_logged<=1?"Primera señal del registro en vivo.":a.verb==="Mantener"?"La exposición objetivo no cambia lo suficiente para operar (banda de 10 puntos).":`RISEWS pasa del ${pct(r.exposure_prev,0)} al ${pct(r.exposure,0)}.`}</p>
+    <div class="kv"><span>ETF 1x (${SP_ETF[0].tk})</span><span>${pct(sp.w1,0)} del capital</span><span>ETF 2x (${SP_ETF[1].tk})</span><span>${pct(sp.w2,0)} del capital</span><span>Liquidez</span><span>${pct(sp.cash,0)}</span><span>S&amp;P 500 al cierre</span><span>${NF(r.spx_close,2)}</span></div></div>
+    <div class="card stack"><div class="label">Índice RISEWS</div><div class="hc-big" style="font-size:3.2rem;color:var(--ink)">${Math.round(r.risews_index)}<small style="font-size:1rem;color:var(--muted)"> de 100</small></div><span class="pill ${cl}" style="align-self:flex-start">${lab}</span>
+    <p class="small">Misma escala que RINEWS: 0 = 30 % invertido, 74 = 100 %, 100 = 125 %. ${NF(r.sessions_logged)} ${r.sessions_logged==1?"sesión registrada":"sesiones registradas"} en vivo desde el ${fdate(String(r.first_logged).slice(0,10))}.</p></div></div>
+    <div class="card stack"><h3>Tu plan con ${eur(cap)}</h3><div class="boxes"><div class="box"><div class="v">${eur(cap*sp.w1)}</div><div class="l">ETF 1x · ${SP_ETF[0].tk}</div></div><div class="box"><div class="v">${eur(cap*sp.w2)}</div><div class="l">ETF 2x · ${SP_ETF[1].tk}</div></div><div class="box"><div class="v">${eur(cap*sp.cash)}</div><div class="l">Liquidez</div></div><div class="box"><div class="v">${pct(r.exposure,0)}</div><div class="l">Exposición total</div></div></div>
+    <p class="note">El capital se toma del campo «Tu capital» de RINEWS. ETF citados a título informativo: ${SP_ETF.map(e=>`${esc(e.name)} (${e.tk}, ISIN ${e.isin})`).join(" · ")}.</p></div>`+notice;}
+function applyIdx(){document.body.classList.toggle("idx-risews",IDX==="risews");
+  document.querySelectorAll(".idx[data-idx]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.idx===IDX)));
+  if(!S)return;heroSave();if(IDX!=="risews"&&window._wasSp){document.querySelector(".herotext .eyebrow").textContent=HERO0.e;$("#heroTitle").innerHTML=HERO0.t;$("#heroSub").textContent=HERO0.s;}
+  if(IDX==="risews"){renderRisewsHero();renderRisewsHoy();}else if(window._wasSp){const n=charts.length;renderHoy();charts.splice(n,charts.length-n);}window._wasSp=IDX==="risews";idxNote();}
+function idxNote(){const v=(location.hash||"#hoy").slice(1)||"hoy";const n=$("#idxNote");if(n)n.hidden=!(IDX==="risews"&&v!=="hoy");}
+document.addEventListener("click",e=>{const b=e.target.closest(".idx[data-idx],[data-idx-switch]");if(!b)return;e.preventDefault();IDX=b.dataset.idx||b.dataset.idxSwitch;try{localStorage.setItem("rague_idx",IDX);}catch(_){}applyIdx();if(b.dataset.idxSwitch)location.hash="#hoy";});
+addEventListener("hashchange",idxNote);
 </script>
 
 <script>fetch("/visitas.json").then(r=>r.ok?r.json():null).then(j=>{const e=document.getElementById("visitas");if(j&&e&&j.visits){e.textContent="Visitas: "+String(j.visits).replace(/\B(?=(\d{3})+(?!\d))/g,".");e.title="Visitas acumuladas desde el "+j.since+" (se actualiza cada noche)";}}).catch(()=>{});</script>

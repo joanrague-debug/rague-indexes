@@ -381,11 +381,11 @@ a.idx{text-decoration:none}
 .hs-l{font-size:.74rem;color:#7fd3df;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;font-weight:600}
 .hs-s{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:2px}
 .hs-note{grid-column:1/-1;font-size:.72rem;color:rgba(255,255,255,.45);margin-top:12px}
-.hcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:24px;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.sigcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:24px;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .hc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .hc-l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
-.hcard .pill{background:rgba(255,255,255,.12);color:#fff}
-.hcard .pill.r{background:rgba(240,122,111,.22)}.hcard .pill.a{background:rgba(227,169,78,.22)}.hcard .pill.g{background:rgba(92,195,145,.22)}.hcard .pill.b{background:rgba(121,169,222,.22)}
+.sigcard .pill{background:rgba(255,255,255,.12);color:#fff}
+.sigcard .pill.r{background:rgba(240,122,111,.22)}.sigcard .pill.a{background:rgba(227,169,78,.22)}.sigcard .pill.g{background:rgba(92,195,145,.22)}.sigcard .pill.b{background:rgba(121,169,222,.22)}
 .hc-verb{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:16px 0 14px;color:#fff}
 .hc-verb.g{color:#7fe0b0}.hc-verb.a{color:#f3c27a}.hc-verb.r{color:#ff9f95}.hc-verb.b{color:#a9cdf2}
 .hc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -396,8 +396,25 @@ a.idx{text-decoration:none}
 .hc-why{font-size:.8rem;color:rgba(255,255,255,.6);margin:14px 0 0;line-height:1.45}
 .hc-link{display:inline-block;margin-top:14px;font-size:.84rem;color:#7fd3df;text-decoration:none;font-weight:600}.hc-link:hover{color:#fff}
 @media (max-width:900px){.herogrid{grid-template-columns:1fr;gap:28px;padding-block:24px 44px}.hstats{max-width:none}}
-@media (max-width:900px){.herotext{display:contents}.herogrid>*,.herotext>*{min-width:0}.herotext .eyebrow{order:1}.htitle{order:2}.hsub{order:3}.hcard{order:4}.hcta{order:5;margin-top:4px}.hstats{order:6;margin-top:6px}.htitle{margin:0!important}.herogrid{gap:18px}}
-@media (max-width:520px){.hs-s{font-size:.7rem}.hs-l{font-size:.66rem}.htitle{font-size:2.3rem!important}.hcta .btn{flex:1 1 auto;justify-content:center}.hcta .btn.ghost{display:none}.hs-v{font-size:1.35rem}.hs+.hs{padding-left:12px}.hcard{padding:20px}}
+@media (max-width:900px){.herotext{display:contents}.herogrid>*,.herotext>*{min-width:0}.herotext .eyebrow{order:1}.htitle{order:2}.hsub{order:3}.sigcard{order:4}.hcta{order:5;margin-top:4px}.hstats{order:6;margin-top:6px}.htitle{margin:0!important}.herogrid{gap:18px}}
+@media (max-width:520px){.hs-s{font-size:.7rem}.hs-l{font-size:.66rem}.htitle{font-size:2.3rem!important}.hcta .btn{flex:1 1 auto;justify-content:center}.hcta .btn.ghost{display:none}.hs-v{font-size:1.35rem}.hs+.hs{padding-left:12px}.sigcard{padding:20px}}
+
+/* Mi cartera */
+.cxform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.cxform .seg2 button{padding:11px 8px}
+.btnp{font:600 .9rem var(--f);background:var(--navy);color:var(--bg);border:0;border-radius:3px;padding:13px 16px;cursor:pointer;width:100%}
+.btnp:hover{opacity:.9}
+.cxbar{position:relative;height:8px;background:var(--fill);border-radius:2px;margin:6px 0 4px}
+.cxbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px}
+.cxbar b{position:absolute;top:-4px;width:2px;height:16px;background:var(--teal)}
+@media (max-width:700px){.cxform{grid-template-columns:1fr 1fr}.cxform .cxbtn{grid-column:1/-1}}
+
+/* Selector de índice */
+.sp-only{display:none!important}
+body.idx-risews .sp-only{display:flex!important}
+body.idx-risews .nq-only{display:none!important}
+.idx[data-idx]{cursor:pointer}
+.sp-note{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -423,7 +440,7 @@ a.idx{text-decoration:none}
       <div class="stack small"><b>EURO STOXX 50 · RIEEWS <span class="pill r">No supera</span></b>
         <span>1x: iShares Core EURO STOXX 50 UCITS (Acc)<br><span class="note">IE00B53L3W79</span></span>
         <span>2x: Amundi EURO STOXX 50 Daily (2x) Leveraged UCITS (Acc)<br><span class="note">FR0010468983</span></span></div>
-      <div class="stack small"><b>S&amp;P 500 · RISEWS <span class="pill b">Registro en vivo</span></b>
+      <div class="stack small"><b>S&amp;P 500 · RISEWS <span class="pill g">Activo</span></b>
         <span>1x: iShares Core S&amp;P 500 UCITS (Acc)<br><span class="note">SXR8 (Xetra) · ISIN pendiente de confirmar</span></span>
         <span>2x: Xtrackers S&amp;P 500 2x Leveraged Daily Swap UCITS 1C<br><span class="note">DBPG (Xetra) · ISIN pendiente de confirmar</span></span></div>
     </div>
