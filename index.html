@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="RAGUE INDEXES: sistema cuantitativo de alerta temprana que calcula cada día qué parte del capital conviene tener invertida en el Nasdaq-100.">
+<meta name="theme-color" content="#081a33">
+<meta property="og:title" content="RAGUE INDEXES">
+<meta property="og:description" content="Sistema de alerta temprana para invertir en el Nasdaq-100.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ragueindexes.es/thumb.png">
+<meta name="copyright" content="© 2026 Rague. Todos los derechos reservados.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>RAGUE INDEXES</title>
+<style>
+/* Layout: cabecera con textura marina + navegación segmentada (escritorio) o barra inferior (móvil); vistas de tarjetas amplias */
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#14212e; --ink2:#3d4a57; --muted:#7b8794; --line:rgba(20,33,46,.09); --fill:#eef2f5;
+  --navy:#0a2342; --blue:#1f5c99; --blue-soft:rgba(31,92,153,.10); --teal:#1593a8; --teal-soft:rgba(21,147,168,.12);
+  --green:#2a9363; --green-soft:rgba(42,147,99,.12); --amber:#b8770f; --amber-soft:rgba(184,119,15,.13);
+  --red:#cf4a3f; --red-soft:rgba(207,74,63,.11); --grey-line:#a3adb7;
+  --sea1:#dbe7f2; --sea2:#c2d7ea; --sea3:#a6c4df; --sand:#eef3f8;
+  --shadow:0 1px 2px rgba(10,30,50,.04),0 10px 30px rgba(10,30,50,.06);
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#071019; --card:#111c27; --ink:#eef3f7; --ink2:#c9d3dc; --muted:#8a97a4; --line:rgba(255,255,255,.09); --fill:#1a2733;
+  --navy:#a9c9ec; --blue:#6aa8ea; --blue-soft:rgba(106,168,234,.15); --teal:#3fc7d9; --teal-soft:rgba(63,199,217,.15);
+  --green:#53c48d; --green-soft:rgba(83,196,141,.15); --amber:#f0aa48; --amber-soft:rgba(240,170,72,.15);
+  --red:#ff7a6e; --red-soft:rgba(255,122,110,.15); --grey-line:#5f6c79;
+  --sea1:#0b1d33; --sea2:#0f2a47; --sea3:#14365a; --sand:#091726; --shadow:0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#071019; --card:#111c27; --ink:#eef3f7; --ink2:#c9d3dc; --muted:#8a97a4; --line:rgba(255,255,255,.09); --fill:#1a2733;
+  --navy:#a9c9ec; --blue:#6aa8ea; --blue-soft:rgba(106,168,234,.15); --teal:#3fc7d9; --teal-soft:rgba(63,199,217,.15);
+  --green:#53c48d; --green-soft:rgba(83,196,141,.15); --amber:#f0aa48; --amber-soft:rgba(240,170,72,.15);
+  --red:#ff7a6e; --red-soft:rgba(255,122,110,.15); --grey-line:#5f6c79;
+  --sea1:#0b1d33; --sea2:#0f2a47; --sea3:#14365a; --sand:#091726; --shadow:0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sea1)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:.86rem}.note{font-size:.84rem;color:var(--muted)}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- cabecera marina ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sea1) 0%,var(--sand) 100%);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:drift 38s linear infinite}
+.waves svg.w2{animation-duration:56s;animation-direction:reverse;opacity:.7}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.waves svg{animation:none}.view{animation:none!important}}
+.brandbar{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding-block:18px 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px;flex:none}
+.brand .wm{font-weight:700;letter-spacing:.16em;font-size:1.02rem;color:var(--navy)}
+.brand .wm span{color:var(--teal)}
+.idxsel{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.idx{white-space:nowrap;flex:none;font:600 .78rem var(--f);border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.idx[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.idx[disabled]{opacity:.6;cursor:not-allowed}
+.idx i{font-style:normal;font-weight:500;font-size:.7rem;opacity:.85}
+.herotext{position:relative;z-index:2;padding-block:14px 92px;display:flex;flex-direction:column;gap:6px}
+.herotext .eyebrow{font:600 .74rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.herotext h1{font-size:clamp(1.9rem,5.4vw,3rem);font-weight:750;color:var(--navy);line-height:1.08}
+.herotext p{color:var(--ink2);max-width:62ch}
+
+/* ---------- navegación ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:12px;padding-block:9px}
+.seg{display:flex;gap:2px;background:var(--fill);padding:3px;border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg a{font-size:.86rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:7px 14px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+.seg a[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stamp{margin-left:auto;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.tabbar{display:none}
+.sheet{display:none}
+
+main{padding-block:26px 40px}
+.view{display:none;flex-direction:column;gap:22px;animation:fade .35s ease}
+.view.on{display:flex}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;flex-direction:column;gap:6px}
+.head h2{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:720}
+.head p{color:var(--muted);font-size:1.02rem;max-width:64ch}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:1.06rem;font-weight:650}
+.label{font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pill.g{background:var(--green-soft);color:var(--green)}.pill.a{background:var(--amber-soft);color:var(--amber)}.pill.r{background:var(--red-soft);color:var(--red)}.pill.b{background:var(--blue-soft);color:var(--blue)}.pill.t{background:var(--teal-soft);color:var(--teal)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.88rem}
+.kv>span:nth-child(odd){color:var(--muted)}
+.kv>span:nth-child(even){font-variant-numeric:tabular-nums;text-align:right;font-weight:550}
+.callout{border-radius:14px;padding:14px 16px;background:var(--fill);font-size:.93rem}
+.callout.b{background:var(--blue-soft)}.callout.a{background:var(--amber-soft)}.callout.t{background:var(--teal-soft)}
+.money{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:720;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* señal */
+.signal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px}
+.verb{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.verb.g{color:var(--green)}.verb.r{color:var(--red)}.verb.b{color:var(--blue)}.verb.a{color:var(--amber)}
+.bigpc{font-size:2.5rem;font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.gauge svg{width:210px;max-width:100%;height:auto}
+.alloc{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--fill)}
+.alloc div{height:100%;transition:width .6s ease}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+/* ETF */
+.etf{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.etf .tk{font:600 .78rem var(--mono);color:var(--muted)}
+.etf h4{margin:0;font-size:1rem;font-weight:650;letter-spacing:-.01em}
+.etf .w{font-size:1.8rem;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* controles */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .lab{font-size:.8rem;font-weight:500;color:var(--muted)}
+input,select{font:500 1rem var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:12px;padding:12px;width:100%;min-width:0}
+input.amt{font-size:1.45rem;font-weight:720;letter-spacing:-.02em}
+.seg2{display:flex;gap:2px;background:var(--fill);padding:3px;border-radius:12px}
+.seg2 button{flex:1;min-width:0;font:500 .84rem var(--f);border:0;background:transparent;color:var(--ink2);padding:9px 8px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg2 button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.box{background:var(--fill);border-radius:14px;padding:12px 14px}
+.box .v{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.box .l{font-size:.74rem;color:var(--muted)}
+.steps2{display:flex;flex-direction:column}
+.st2{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.st2:last-child{border-bottom:0}
+.st2 .k{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.st2 .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rules2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.r2{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:14px;font-size:.85rem;display:flex;flex-direction:column;gap:4px}
+.r2 b{font-size:.94rem}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.comp .nm{font-weight:520}.comp .vl{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.comp .ds{grid-column:1/-1;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px}
+.hcard .p{font-size:2rem;font-weight:720;letter-spacing:-.03em;line-height:1}
+
+/* simulador */
+.simgrid{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:18px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent;background:var(--fill);font-size:.9rem}
+.opt input{width:auto;margin-top:4px;accent-color:var(--blue)}
+.opt.on{border-color:var(--blue);background:var(--blue-soft)}
+.opt small{display:block;color:var(--muted);font-size:.77rem}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{border-radius:16px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
+.side.r{background:var(--blue-soft);box-shadow:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.chip{background:var(--card);box-shadow:var(--shadow);border-radius:14px;padding:12px 14px}
+.chip .v{font-size:1.08rem;font-weight:680;font-variant-numeric:tabular-nums}
+.chip .l{font-size:.73rem;color:var(--muted)}
+.tranches{display:flex;gap:6px;flex-wrap:wrap}
+.tranches button{font:600 .8rem var(--f);border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 11px;cursor:pointer}
+.tranches button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+
+/* gráficos interactivos */
+.chart{position:relative;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s;z-index:5}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .d{color:var(--muted);font-size:.72rem}
+
+/* tablas */
+.tw{overflow-x:auto;border-radius:16px;background:var(--card);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:10px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{font-size:.71rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+td.g,.up{color:var(--green)}td.r,.dn{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:500 .84rem var(--f);border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink2);padding:8px 13px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+.more{font:500 .84rem var(--f);border:0;background:var(--fill);color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;align-self:flex-start}
+
+/* ayuda */
+.formula{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:500 clamp(1rem,2.6vw,1.35rem) var(--f);padding:22px 12px;border-radius:18px;background:linear-gradient(135deg,var(--sea1),var(--card));color:var(--navy)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 6px 2px}
+.frac span:last-child{padding-top:2px}
+.fx{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.brk{font-size:1.6em;font-weight:300;color:var(--teal)}
+.sub{font-size:.62em;vertical-align:-.35em}
+.fterm{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:12px;cursor:help}
+.fterm:hover,.fterm:focus{background:var(--teal-soft)}
+.fterm small{font:600 .62rem var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.model{border-radius:18px;padding:18px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.model::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--teal-soft)}
+.model .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--bg);font-weight:800;font-size:.9rem;z-index:1}
+.model h4{margin:0;font-size:1rem;font-weight:680;z-index:1}
+.model .kind{font:600 .7rem var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);z-index:1}
+.model p{font-size:.86rem;color:var(--ink2);z-index:1}
+.wf{display:flex;flex-direction:column;gap:6px}
+.wfrow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;font-size:.75rem;color:var(--muted)}
+.wfbar{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--fill)}
+.wfbar div{height:100%}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why .card{display:flex;flex-direction:column;gap:6px}
+.why .big{font-size:2rem;font-weight:760;letter-spacing:-.03em;color:var(--teal)}
+details.faq{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:0 18px}
+details.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:620;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.3rem;color:var(--teal);transition:transform .2s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq .ans{padding:0 0 16px;color:var(--ink2);font-size:.93rem;display:flex;flex-direction:column;gap:8px}
+.ex{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.news{display:flex;flex-direction:column}
+.nitem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nitem:last-child{border-bottom:0}
+.nitem a{color:var(--ink);text-decoration:none;font-weight:560}
+.nitem a:hover{color:var(--blue)}
+.foot{position:relative;overflow:hidden;background:linear-gradient(0deg,var(--sea1),var(--bg));margin-top:30px;padding-block:90px calc(30px + env(safe-area-inset-bottom,0px))}
+.foot .waves{top:0;bottom:auto;transform:scaleY(-1)}
+.foot p{position:relative;z-index:2;font-size:.8rem;color:var(--muted);max-width:92ch}
+
+@media (max-width:900px){.signal,.simgrid{grid-template-columns:1fr}.grid3,.models,.why{grid-template-columns:1fr 1fr}.rules2,.grid4,.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .nav{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 .66rem var(--f);color:var(--muted);text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
+  .tabbar svg{width:23px;height:23px}
+  .tabbar [aria-current="page"]{color:var(--blue)}
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);align-items:flex-end}
+  .sheet.open{display:flex}
+  .sheet .pan{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+  .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;margin-bottom:8px}
+  .sheet a{padding:15px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:550;display:flex;justify-content:space-between}
+  .sheet a:last-child{border-bottom:0}
+  main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  .grid2,.grid3,.models,.why,.duel{grid-template-columns:1fr}
+  .card{padding:18px;border-radius:18px}
+  .idxsel{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .herotext{padding-block:6px 78px}
+  .waves{height:90px}
+  .st2{grid-template-columns:30px minmax(0,1fr)}.st2 .amt{grid-column:2;text-align:left}
+}
+@media (max-width:420px){.rules2,.boxes,.grid4{grid-template-columns:1fr}}
+
+/* ===== Estilo banca de inversión (27-11-2026): sobria, tipografía editorial, filetes finos, sin adornos ===== */
+:root{
+  --bg:#f4f5f6; --card:#ffffff; --ink:#0b1726; --ink2:#334253; --muted:#6b7785; --line:#dde2e7; --fill:#f0f2f4;
+  --navy:#0a1f3c; --blue:#1d4f86; --blue-soft:rgba(29,79,134,.08); --teal:#14889b; --teal-soft:rgba(20,136,155,.09);
+  --green:#1f7a52; --green-soft:rgba(31,122,82,.09); --amber:#9a6a12; --amber-soft:rgba(154,106,18,.10);
+  --red:#b23b31; --red-soft:rgba(178,59,49,.08); --grey-line:#9aa5b1;
+  --sea1:#0a1f3c; --sand:#0a1f3c; --shadow:none;
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --hero:#081a33; --hero2:#0d2a50;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060d17; --card:#0d1724; --ink:#e9eef3; --ink2:#c3ccd6; --muted:#8693a1; --line:#1e2b3a; --fill:#132030;
+  --navy:#c9d8ea; --blue:#79a9de; --blue-soft:rgba(121,169,222,.12); --teal:#4cc0d0; --teal-soft:rgba(76,192,208,.12);
+  --green:#5cc391; --green-soft:rgba(92,195,145,.12); --amber:#e3a94e; --amber-soft:rgba(227,169,78,.12);
+  --red:#f07a6f; --red-soft:rgba(240,122,111,.12); --grey-line:#5d6b7a; --hero:#040b15; --hero2:#0a1a2f; --sea1:#040b15; --shadow:none}}
+:root[data-theme="dark"]{
+  --bg:#060d17; --card:#0d1724; --ink:#e9eef3; --ink2:#c3ccd6; --muted:#8693a1; --line:#1e2b3a; --fill:#132030;
+  --navy:#c9d8ea; --blue:#79a9de; --blue-soft:rgba(121,169,222,.12); --teal:#4cc0d0; --teal-soft:rgba(76,192,208,.12);
+  --green:#5cc391; --green-soft:rgba(92,195,145,.12); --amber:#e3a94e; --amber-soft:rgba(227,169,78,.12);
+  --red:#f07a6f; --red-soft:rgba(240,122,111,.12); --grey-line:#5d6b7a; --hero:#040b15; --hero2:#0a1a2f; --sea1:#040b15; --shadow:none}
+body{letter-spacing:-.005em}
+body::before{background:var(--hero)}
+.hero{background:linear-gradient(115deg,var(--hero) 0%,var(--hero) 45%,var(--hero2) 100%);border-bottom:1px solid rgba(255,255,255,.08)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--teal) 0,var(--teal) 120px,transparent 120px)}
+.engr{position:absolute;inset:0;pointer-events:none}
+.engr svg{position:absolute;inset:0;width:100%;height:100%}
+.engr path{fill:none;stroke:#ffffff;stroke-opacity:.06;stroke-width:.8}
+.brand .wm{color:#fff;letter-spacing:.24em;font-weight:600;font-size:.92rem}
+.brand .wm span{color:#7fd3df}
+.brand svg rect{stroke:rgba(255,255,255,.18);stroke-width:1}
+.idx{border-radius:2px;background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.82);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem;padding:7px 12px}
+.idx i{text-transform:none;letter-spacing:0;font-weight:400;opacity:.7}
+.idx[aria-pressed="true"]{background:#fff;color:var(--hero);border-color:#fff}
+.idx[disabled]{opacity:.55}
+.herotext{padding-block:26px 46px;gap:10px}
+.herotext .eyebrow{color:#7fd3df;letter-spacing:.2em;font-size:.7rem}
+.herotext h1{font-family:var(--serif);font-weight:500;color:#fff;letter-spacing:-.015em;line-height:1.12;font-size:clamp(1.85rem,4.6vw,2.9rem);max-width:22ch}
+.herotext p{color:rgba(255,255,255,.72);font-size:1rem}
+.nav{background:color-mix(in srgb,var(--card) 94%,transparent);border-bottom:1px solid var(--line)}
+.navin{padding-block:0}
+.seg{background:transparent;padding:0;border-radius:0;gap:0}
+.seg a{border-radius:0;padding:16px 14px 14px;font-size:.74rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent}
+.seg a:hover{color:var(--ink)}
+.seg a[aria-current="page"]{background:transparent;box-shadow:none;color:var(--ink);border-bottom-color:var(--teal)}
+.stamp{font-size:.72rem;letter-spacing:.04em}
+.head h2,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+.head p{font-size:.98rem}
+.card{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.card h3,h3{font-weight:600;letter-spacing:-.01em}
+.label{letter-spacing:.12em;font-size:.68rem}
+.pill{border-radius:2px;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;padding:4px 8px}
+.callout{border-radius:2px;border-left:2px solid var(--line)}
+.callout.b{border-left-color:var(--blue)}.callout.t{border-left-color:var(--teal)}.callout.a{border-left-color:var(--amber)}
+.verb{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.bigpc,.money,.hcard .p,.why .big{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.alloc{border-radius:0;height:10px}
+.etf{border-radius:4px}
+input,select{border-radius:2px;background:var(--fill);border:1px solid var(--line)}
+.seg2{border-radius:3px;padding:2px;border:1px solid var(--line)}
+.seg2 button{border-radius:2px;font-weight:600;font-size:.8rem}
+.seg2 button[aria-pressed="true"]{box-shadow:none;background:var(--navy);color:var(--bg)}
+.box,.chip{border-radius:3px}
+.chip{border:1px solid var(--line)}
+.r2,.side,.model{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.side.r{border-color:color-mix(in srgb,var(--blue) 30%,var(--line))}
+.st2 .k{border-radius:2px}
+.tw{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+th{letter-spacing:.09em;font-size:.66rem}
+.tabs button{border-radius:2px;box-shadow:none;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.tranches button{border-radius:2px}
+.more{border-radius:2px;border:1px solid var(--line)}
+.formula{border-radius:2px;background:var(--fill);border-left:2px solid var(--teal);color:var(--ink);font-family:var(--serif)}
+.model::after{display:none}
+.model .ic{border-radius:2px;font-size:.78rem;letter-spacing:.04em}
+.model .kind{letter-spacing:.1em}
+details.faq{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.opt{border-radius:3px}
+.tip{border-radius:3px}
+.foot{background:var(--hero);margin-top:40px;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--teal)}
+.foot p{color:rgba(255,255,255,.62)}
+.foot b{color:#fff}
+@media (max-width:700px){
+  .herotext{padding-block:10px 34px}
+  .tabbar{border-top:1px solid var(--line)}
+  .idx{background:rgba(255,255,255,.04)}
+}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;position:relative;z-index:2}.flinks a{color:#fff;font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}.flinks a:hover{border-color:#fff}
+.rscale{position:relative;display:flex;height:6px;margin-top:12px;width:100%}
+.rscale .seg{height:100%}.rscale .seg.r{background:var(--red)}.rscale .seg.a{background:var(--amber)}.rscale .seg.b{background:var(--blue)}.rscale .seg.g{background:var(--green)}
+.rscale .t100{position:absolute;left:73.7%;top:0;width:2px;height:6px;background:var(--card)}
+.rscale i{position:absolute;top:-5px;width:2px;height:16px;background:var(--ink);transform:translateX(-1px)}
+.rlab{position:relative;height:16px;width:100%;font-size:.66rem;color:var(--muted);margin-top:4px}
+.rlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rlab span:nth-child(1){left:0;transform:none}.rlab span:nth-child(2){left:15%}.rlab span:nth-child(3){left:35%}.rlab span:nth-child(4){left:60%}.rlab span:nth-child(5){left:73.7%}.rlab span:nth-child(6){right:0;left:auto;transform:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="engr" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M1061.0,40.0 L1063.1,44.3 L1064.6,48.8 L1065.2,53.4 L1065.0,58.1 L1063.7,62.6 L1061.5,66.9 L1058.3,70.9 L1054.4,74.4 L1049.9,77.6 L1045.0,80.4 L1039.8,82.8 L1034.6,84.9 L1029.3,86.8 L1024.2,88.5 L1019.1,90.2 L1014.1,91.8 L1009.1,93.3 L1004.0,94.7 L998.8,96.0 L993.6,97.0 L988.2,97.8 L982.7,98.2 L977.3,98.2 L971.8,97.8 L966.4,97.0 L961.2,96.0 L956.0,94.7 L950.9,93.3 L945.9,91.8 L940.9,90.2 L935.8,88.5 L930.7,86.8 L925.4,84.9 L920.2,82.8 L915.0,80.4 L910.1,77.6 L905.6,74.4 L901.7,70.9 L898.5,66.9 L896.3,62.6 L895.0,58.1 L894.8,53.4 L895.4,48.8 L896.9,44.3 L899.0,40.0 L901.5,35.9 L904.1,32.1 L906.8,28.5 L909.3,25.0 L911.5,21.5 L913.5,18.1 L915.3,14.5 L917.0,10.9 L918.8,7.1 L920.9,3.2 L923.3,-0.6 L926.2,-4.3 L929.6,-7.8 L933.6,-11.0 L938.1,-13.8 L943.1,-16.1 L948.4,-18.0 L953.9,-19.4 L959.7,-20.4 L965.4,-21.2 L971.3,-21.6 L977.1,-21.8 L982.9,-21.8 L988.7,-21.6 L994.6,-21.2 L1000.3,-20.4 L1006.1,-19.4 L1011.6,-18.0 L1016.9,-16.1 L1021.9,-13.8 L1026.4,-11.0 L1030.4,-7.8 L1033.8,-4.3 L1036.7,-0.6 L1039.1,3.2 L1041.2,7.1 L1043.0,10.9 L1044.7,14.5 L1046.5,18.1 L1048.5,21.5 L1050.7,25.0 L1053.2,28.5 L1055.9,32.1 L1058.5,35.9 L1061.0,40.0Z"/><path d="M1098.0,40.0 L1100.8,46.3 L1102.8,52.8 L1103.6,59.5 L1103.0,66.1 L1101.0,72.6 L1097.5,78.8 L1092.7,84.4 L1086.7,89.4 L1079.9,93.7 L1072.4,97.4 L1064.7,100.6 L1056.9,103.2 L1049.2,105.6 L1041.7,107.7 L1034.5,109.9 L1027.4,112.0 L1020.5,114.2 L1013.5,116.4 L1006.4,118.5 L999.2,120.5 L991.7,122.1 L983.9,123.3 L976.0,124.0 L968.1,124.1 L960.1,123.5 L952.2,122.4 L944.5,120.9 L937.0,118.9 L929.6,116.6 L922.3,114.0 L915.1,111.3 L907.9,108.4 L900.7,105.2 L893.7,101.8 L886.8,97.9 L880.2,93.7 L874.3,88.9 L869.1,83.7 L864.9,78.0 L861.9,71.8 L860.3,65.4 L859.9,58.9 L860.9,52.4 L862.9,46.1 L865.8,40.0 L869.2,34.3 L872.8,28.8 L876.4,23.7 L879.8,18.7 L882.8,13.8 L885.4,8.8 L887.7,3.6 L889.8,-1.8 L892.0,-7.4 L894.5,-13.1 L897.6,-18.9 L901.5,-24.6 L906.2,-30.0 L911.8,-34.8 L918.4,-39.1 L925.6,-42.6 L933.5,-45.3 L941.8,-47.2 L950.3,-48.4 L958.8,-48.9 L967.4,-48.9 L975.8,-48.6 L984.1,-47.9 L992.3,-47.0 L1000.4,-45.9 L1008.4,-44.4 L1016.3,-42.7 L1024.0,-40.6 L1031.4,-38.0 L1038.4,-34.9 L1044.9,-31.3 L1050.9,-27.2 L1056.1,-22.6 L1060.7,-17.7 L1064.7,-12.6 L1068.1,-7.4 L1071.2,-2.2 L1074.1,2.9 L1077.0,8.0 L1080.1,13.0 L1083.5,18.0 L1087.1,23.1 L1090.8,28.5 L1094.5,34.1 L1098.0,40.0Z"/><path d="M1135.7,40.0 L1138.9,48.2 L1140.9,56.8 L1141.5,65.4 L1140.4,74.1 L1137.4,82.4 L1132.6,90.3 L1126.0,97.5 L1117.9,103.8 L1108.8,109.3 L1098.8,113.9 L1088.5,117.6 L1078.2,120.8 L1068.2,123.6 L1058.5,126.2 L1049.2,128.8 L1040.3,131.5 L1031.5,134.5 L1022.8,137.6 L1013.9,140.8 L1004.8,144.0 L995.2,146.8 L985.1,149.2 L974.8,150.9 L964.2,151.7 L953.4,151.6 L942.8,150.6 L932.3,148.7 L922.1,146.1 L912.3,142.8 L902.8,139.0 L893.6,134.9 L884.7,130.4 L876.0,125.6 L867.5,120.5 L859.3,115.0 L851.6,109.1 L844.6,102.7 L838.5,95.8 L833.4,88.3 L829.8,80.5 L827.6,72.4 L827.0,64.1 L827.8,55.8 L830.0,47.8 L833.3,40.0 L837.2,32.6 L841.5,25.6 L845.7,18.9 L849.7,12.3 L853.2,5.8 L856.3,-0.8 L859.0,-7.7 L861.5,-14.9 L864.1,-22.4 L867.2,-30.1 L871.0,-38.0 L875.9,-45.7 L882.0,-52.9 L889.4,-59.5 L898.0,-65.2 L907.7,-69.8 L918.2,-73.2 L929.4,-75.4 L940.8,-76.5 L952.2,-76.6 L963.6,-75.9 L974.6,-74.7 L985.3,-73.0 L995.8,-71.1 L1005.9,-69.0 L1015.9,-66.8 L1025.8,-64.3 L1035.4,-61.6 L1044.9,-58.5 L1054.0,-55.0 L1062.7,-50.8 L1070.9,-46.1 L1078.3,-40.9 L1085.0,-35.1 L1091.0,-29.0 L1096.3,-22.6 L1101.1,-16.0 L1105.5,-9.4 L1109.7,-2.8 L1113.9,3.9 L1118.3,10.6 L1122.8,17.5 L1127.3,24.7 L1131.7,32.1 L1135.7,40.0Z"/><path d="M1173.4,40.0 L1176.4,50.2 L1178.1,60.6 L1178.1,71.2 L1176.1,81.7 L1172.0,91.8 L1165.8,101.3 L1157.6,109.9 L1147.6,117.6 L1136.3,124.1 L1124.1,129.6 L1111.5,134.1 L1098.9,137.8 L1086.7,141.1 L1074.9,144.3 L1063.8,147.5 L1053.1,151.0 L1042.7,154.9 L1032.3,159.1 L1021.6,163.7 L1010.5,168.2 L998.8,172.5 L986.4,176.2 L973.4,179.0 L960.0,180.7 L946.4,181.2 L932.8,180.2 L919.5,178.0 L906.6,174.5 L894.4,170.0 L882.8,164.7 L871.9,158.8 L861.5,152.4 L851.6,145.6 L842.2,138.5 L833.3,131.2 L824.9,123.5 L817.1,115.4 L810.2,106.9 L804.4,97.9 L800.0,88.5 L797.0,78.9 L795.7,69.0 L796.0,59.2 L797.8,49.4 L800.8,40.0 L804.7,30.9 L809.1,22.2 L813.6,13.8 L817.9,5.6 L821.9,-2.6 L825.4,-11.0 L828.6,-19.6 L831.6,-28.7 L834.8,-38.1 L838.7,-47.8 L843.5,-57.7 L849.6,-67.3 L857.3,-76.3 L866.6,-84.5 L877.5,-91.5 L889.7,-97.1 L903.1,-101.0 L917.1,-103.3 L931.5,-104.1 L945.8,-103.6 L959.9,-102.0 L973.4,-99.6 L986.4,-96.8 L999.0,-93.7 L1011.1,-90.6 L1022.9,-87.6 L1034.6,-84.5 L1046.2,-81.4 L1057.7,-78.1 L1069.1,-74.3 L1080.2,-70.1 L1090.9,-65.1 L1101.0,-59.5 L1110.3,-53.2 L1118.7,-46.2 L1126.3,-38.7 L1133.1,-30.9 L1139.2,-22.7 L1144.8,-14.4 L1150.1,-5.9 L1155.2,2.8 L1160.2,11.6 L1165.0,20.7 L1169.5,30.2 L1173.4,40.0Z"/><path d="M1210.3,40.0 L1212.5,52.0 L1213.2,64.3 L1212.3,76.6 L1209.3,88.7 L1204.1,100.4 L1196.6,111.4 L1187.0,121.5 L1175.5,130.5 L1162.5,138.2 L1148.5,144.7 L1134.0,150.1 L1119.5,154.7 L1105.3,158.8 L1091.7,162.7 L1078.8,166.8 L1066.4,171.2 L1054.3,176.2 L1042.2,181.7 L1029.7,187.6 L1016.6,193.6 L1002.6,199.4 L987.8,204.5 L972.1,208.5 L955.7,211.0 L939.1,211.9 L922.5,210.9 L906.3,208.1 L890.8,203.6 L876.2,197.6 L862.7,190.4 L850.3,182.4 L838.9,173.8 L828.3,164.8 L818.3,155.6 L809.0,146.3 L800.2,136.8 L791.9,127.0 L784.4,117.0 L777.8,106.7 L772.3,96.0 L768.2,85.0 L765.7,73.7 L764.8,62.4 L765.4,51.1 L767.5,40.0 L770.7,29.2 L774.7,18.6 L779.2,8.4 L783.7,-1.7 L788.0,-11.8 L792.1,-22.0 L796.0,-32.5 L800.0,-43.3 L804.2,-54.6 L809.3,-66.1 L815.4,-77.7 L823.2,-89.0 L832.7,-99.7 L844.1,-109.2 L857.4,-117.3 L872.3,-123.6 L888.4,-127.9 L905.3,-130.2 L922.6,-130.7 L939.7,-129.4 L956.3,-126.8 L972.3,-123.3 L987.5,-119.3 L1002.0,-115.2 L1016.0,-111.2 L1029.6,-107.4 L1043.1,-103.9 L1056.7,-100.6 L1070.4,-97.2 L1084.1,-93.6 L1097.9,-89.5 L1111.5,-84.7 L1124.5,-78.9 L1136.9,-72.2 L1148.2,-64.5 L1158.4,-56.0 L1167.5,-46.8 L1175.4,-37.0 L1182.3,-26.7 L1188.4,-16.2 L1193.9,-5.4 L1198.8,5.6 L1203.3,16.8 L1207.2,28.2 L1210.3,40.0Z"/><path d="M1245.5,40.0 L1246.2,53.8 L1245.7,67.7 L1243.5,81.5 L1239.4,95.1 L1233.3,108.3 L1224.9,120.8 L1214.3,132.3 L1201.7,142.6 L1187.6,151.7 L1172.4,159.6 L1156.5,166.2 L1140.5,172.0 L1124.7,177.2 L1109.5,182.2 L1094.9,187.4 L1080.7,192.9 L1066.8,199.1 L1052.8,205.9 L1038.3,213.1 L1023.0,220.5 L1006.6,227.5 L989.1,233.8 L970.6,238.8 L951.3,241.9 L931.7,243.0 L912.1,241.8 L893.1,238.2 L875.1,232.4 L858.4,224.8 L843.2,215.6 L829.5,205.3 L817.2,194.3 L806.2,183.0 L796.0,171.6 L786.5,160.3 L777.5,149.0 L768.9,137.7 L760.7,126.4 L753.0,114.9 L746.2,103.0 L740.4,90.9 L736.0,78.4 L733.2,65.7 L732.0,52.8 L732.5,40.0 L734.5,27.3 L737.7,14.8 L741.7,2.5 L746.3,-9.6 L751.2,-21.7 L756.2,-33.8 L761.3,-46.1 L766.7,-58.7 L772.6,-71.6 L779.4,-84.7 L787.5,-97.7 L797.2,-110.4 L808.9,-122.2 L822.6,-132.8 L838.4,-141.7 L855.8,-148.6 L874.6,-153.2 L894.2,-155.5 L914.2,-155.6 L933.9,-153.8 L953.0,-150.4 L971.2,-146.0 L988.5,-141.0 L1005.0,-136.0 L1020.8,-131.2 L1036.2,-127.0 L1051.6,-123.2 L1067.2,-119.9 L1083.2,-116.8 L1099.7,-113.5 L1116.4,-109.7 L1133.1,-105.1 L1149.4,-99.4 L1165.0,-92.4 L1179.5,-84.0 L1192.5,-74.4 L1203.9,-63.6 L1213.6,-52.0 L1221.7,-39.7 L1228.2,-26.9 L1233.5,-13.8 L1237.8,-0.6 L1241.2,12.8 L1243.8,26.3 L1245.5,40.0Z"/><path d="M1278.3,40.0 L1277.2,55.4 L1275.0,70.7 L1271.5,85.9 L1266.5,100.8 L1259.6,115.4 L1250.7,129.3 L1239.8,142.3 L1226.9,154.3 L1212.4,165.1 L1196.5,174.6 L1179.8,182.9 L1162.7,190.3 L1145.6,197.0 L1128.8,203.5 L1112.4,209.9 L1096.4,216.7 L1080.4,224.1 L1064.2,232.0 L1047.4,240.3 L1029.7,248.7 L1010.8,256.7 L990.5,263.8 L969.2,269.3 L947.0,272.7 L924.4,273.7 L901.9,271.9 L880.3,267.4 L859.9,260.2 L841.2,250.8 L824.5,239.5 L809.8,226.9 L796.9,213.6 L785.5,200.0 L775.2,186.5 L765.6,173.2 L756.4,160.3 L747.3,147.7 L738.2,135.3 L729.2,122.7 L720.5,110.0 L712.6,96.8 L705.7,83.2 L700.4,69.1 L696.8,54.7 L695.1,40.0 L695.4,25.3 L697.5,10.6 L701.1,-3.9 L705.9,-18.2 L711.6,-32.4 L717.9,-46.4 L724.9,-60.5 L732.3,-74.6 L740.6,-88.9 L749.8,-103.1 L760.3,-117.2 L772.5,-130.7 L786.6,-143.4 L802.7,-154.7 L820.8,-164.2 L840.7,-171.5 L861.9,-176.5 L884.0,-178.9 L906.3,-178.9 L928.4,-176.7 L949.8,-172.9 L970.2,-168.0 L989.5,-162.4 L1007.9,-156.9 L1025.6,-151.7 L1043.0,-147.2 L1060.5,-143.5 L1078.3,-140.3 L1096.9,-137.5 L1116.1,-134.6 L1135.9,-131.2 L1155.9,-126.8 L1175.7,-121.0 L1194.7,-113.6 L1212.4,-104.4 L1228.2,-93.6 L1241.9,-81.2 L1253.1,-67.6 L1261.9,-53.0 L1268.5,-37.8 L1273.2,-22.3 L1276.2,-6.6 L1277.9,9.0 L1278.6,24.5 L1278.3,40.0Z"/><path d="M1308.4,40.0 L1305.2,56.8 L1301.3,73.4 L1296.6,89.8 L1290.8,106.0 L1283.7,121.9 L1274.9,137.3 L1264.3,152.0 L1251.8,165.8 L1237.5,178.6 L1221.7,190.2 L1204.6,200.7 L1186.8,210.1 L1168.6,218.8 L1150.2,226.9 L1131.9,234.9 L1113.6,242.9 L1095.3,251.3 L1076.5,260.1 L1057.1,269.1 L1036.6,278.0 L1015.0,286.4 L992.0,293.7 L967.8,299.2 L942.8,302.5 L917.4,303.0 L892.3,300.5 L868.2,294.8 L845.7,286.2 L825.2,275.1 L807.1,261.8 L791.4,247.2 L777.8,231.7 L766.0,216.0 L755.5,200.6 L745.7,185.6 L736.0,171.3 L726.1,157.5 L715.8,144.1 L705.1,130.7 L694.2,117.0 L683.7,102.9 L673.9,88.2 L665.6,72.7 L659.2,56.6 L655.0,40.0 L653.4,23.1 L654.2,6.1 L657.4,-10.8 L662.7,-27.4 L669.7,-43.7 L678.0,-59.6 L687.4,-75.2 L697.7,-90.7 L708.9,-105.9 L721.1,-120.9 L734.6,-135.5 L749.6,-149.6 L766.3,-162.6 L784.8,-174.4 L805.2,-184.3 L827.2,-192.1 L850.5,-197.4 L874.6,-200.2 L899.0,-200.6 L923.2,-198.7 L946.7,-195.0 L969.2,-190.0 L990.6,-184.5 L1011.1,-178.9 L1030.9,-173.6 L1050.4,-169.1 L1070.1,-165.5 L1090.5,-162.5 L1111.7,-160.0 L1133.8,-157.3 L1156.7,-154.1 L1180.1,-149.7 L1203.2,-143.6 L1225.5,-135.6 L1246.2,-125.5 L1264.6,-113.2 L1280.2,-99.0 L1292.7,-83.2 L1302.0,-66.2 L1308.2,-48.5 L1311.8,-30.5 L1313.1,-12.4 L1312.6,5.4 L1311.0,22.9 L1308.4,40.0Z"/><path d="M1335.8,40.0 L1330.5,58.2 L1325.1,75.9 L1319.5,93.4 L1313.4,110.8 L1306.5,128.0 L1298.5,145.0 L1288.8,161.6 L1277.4,177.6 L1263.9,192.8 L1248.6,206.9 L1231.6,220.0 L1213.2,231.8 L1193.8,242.7 L1173.7,252.8 L1153.2,262.2 L1132.4,271.5 L1111.2,280.6 L1089.5,289.7 L1067.1,298.8 L1043.7,307.6 L1019.1,315.7 L993.3,322.6 L966.4,327.6 L938.8,330.2 L911.0,330.0 L883.6,326.5 L857.3,319.8 L832.8,309.9 L810.6,297.3 L791.1,282.4 L774.2,266.0 L759.7,248.8 L747.3,231.4 L736.2,214.4 L725.7,198.0 L715.2,182.5 L704.2,167.7 L692.3,153.3 L679.5,139.1 L666.2,124.6 L652.7,109.5 L639.8,93.6 L628.3,76.6 L618.9,58.7 L612.2,40.0 L608.7,20.8 L608.5,1.3 L611.7,-18.0 L617.8,-36.9 L626.6,-55.3 L637.4,-73.0 L649.9,-90.0 L663.7,-106.4 L678.5,-122.3 L694.3,-137.6 L711.1,-152.4 L729.0,-166.5 L748.3,-179.7 L769.1,-191.6 L791.4,-201.9 L815.2,-210.3 L840.2,-216.4 L865.9,-220.0 L892.1,-221.2 L918.1,-220.2 L943.5,-217.3 L968.1,-213.1 L991.7,-208.1 L1014.5,-202.8 L1036.6,-197.9 L1058.6,-193.5 L1080.9,-190.0 L1103.8,-187.1 L1127.8,-184.5 L1152.9,-181.8 L1178.8,-178.3 L1205.2,-173.6 L1231.5,-166.9 L1256.7,-157.9 L1280.0,-146.5 L1300.6,-132.6 L1317.8,-116.4 L1331.2,-98.3 L1340.6,-78.9 L1346.1,-58.7 L1348.3,-38.2 L1347.6,-17.9 L1344.9,2.0 L1340.7,21.3 L1335.8,40.0Z"/><path d="M1361.2,40.0 L1354.2,59.4 L1347.6,78.3 L1341.5,96.9 L1335.5,115.5 L1329.4,134.2 L1322.6,153.0 L1314.4,171.7 L1304.5,190.2 L1292.3,208.1 L1277.8,225.1 L1261.0,241.0 L1242.0,255.6 L1221.4,268.8 L1199.3,280.9 L1176.3,291.8 L1152.4,301.9 L1128.0,311.4 L1103.0,320.4 L1077.2,328.9 L1050.7,336.8 L1023.1,343.9 L994.6,349.7 L965.2,353.6 L935.3,355.2 L905.3,353.9 L875.8,349.5 L847.6,341.9 L821.3,331.0 L797.4,317.4 L776.2,301.4 L757.9,283.9 L742.2,265.5 L728.6,246.9 L716.3,228.6 L704.7,211.1 L692.8,194.5 L680.2,178.8 L666.4,163.5 L651.4,148.4 L635.4,132.9 L619.0,116.7 L603.1,99.3 L588.5,80.8 L576.3,60.9 L567.4,40.0 L562.4,18.4 L561.5,-3.6 L565.0,-25.3 L572.5,-46.6 L583.5,-66.9 L597.4,-86.2 L613.6,-104.3 L631.3,-121.4 L650.1,-137.6 L669.7,-152.9 L689.9,-167.5 L710.9,-181.4 L732.7,-194.5 L755.4,-206.6 L779.4,-217.4 L804.5,-226.6 L830.7,-233.8 L857.7,-238.9 L885.2,-241.6 L912.8,-242.2 L940.1,-240.9 L966.9,-238.0 L992.9,-234.0 L1018.3,-229.6 L1043.1,-225.1 L1067.8,-221.0 L1092.9,-217.3 L1118.6,-214.2 L1145.3,-211.1 L1173.1,-207.8 L1201.8,-203.6 L1230.9,-197.9 L1259.7,-190.1 L1287.3,-179.8 L1312.7,-166.8 L1335.0,-151.1 L1353.4,-132.8 L1367.3,-112.5 L1376.6,-90.8 L1381.3,-68.2 L1382.1,-45.4 L1379.5,-22.9 L1374.6,-1.1 L1368.2,19.9 L1361.2,40.0Z"/><path d="M1385.7,40.0 L1377.5,60.6 L1370.3,80.6 L1364.1,100.5 L1358.8,120.5 L1353.8,140.8 L1348.5,161.5 L1342.1,182.6 L1333.8,203.8 L1323.1,224.6 L1309.4,244.7 L1292.7,263.7 L1273.1,281.1 L1250.9,296.8 L1226.5,310.7 L1200.5,322.9 L1173.3,333.5 L1145.2,342.8 L1116.4,351.0 L1087.2,358.3 L1057.3,364.7 L1026.8,370.1 L995.8,374.2 L964.1,376.6 L932.2,376.9 L900.4,374.6 L869.1,369.4 L839.2,361.1 L811.0,349.8 L785.3,335.7 L762.3,319.4 L742.0,301.3 L724.4,282.3 L708.9,263.0 L694.8,244.0 L681.3,225.6 L667.7,208.1 L653.1,191.3 L637.2,175.0 L619.8,158.8 L601.3,142.1 L582.3,124.5 L563.7,105.5 L546.7,85.1 L532.3,63.2 L521.7,40.0 L515.6,15.9 L514.7,-8.4 L519.0,-32.6 L528.3,-56.0 L541.9,-78.1 L559.2,-98.8 L579.3,-117.8 L601.1,-135.4 L624.1,-151.5 L647.5,-166.6 L671.2,-180.9 L695.0,-194.5 L718.9,-207.5 L743.4,-219.9 L768.5,-231.4 L794.5,-241.7 L821.5,-250.6 L849.4,-257.6 L878.1,-262.6 L907.3,-265.5 L936.5,-266.4 L965.6,-265.4 L994.3,-263.0 L1022.5,-259.6 L1050.4,-255.7 L1078.2,-251.6 L1106.1,-247.6 L1134.7,-243.6 L1164.0,-239.5 L1194.3,-234.9 L1225.2,-229.3 L1256.3,-222.0 L1287.0,-212.6 L1316.3,-200.6 L1343.2,-185.8 L1366.6,-168.1 L1385.8,-147.8 L1400.0,-125.4 L1409.1,-101.5 L1413.2,-76.8 L1412.9,-51.9 L1408.9,-27.5 L1402.3,-4.0 L1394.2,18.5 L1385.7,40.0Z"/><path d="M1410.7,40.0 L1402.1,61.9 L1394.8,83.2 L1389.1,104.4 L1384.7,126.0 L1381.0,148.1 L1377.3,171.0 L1372.6,194.6 L1365.9,218.6 L1356.3,242.5 L1343.2,265.8 L1326.4,287.8 L1305.7,308.0 L1281.6,326.0 L1254.5,341.5 L1225.2,354.6 L1194.2,365.3 L1162.1,373.9 L1129.5,380.8 L1096.6,386.3 L1063.5,390.6 L1030.2,393.8 L996.8,395.8 L963.2,396.3 L929.6,395.2 L896.2,392.0 L863.5,386.3 L831.8,377.9 L801.8,366.7 L773.9,353.0 L748.5,337.0 L725.8,319.2 L705.6,300.2 L687.4,280.7 L670.7,261.2 L654.8,242.1 L638.8,223.7 L621.9,205.7 L603.9,188.1 L584.4,170.5 L563.9,152.2 L542.9,132.8 L522.5,112.0 L503.7,89.6 L488.0,65.5 L476.5,40.0 L470.2,13.6 L469.7,-13.1 L475.3,-39.5 L486.6,-64.8 L503.2,-88.6 L523.9,-110.4 L547.8,-130.2 L573.7,-148.1 L600.5,-164.2 L627.6,-179.0 L654.4,-192.9 L680.6,-206.3 L706.5,-219.4 L732.1,-232.2 L758.1,-244.7 L784.6,-256.7 L812.2,-267.7 L840.8,-277.3 L870.6,-285.1 L901.2,-290.9 L932.5,-294.4 L964.2,-295.8 L995.8,-295.2 L1027.2,-293.0 L1058.4,-289.5 L1089.5,-285.2 L1120.5,-280.3 L1151.7,-274.9 L1183.5,-269.0 L1215.6,-262.3 L1248.2,-254.5 L1280.7,-245.1 L1312.5,-233.6 L1342.8,-219.5 L1370.4,-202.7 L1394.5,-183.1 L1414.2,-161.0 L1428.7,-136.7 L1437.9,-111.0 L1441.8,-84.5 L1440.9,-57.9 L1436.3,-31.8 L1428.8,-6.7 L1419.9,17.2 L1410.7,40.0Z"/><path d="M1438.0,40.0 L1429.7,63.3 L1422.9,86.1 L1417.9,108.9 L1414.4,132.3 L1412.0,156.5 L1409.6,181.7 L1406.2,207.9 L1400.6,234.7 L1391.7,261.5 L1378.7,287.8 L1361.1,312.6 L1339.0,335.3 L1312.5,355.3 L1282.4,372.1 L1249.4,385.7 L1214.5,396.1 L1178.4,403.7 L1141.8,408.8 L1105.2,412.1 L1069.0,413.9 L1033.1,414.6 L997.6,414.3 L962.4,413.0 L927.4,410.6 L892.7,406.7 L858.5,400.9 L825.1,393.0 L793.1,382.7 L762.7,370.0 L734.4,355.1 L708.5,338.2 L684.8,319.8 L663.3,300.6 L643.3,280.8 L624.3,261.1 L605.6,241.5 L586.5,222.2 L566.5,202.9 L545.5,183.3 L523.6,163.0 L501.6,141.6 L480.3,118.7 L461.0,94.0 L445.0,67.7 L433.6,40.0 L427.8,11.4 L428.3,-17.4 L435.4,-45.7 L448.9,-72.8 L468.2,-98.0 L492.1,-120.9 L519.4,-141.4 L548.8,-159.6 L579.1,-175.8 L609.2,-190.4 L638.6,-204.2 L666.9,-217.6 L694.2,-231.0 L720.8,-244.7 L747.2,-258.6 L774.2,-272.6 L802.1,-286.2 L831.4,-298.8 L862.3,-309.8 L894.6,-318.8 L928.2,-325.4 L962.6,-329.3 L997.5,-330.5 L1032.4,-329.3 L1067.1,-326.0 L1101.5,-321.0 L1135.5,-314.6 L1169.3,-307.1 L1203.0,-298.7 L1236.6,-289.2 L1270.1,-278.6 L1303.2,-266.4 L1335.4,-252.3 L1365.8,-236.0 L1393.8,-217.2 L1418.2,-195.8 L1438.3,-172.1 L1453.3,-146.4 L1463.0,-119.3 L1467.5,-91.4 L1467.1,-63.5 L1462.8,-36.0 L1455.7,-9.5 L1447.0,15.8 L1438.0,40.0Z"/><path d="M1469.1,40.0 L1461.8,65.0 L1455.9,89.5 L1451.7,114.3 L1449.0,139.6 L1447.3,166.0 L1445.6,193.5 L1442.7,222.2 L1437.3,251.7 L1428.2,281.2 L1414.6,310.1 L1395.7,337.4 L1371.6,362.2 L1342.5,383.7 L1309.1,401.4 L1272.4,415.2 L1233.5,425.0 L1193.4,431.2 L1153.0,434.4 L1113.0,435.3 L1073.9,434.5 L1035.7,432.7 L998.4,430.3 L961.7,427.4 L925.5,424.0 L889.6,419.8 L853.9,414.5 L818.7,407.7 L784.2,398.9 L750.9,387.9 L719.2,374.7 L689.3,359.2 L661.6,341.9 L636.0,323.0 L612.2,303.1 L589.8,282.5 L568.2,261.6 L546.9,240.5 L525.5,219.0 L503.6,197.1 L481.5,174.4 L459.6,150.5 L438.7,125.2 L420.1,98.3 L405.0,69.8 L394.5,40.0 L389.9,9.4 L391.8,-21.2 L400.6,-51.2 L416.0,-79.8 L437.5,-106.3 L463.9,-130.2 L493.9,-151.5 L526.0,-170.1 L558.9,-186.6 L591.4,-201.5 L622.7,-215.6 L652.6,-229.4 L680.9,-243.6 L708.2,-258.5 L735.1,-274.2 L762.4,-290.5 L790.8,-306.9 L820.9,-322.7 L853.1,-337.1 L887.3,-349.4 L923.4,-358.9 L960.9,-365.3 L999.2,-368.2 L1037.8,-367.7 L1076.2,-364.1 L1113.9,-357.8 L1150.8,-349.4 L1186.8,-339.1 L1222.0,-327.5 L1256.5,-314.7 L1290.2,-300.7 L1323.2,-285.4 L1355.0,-268.5 L1385.2,-249.9 L1413.0,-229.1 L1437.6,-206.3 L1458.2,-181.4 L1474.3,-154.7 L1485.3,-126.6 L1491.3,-97.8 L1492.5,-68.9 L1489.9,-40.3 L1484.3,-12.5 L1476.9,14.3 L1469.1,40.0Z"/><path d="M1505.4,40.0 L1499.6,66.9 L1494.7,93.6 L1491.0,120.5 L1488.5,148.0 L1486.8,176.6 L1484.7,206.5 L1481.3,237.4 L1475.1,269.2 L1464.9,301.0 L1449.7,331.9 L1428.9,361.1 L1402.3,387.4 L1370.3,410.1 L1333.6,428.3 L1293.3,442.0 L1250.6,451.0 L1206.8,455.9 L1163.0,457.2 L1120.0,455.9 L1078.3,452.8 L1038.0,448.8 L999.1,444.6 L961.1,440.5 L923.7,436.5 L886.5,432.6 L849.3,428.4 L811.9,423.1 L774.7,416.4 L738.0,407.6 L702.2,396.4 L668.0,382.7 L635.6,366.5 L605.4,348.2 L577.5,328.0 L551.5,306.3 L527.2,283.7 L504.1,260.3 L481.8,236.2 L460.1,211.5 L438.8,185.9 L418.3,159.3 L399.2,131.4 L382.5,102.2 L369.2,71.6 L360.6,40.0 L357.6,7.8 L361.0,-24.4 L371.2,-55.9 L388.1,-85.7 L411.0,-113.4 L438.9,-138.5 L470.5,-160.7 L504.2,-180.2 L538.7,-197.5 L572.7,-213.1 L605.4,-228.0 L636.3,-242.7 L665.5,-258.2 L693.5,-274.7 L720.9,-292.4 L748.8,-311.2 L778.0,-330.4 L809.2,-349.3 L843.0,-366.9 L879.5,-382.3 L918.3,-394.5 L959.1,-402.9 L1001.1,-407.0 L1043.4,-406.8 L1085.3,-402.5 L1126.2,-394.5 L1165.7,-383.4 L1203.6,-369.9 L1239.8,-354.6 L1274.6,-338.0 L1308.1,-320.3 L1340.4,-301.7 L1371.4,-282.0 L1401.0,-261.1 L1428.5,-238.8 L1453.4,-214.8 L1475.0,-189.1 L1492.6,-161.9 L1505.9,-133.4 L1514.5,-104.1 L1518.7,-74.4 L1519.0,-44.9 L1516.1,-15.8 L1511.2,12.5 L1505.4,40.0Z"/><path d="M1547.5,40.0 L1543.5,69.2 L1539.4,98.2 L1535.8,127.5 L1532.7,157.4 L1529.7,188.2 L1526.1,220.1 L1520.8,253.0 L1512.5,286.5 L1500.1,319.9 L1482.6,352.4 L1459.2,382.8 L1429.9,410.1 L1395.0,433.4 L1355.1,452.0 L1311.6,465.4 L1265.6,473.8 L1218.6,477.5 L1171.8,477.4 L1126.2,474.3 L1082.2,469.5 L1040.2,464.0 L999.7,458.5 L960.5,453.8 L921.8,449.9 L883.2,446.7 L844.1,443.8 L804.3,440.6 L764.0,436.1 L723.4,429.7 L683.2,420.7 L644.2,408.8 L606.9,393.8 L571.9,375.7 L539.7,355.0 L510.3,331.9 L483.7,307.1 L459.4,281.0 L437.1,253.8 L416.4,225.9 L397.1,197.2 L379.2,167.6 L363.1,137.1 L349.3,105.7 L338.8,73.2 L332.5,40.0 L331.4,6.4 L336.2,-27.0 L347.3,-59.6 L364.7,-90.7 L388.0,-119.6 L416.2,-146.0 L448.0,-169.5 L482.2,-190.4 L517.2,-209.1 L551.8,-226.1 L585.2,-242.4 L616.9,-258.7 L646.9,-275.8 L675.7,-294.2 L704.1,-314.0 L733.0,-335.1 L763.5,-357.0 L796.4,-378.6 L832.3,-398.9 L871.3,-416.8 L913.2,-431.1 L957.3,-440.9 L1002.9,-445.7 L1048.8,-445.2 L1094.2,-439.6 L1138.0,-429.4 L1179.8,-415.4 L1219.1,-398.4 L1256.0,-379.2 L1290.7,-358.7 L1323.6,-337.3 L1354.9,-315.4 L1384.9,-293.1 L1413.7,-270.2 L1441.1,-246.6 L1466.6,-221.9 L1489.8,-196.0 L1509.9,-168.7 L1526.3,-140.2 L1538.8,-110.7 L1547.1,-80.5 L1551.5,-50.0 L1552.5,-19.6 L1550.9,10.4 L1547.5,40.0Z"/><path d="M1595.7,40.0 L1593.2,71.8 L1589.5,103.5 L1585.1,135.3 L1580.3,167.5 L1574.9,200.4 L1568.4,234.0 L1559.8,268.4 L1548.3,303.0 L1532.6,337.4 L1511.9,370.6 L1485.6,401.7 L1453.4,429.5 L1415.7,453.1 L1373.2,471.8 L1327.0,485.2 L1278.4,493.2 L1228.9,496.4 L1179.8,495.5 L1132.0,491.6 L1086.1,485.9 L1042.4,479.6 L1000.4,473.7 L959.8,468.9 L919.6,465.6 L879.2,463.5 L837.9,462.2 L795.3,461.0 L751.6,458.8 L706.9,454.7 L662.2,447.8 L618.2,437.4 L575.9,423.1 L536.3,405.0 L500.1,383.3 L467.7,358.4 L439.2,331.1 L414.4,301.8 L392.9,271.2 L374.2,239.8 L357.9,207.7 L343.6,175.2 L331.4,142.1 L321.4,108.6 L314.2,74.5 L310.5,40.0 L311.1,5.4 L316.8,-29.0 L328.0,-62.7 L344.9,-94.9 L367.2,-125.2 L394.3,-153.2 L425.1,-178.6 L458.3,-201.5 L492.9,-222.2 L527.4,-241.3 L561.1,-259.6 L593.5,-278.0 L624.5,-297.1 L654.5,-317.4 L684.4,-339.3 L715.0,-362.4 L747.5,-386.3 L782.7,-409.9 L821.1,-432.1 L863.0,-451.6 L908.0,-467.2 L955.6,-477.7 L1004.6,-482.5 L1054.0,-481.2 L1102.4,-474.0 L1148.8,-461.5 L1192.5,-444.4 L1233.0,-423.8 L1270.3,-400.9 L1304.8,-376.7 L1336.8,-351.9 L1367.1,-327.0 L1396.3,-302.4 L1424.6,-278.0 L1452.2,-253.5 L1478.9,-228.5 L1504.3,-202.7 L1527.7,-175.7 L1548.3,-147.4 L1565.6,-117.9 L1579.1,-87.2 L1588.5,-55.8 L1594.1,-23.9 L1596.3,8.1 L1595.7,40.0Z"/><path d="M1649.1,40.0 L1647.8,74.6 L1643.7,109.1 L1637.6,143.5 L1629.8,178.0 L1620.6,212.7 L1609.8,247.7 L1596.7,282.9 L1580.8,318.1 L1561.0,352.7 L1536.7,386.0 L1507.2,417.1 L1472.4,445.1 L1432.3,468.9 L1387.8,487.8 L1339.7,501.5 L1289.4,509.8 L1238.1,513.3 L1187.3,512.6 L1137.8,508.8 L1090.3,503.3 L1044.9,497.2 L1001.3,491.7 L958.9,487.5 L916.9,485.0 L874.3,484.2 L830.4,484.6 L784.7,485.1 L737.3,484.9 L688.6,482.6 L639.3,477.1 L590.5,467.7 L543.6,453.7 L499.8,435.1 L460.1,411.9 L425.2,384.8 L395.5,354.6 L370.9,321.9 L351.0,287.7 L335.1,252.7 L322.5,217.3 L312.5,181.8 L304.6,146.3 L298.7,110.9 L294.9,75.5 L293.7,40.0 L295.7,4.6 L301.5,-30.6 L311.8,-65.2 L326.9,-98.7 L347.0,-130.7 L371.6,-160.7 L400.0,-188.4 L431.3,-214.0 L464.5,-237.4 L498.4,-259.3 L532.2,-280.3 L565.4,-301.1 L597.9,-322.3 L629.8,-344.5 L662.0,-368.0 L695.2,-392.5 L730.4,-417.6 L768.5,-442.3 L809.9,-465.3 L854.9,-485.5 L903.2,-501.3 L954.0,-511.7 L1006.2,-515.9 L1058.5,-513.5 L1109.6,-504.5 L1158.3,-489.6 L1203.6,-469.7 L1245.1,-446.0 L1282.8,-419.8 L1317.0,-392.4 L1348.5,-364.7 L1378.1,-337.4 L1406.7,-311.1 L1435.1,-285.5 L1463.5,-260.5 L1492.1,-235.6 L1520.4,-210.1 L1547.8,-183.6 L1573.4,-155.7 L1596.2,-126.1 L1615.4,-95.0 L1630.4,-62.4 L1640.9,-28.8 L1647.0,5.4 L1649.1,40.0Z"/><path d="M1706.3,40.0 L1705.3,77.6 L1700.0,115.0 L1691.1,152.0 L1679.3,188.5 L1665.1,224.7 L1648.8,260.6 L1630.2,296.1 L1609.0,331.2 L1584.6,365.4 L1556.4,398.3 L1523.9,429.1 L1486.7,456.9 L1445.0,480.9 L1399.2,500.4 L1350.2,515.0 L1299.0,524.5 L1246.8,529.2 L1194.9,529.9 L1144.1,527.5 L1095.0,523.2 L1047.9,518.3 L1002.3,513.9 L957.8,510.8 L913.4,509.4 L868.2,509.7 L821.4,511.3 L772.5,513.1 L721.5,514.0 L668.7,512.7 L615.3,508.0 L562.3,498.7 L511.3,484.3 L463.9,464.6 L421.4,439.6 L384.8,410.0 L354.5,376.6 L330.7,340.5 L312.9,302.8 L300.2,264.2 L291.6,225.6 L286.0,187.4 L282.6,149.8 L280.6,112.8 L280.0,76.3 L280.7,40.0 L283.2,3.9 L288.3,-32.0 L296.6,-67.6 L308.9,-102.5 L325.5,-136.5 L346.4,-169.0 L371.5,-199.7 L400.0,-228.4 L431.3,-255.3 L464.4,-280.5 L498.4,-304.5 L532.8,-327.9 L567.3,-351.3 L602.1,-375.1 L637.4,-399.5 L674.1,-424.6 L712.8,-449.9 L754.4,-474.4 L799.2,-497.1 L847.5,-516.7 L898.9,-531.9 L952.6,-541.5 L1007.6,-544.6 L1062.4,-540.8 L1115.7,-530.2 L1166.3,-513.4 L1213.0,-491.2 L1255.5,-465.1 L1293.7,-436.4 L1328.1,-406.6 L1359.5,-376.7 L1389.0,-347.8 L1417.8,-320.2 L1446.9,-294.0 L1476.8,-268.8 L1507.9,-244.1 L1539.7,-219.1 L1571.6,-193.0 L1602.5,-165.3 L1631.2,-135.6 L1656.4,-103.7 L1677.0,-69.7 L1692.4,-34.2 L1702.1,2.6 L1706.3,40.0Z"/><path d="M1765.0,40.0 L1763.6,80.6 L1756.1,120.8 L1743.4,160.2 L1726.6,198.6 L1706.5,235.9 L1683.9,272.2 L1659.2,307.5 L1632.4,342.0 L1603.2,375.4 L1571.2,407.4 L1535.9,437.7 L1497.1,465.4 L1454.5,489.9 L1408.4,510.5 L1359.4,526.8 L1308.2,538.4 L1255.8,545.6 L1203.2,548.8 L1151.3,549.0 L1100.7,547.0 L1051.5,544.1 L1003.6,541.3 L956.5,539.5 L909.2,539.2 L860.9,540.2 L810.9,542.3 L758.7,544.5 L704.3,545.5 L648.0,544.2 L591.0,539.1 L534.6,529.2 L480.4,513.6 L430.3,492.2 L385.8,465.0 L348.1,432.8 L317.8,396.4 L295.1,357.0 L279.5,315.9 L270.0,274.2 L265.2,232.7 L263.7,192.1 L264.2,152.7 L265.6,114.4 L267.3,76.9 L269.2,40.0 L271.5,3.3 L274.9,-33.4 L280.3,-70.2 L288.7,-106.8 L300.9,-143.1 L317.4,-178.5 L338.5,-212.7 L363.8,-245.2 L393.0,-275.9 L425.3,-304.8 L459.9,-332.0 L496.2,-358.0 L533.6,-383.2 L572.0,-408.1 L611.5,-432.8 L652.5,-457.5 L695.4,-481.7 L741.0,-504.9 L789.4,-526.1 L840.9,-544.2 L895.2,-557.8 L951.4,-566.0 L1008.7,-567.8 L1065.5,-562.8 L1120.7,-550.9 L1172.8,-532.8 L1221.0,-509.3 L1264.6,-481.8 L1303.7,-451.7 L1338.9,-420.5 L1371.0,-389.4 L1401.4,-359.5 L1431.2,-331.2 L1461.8,-304.6 L1493.9,-279.4 L1528.0,-254.9 L1563.7,-230.2 L1600.2,-204.3 L1636.4,-176.5 L1670.8,-146.2 L1701.5,-113.3 L1727.3,-77.7 L1746.9,-39.8 L1759.5,-0.4 L1765.0,40.0Z"/><path d="M1822.7,40.0 L1820.0,83.5 L1809.5,126.4 L1792.4,167.9 L1769.9,207.8 L1743.5,245.8 L1714.3,282.2 L1683.3,317.0 L1650.9,350.5 L1617.1,382.9 L1581.7,414.0 L1544.4,443.7 L1504.6,471.6 L1462.0,497.0 L1416.5,519.4 L1368.3,538.2 L1317.8,553.0 L1265.7,563.7 L1212.8,570.7 L1159.9,574.4 L1107.5,575.6 L1056.0,575.3 L1005.2,574.6 L954.8,574.0 L904.2,574.3 L852.6,575.4 L799.3,577.0 L743.9,578.3 L686.4,578.3 L627.3,575.7 L567.6,569.2 L508.7,557.6 L452.4,540.2 L400.5,516.7 L354.8,487.2 L316.6,452.4 L286.6,413.2 L265.0,371.0 L251.3,327.0 L244.3,282.6 L242.6,238.8 L244.3,196.3 L247.8,155.3 L251.6,115.8 L254.7,77.6 L256.7,40.0 L257.8,2.6 L258.8,-35.1 L260.6,-73.3 L264.6,-112.0 L272.0,-150.9 L283.7,-189.6 L300.6,-227.6 L322.8,-264.2 L350.2,-299.0 L382.1,-331.6 L417.9,-362.1 L456.8,-390.5 L497.9,-417.1 L540.8,-442.3 L585.3,-466.4 L631.3,-489.6 L679.0,-511.8 L728.9,-532.5 L781.0,-551.2 L835.6,-566.8 L892.3,-578.3 L950.5,-584.7 L1009.5,-585.3 L1067.9,-579.4 L1124.5,-567.0 L1178.1,-548.6 L1227.8,-524.9 L1273.0,-497.2 L1313.8,-466.9 L1350.6,-435.4 L1384.4,-404.1 L1416.5,-373.9 L1448.4,-345.3 L1481.3,-318.6 L1516.2,-293.3 L1553.5,-268.6 L1593.0,-243.7 L1634.0,-217.6 L1674.9,-189.2 L1714.1,-157.9 L1749.6,-123.5 L1779.6,-85.9 L1802.3,-45.6 L1816.9,-3.3 L1822.7,40.0Z"/><path d="M1876.8,40.0 L1872.0,86.2 L1858.1,131.4 L1836.2,174.8 L1808.0,215.9 L1775.3,254.4 L1739.8,290.6 L1702.9,324.7 L1665.3,357.2 L1627.5,388.5 L1589.5,418.8 L1550.8,448.3 L1510.9,476.8 L1469.1,503.7 L1424.9,528.5 L1378.1,550.7 L1328.7,569.6 L1277.2,584.9 L1224.1,596.4 L1170.0,604.4 L1115.6,609.4 L1061.2,612.2 L1007.0,613.4 L952.9,613.8 L898.6,614.0 L843.3,614.2 L786.7,614.1 L728.5,613.4 L668.6,611.0 L607.4,605.8 L546.1,596.7 L485.8,582.7 L428.4,563.0 L375.7,537.1 L329.5,505.4 L291.0,468.2 L261.3,426.8 L240.4,382.4 L227.8,336.3 L222.4,289.8 L222.5,244.2 L226.0,200.1 L231.1,157.9 L235.9,117.5 L239.3,78.4 L240.6,40.0 L239.8,1.7 L237.8,-37.3 L235.7,-77.2 L235.2,-118.2 L237.8,-160.1 L245.1,-202.4 L258.2,-244.3 L277.7,-285.1 L303.8,-323.9 L336.1,-360.2 L373.9,-393.6 L416.1,-423.9 L461.7,-451.4 L509.9,-476.2 L560.0,-498.9 L611.4,-519.7 L664.3,-538.9 L718.4,-556.3 L774.2,-571.6 L831.4,-584.1 L890.2,-593.2 L949.9,-597.9 L1010.1,-597.5 L1069.6,-591.4 L1127.5,-579.4 L1182.6,-561.9 L1234.1,-539.3 L1281.5,-512.8 L1324.7,-483.5 L1364.2,-452.9 L1400.8,-422.1 L1435.8,-392.1 L1470.6,-363.6 L1506.4,-336.6 L1544.4,-310.8 L1585.0,-285.6 L1627.9,-259.9 L1672.5,-232.7 L1717.2,-203.1 L1760.0,-170.3 L1798.9,-133.9 L1831.5,-94.1 L1856.2,-51.2 L1871.5,-6.2 L1876.8,40.0Z"/><path d="M1924.7,40.0 L1917.5,88.6 L1899.9,135.8 L1873.5,180.7 L1840.1,222.7 L1801.9,261.6 L1760.9,297.5 L1718.9,331.0 L1677.1,362.7 L1636.3,393.2 L1596.4,423.1 L1557.2,452.9 L1517.8,482.4 L1477.3,511.5 L1434.8,539.5 L1389.8,565.7 L1341.7,589.4 L1290.8,609.8 L1237.3,626.5 L1181.7,639.3 L1124.8,648.3 L1067.1,654.0 L1009.1,656.8 L950.9,657.6 L892.5,656.9 L833.6,655.1 L773.9,652.2 L713.3,648.0 L651.7,642.0 L589.5,633.1 L527.5,620.6 L466.9,603.5 L409.4,581.0 L356.6,552.9 L310.2,519.1 L271.6,480.3 L241.7,437.4 L220.6,391.5 L208.1,344.0 L202.7,296.3 L202.9,249.5 L206.6,204.3 L211.6,161.0 L216.1,119.5 L218.6,79.4 L218.3,40.0 L215.2,0.4 L210.1,-40.1 L204.4,-82.1 L199.8,-125.7 L198.4,-170.7 L202.0,-216.6 L212.2,-262.4 L230.0,-307.1 L255.8,-349.8 L289.3,-389.3 L329.7,-425.2 L376.0,-456.9 L426.7,-484.6 L480.6,-508.4 L536.6,-528.9 L593.7,-546.7 L651.6,-562.1 L710.0,-575.6 L768.9,-587.1 L828.5,-596.5 L888.7,-603.1 L949.5,-606.4 L1010.4,-605.6 L1070.8,-600.2 L1129.9,-589.7 L1186.8,-574.2 L1240.6,-554.1 L1290.9,-530.0 L1337.5,-502.9 L1380.7,-474.1 L1421.1,-444.5 L1460.0,-415.1 L1498.4,-386.5 L1537.7,-358.9 L1578.8,-332.2 L1622.2,-305.6 L1667.8,-278.3 L1714.7,-249.4 L1761.6,-217.8 L1806.4,-182.8 L1846.9,-144.1 L1880.8,-101.8 L1905.9,-56.4 L1920.8,-8.7 L1924.7,40.0Z"/><path d="M1964.6,40.0 L1954.9,90.5 L1934.2,139.3 L1904.1,185.5 L1866.6,228.3 L1824.1,267.6 L1778.9,303.5 L1733.2,336.6 L1688.4,367.9 L1645.5,398.2 L1604.7,428.3 L1565.5,458.9 L1527.1,490.1 L1488.2,521.8 L1447.6,553.5 L1404.2,584.3 L1357.3,613.1 L1306.7,638.9 L1252.4,660.9 L1194.9,678.5 L1135.0,691.3 L1073.6,699.5 L1011.3,703.4 L948.7,703.8 L886.2,701.2 L823.8,696.3 L761.4,689.4 L699.0,680.7 L636.4,669.9 L574.1,656.5 L512.5,639.9 L452.6,619.2 L395.6,594.0 L343.2,563.9 L296.8,528.7 L257.7,488.9 L226.9,445.3 L204.5,399.0 L190.3,351.0 L183.3,302.8 L181.7,255.2 L183.7,209.1 L187.0,164.9 L189.7,122.3 L190.3,80.9 L188.0,40.0 L182.6,-1.3 L174.9,-43.8 L166.3,-88.1 L158.8,-134.4 L154.6,-182.5 L155.9,-231.8 L164.5,-281.2 L181.8,-329.5 L208.2,-375.4 L243.8,-417.6 L287.6,-455.3 L338.3,-487.9 L394.4,-515.2 L454.1,-537.5 L515.9,-555.4 L578.5,-569.7 L641.1,-581.2 L703.4,-590.7 L765.1,-598.5 L826.5,-604.7 L887.9,-609.3 L949.3,-611.8 L1010.7,-611.4 L1071.9,-607.6 L1132.3,-599.7 L1191.2,-587.5 L1248.0,-570.9 L1302.0,-550.3 L1352.9,-526.3 L1400.8,-499.8 L1446.0,-471.8 L1489.4,-443.0 L1532.0,-414.1 L1574.8,-385.5 L1618.7,-357.0 L1664.2,-328.2 L1711.1,-298.4 L1759.0,-266.8 L1806.3,-232.5 L1851.2,-194.9 L1891.4,-153.6 L1924.8,-108.8 L1949.0,-60.9 L1962.6,-10.9 L1964.6,40.0Z"/><path d="M1995.4,40.0 L1983.7,92.0 L1960.8,142.1 L1928.4,189.3 L1888.4,232.9 L1843.3,272.8 L1795.7,309.0 L1747.9,342.4 L1701.5,374.0 L1657.6,404.7 L1616.6,435.7 L1577.9,467.7 L1540.6,501.2 L1503.1,536.0 L1464.0,571.6 L1421.9,606.9 L1375.6,640.8 L1324.7,671.9 L1269.0,698.9 L1209.1,720.7 L1145.9,736.7 L1080.3,746.8 L1013.5,751.1 L946.5,750.2 L880.0,744.9 L814.3,735.9 L749.7,724.1 L686.1,710.0 L623.4,693.7 L561.7,675.2 L501.3,654.2 L442.7,630.1 L386.9,602.4 L335.0,570.6 L288.3,534.8 L248.1,494.9 L215.2,451.6 L190.1,405.6 L172.5,358.0 L161.8,309.8 L156.6,262.0 L155.0,215.2 L155.0,169.9 L154.9,125.9 L153.1,82.8 L148.6,40.0 L141.4,-3.4 L132.0,-48.3 L121.9,-95.1 L113.1,-144.1 L107.9,-195.1 L108.6,-247.4 L117.3,-299.8 L135.3,-351.0 L163.6,-399.4 L201.9,-443.6 L249.5,-482.6 L304.8,-515.4 L366.1,-542.0 L431.3,-562.6 L498.5,-577.8 L566.0,-588.7 L632.8,-596.5 L698.3,-602.2 L762.3,-606.7 L825.2,-610.5 L887.2,-613.7 L949.1,-616.1 L1011.0,-617.0 L1073.0,-615.7 L1135.0,-611.3 L1196.5,-603.2 L1256.8,-591.1 L1315.3,-574.7 L1371.3,-554.3 L1424.7,-530.5 L1475.4,-504.0 L1523.9,-475.6 L1570.7,-446.0 L1616.8,-415.5 L1662.8,-384.4 L1709.3,-352.5 L1756.2,-319.3 L1803.2,-284.2 L1849.0,-246.6 L1892.0,-205.9 L1930.2,-161.8 L1961.5,-114.5 L1983.8,-64.5 L1995.4,-12.6 L1995.4,40.0Z"/><path d="M2017.2,40.0 L2004.4,93.1 L1980.8,144.2 L1947.8,192.4 L1907.3,237.0 L1861.8,277.7 L1813.8,315.0 L1765.5,349.4 L1718.8,382.0 L1674.9,414.0 L1634.1,446.6 L1596.0,480.7 L1559.5,516.7 L1522.9,554.7 L1484.5,594.1 L1442.8,633.7 L1396.3,672.2 L1344.2,707.8 L1286.6,739.0 L1223.8,764.2 L1156.8,782.7 L1087.0,793.8 L1015.7,797.6 L944.4,794.6 L874.2,785.8 L805.7,772.2 L739.4,754.9 L675.2,734.9 L612.9,713.0 L552.5,689.3 L493.7,663.9 L436.7,636.6 L382.1,606.9 L330.6,574.3 L283.1,538.5 L240.8,499.4 L204.6,457.3 L175.2,412.5 L152.5,365.9 L136.3,318.2 L125.6,270.4 L118.9,222.9 L114.5,176.3 L110.8,130.5 L106.4,85.3 L100.2,40.0 L92.0,-6.0 L82.5,-53.4 L72.7,-102.9 L64.6,-154.4 L60.4,-207.9 L62.5,-262.6 L72.9,-317.3 L93.1,-370.5 L124.0,-420.7 L165.6,-466.2 L217.0,-505.8 L276.7,-538.6 L342.7,-564.3 L412.6,-583.1 L484.3,-596.0 L555.9,-604.1 L626.1,-608.8 L694.2,-611.5 L760.0,-613.6 L823.9,-615.8 L886.6,-618.5 L948.8,-621.6 L1011.3,-624.5 L1074.6,-626.5 L1138.6,-626.3 L1203.1,-622.9 L1267.6,-615.6 L1331.1,-603.6 L1392.8,-587.0 L1452.2,-565.8 L1508.7,-540.6 L1562.3,-512.1 L1613.3,-481.0 L1662.1,-447.9 L1709.3,-413.3 L1755.5,-377.4 L1800.9,-340.0 L1845.1,-300.7 L1887.6,-259.3 L1927.0,-215.3 L1961.6,-168.5 L1989.6,-119.0 L2009.2,-67.1 L2018.7,-13.8 L2017.2,40.0Z"/></svg></div>
+  <div class="gut"><div class="wrap">
+    <div class="brandbar">
+      <a class="brand" href="#hoy" aria-label="RAGUE INDEXES, inicio" id="brandLogo"></a>
+      <div class="idxsel" role="group" aria-label="Índice">
+        <button class="idx" aria-pressed="true" type="button">RINEWS <i>Nasdaq-100</i></button>
+        <button class="idx" disabled type="button" title="No superó la prueba nº 22 v2">RIEEWS <i>EURO STOXX 50 · no supera</i></button>
+        <button class="idx" disabled type="button" title="Superó la prueba nº 23; 6 meses de registro en vivo">RISEWS <i>S&amp;P 500 · en vivo</i></button>
+      </div>
+    </div>
+    <div class="herotext">
+      <div class="eyebrow">RINEWS · Rague Nasdaq Early Warning System</div>
+      <h1 id="heroTitle">Sistema de alerta temprana para invertir en el Nasdaq-100</h1>
+      <p id="heroSub">Cada día calcula qué parte de tu capital conviene tener invertida, con modelos de machine learning y deep learning validados fuera de muestra.</p>
+    </div>
+  </div></div>
+</header>
+
+<nav class="nav gut" aria-label="Secciones"><div class="wrap navin">
+  <div class="seg" id="nav"><a href="#hoy">Hoy</a><a href="#simulador">Simulador</a><a href="#metricas">Métricas</a><a href="#mercados">Mercados</a><a href="#noticias">Noticias</a><a href="#validacion">Validación</a><a href="#ayuda">Ayuda</a><a href="#faq">FAQ</a></div>
+  <div class="stamp" id="stamp"></div>
+</div></nav>
+
+<nav class="tabbar" aria-label="Secciones">
+  <a href="#hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/></svg>Hoy</a>
+  <a href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-6 4 3 7-9"/><path d="M14 7h5v5"/></svg>Simulador</a>
+  <a href="#metricas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Métricas</a>
+  <a href="#noticias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Noticias</a>
+  <button type="button" id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Más</button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="Más secciones"><div class="pan"><div class="grab"></div>
+  <a href="#mercados">Otros mercados <span>›</span></a><a href="#validacion">Validación <span>›</span></a><a href="#ayuda">Ayuda: cómo funciona <span>›</span></a><a href="#legal">Aviso legal y privacidad <span>›</span></a><a href="#faq">Preguntas frecuentes <span>›</span></a>
+</div></div>
+
+<main class="gut"><div class="wrap">
+
+<!-- ================= HOY ================= -->
+<section class="view" id="v-hoy">
+  <div class="signal">
+    <div class="card stack" id="actionCard"><p class="muted">Cargando…</p></div>
+    <div class="card gauge" id="gauge"></div>
+  </div>
+
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Los 2 ETF para seguir las señales de RINEWS</h3><span class="note">Datos de justETF a 26/11/2026</span></div>
+    <div class="grid2" id="etfs"></div>
+    <div class="alloc" id="allocBar" aria-label="Reparto de hoy"></div>
+    <div class="legend" id="allocLeg"></div>
+  </div>
+
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Tu plan para la próxima sesión</h3><span class="note" id="planWhen"></span></div>
+    <div class="grid3" style="gap:12px">
+      <div class="field"><label for="cap">Tu capital (€)</label><input class="amt num" id="cap" type="text" inputmode="numeric" min="1000" step="1000" value="100000"></div>
+      <div class="field"><span class="lab">Situación actual</span><div class="seg2" id="sit"><button type="button" data-v="cash" aria-pressed="true">Desde liquidez</button><button type="button" data-v="follow" aria-pressed="false">Ya sigo el índice</button></div></div>
+      <div class="field"><span class="lab">Forma de entrar</span><div class="seg2" id="stg"><button type="button" data-v="1" aria-pressed="false">De una vez</button><button type="button" data-v="3" aria-pressed="true">3 tramos</button><button type="button" data-v="5" aria-pressed="false">5 tramos</button></div></div>
+    </div>
+    <div class="field" style="max-width:520px"><span class="lab">Apalancamiento</span><div class="seg2" id="lev"><button type="button" data-v="1.25" aria-pressed="true">Permitido (hasta 125 %)</button><button type="button" data-v="1" aria-pressed="false">Sin apalancar (máx. 100 %)</button></div></div>
+    <div class="boxes" id="planBoxes"></div>
+    <div class="callout" id="planText"></div>
+    <div class="steps2" id="planSteps"></div>
+  </div>
+
+  <div class="card stack" id="levCard">
+    <h3>Apalancamiento: qué es y cómo jugarlo con 2 ETF</h3>
+    <p class="small"><b>Apalancarse es invertir más del 100 % de tu capital.</b> Con 100.000 € y una exposición del 125 %, tu cartera se mueve como si tuvieras 125.000 € en el índice: si el índice sube un 1 %, ganas un 1,25 %; si cae un 1 %, pierdes un 1,25 %. Las ganancias y las pérdidas se amplían por igual.</p>
+    <p class="small">No hace falta pedir un préstamo ni operar con derivados. Basta combinar <b>dos ETF</b>: uno normal (1x), que sigue al índice uno a uno, y uno apalancado (2x), que busca moverse el doble que el índice <b>cada día</b>.</p>
+
+    <h4 style="margin:6px 0 0">1 · El reparto: una regla fija</h4>
+    <div class="formula" style="font-size:1rem;padding:16px">
+      <span>Si la exposición <b>E</b> ≤ 100 %:</span><span>ETF 1x = <b>E</b></span><span>·</span><span>Liquidez = <b>100 % − E</b></span>
+    </div>
+    <div class="formula" style="font-size:1rem;padding:16px">
+      <span>Si <b>E</b> &gt; 100 %:</span><span>ETF 2x = <b>E − 100 %</b></span><span>·</span><span>ETF 1x = <b>200 % − E</b></span><span>·</span><span>Liquidez = 0</span>
+    </div>
+    <p class="small muted">Por qué funciona: 1x × (200 % − E) + 2x × (E − 100 %) = E. Siempre se usa el mínimo posible de ETF 2x.</p>
+
+    <div class="card" style="box-shadow:none;background:var(--bg-soft,transparent)">
+      <b class="small">Pruébalo</b>
+      <div class="row" style="gap:16px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <label class="small">Capital (€) <input id="lvCap" type="text" inputmode="numeric" min="1000" step="1000" value="100000" style="width:130px"></label>
+        <label class="small" style="flex:1;min-width:220px">Exposición <b id="lvEv">125 %</b><br><input id="lvE" type="range" min="30" max="125" step="5" value="125" style="width:100%;border:0;padding:0;background:none;box-shadow:none;height:28px;accent-color:var(--teal)"></label>
+      </div>
+      <div class="kv" id="lvOut" style="margin-top:10px"></div>
+      <p class="small muted" id="lvMove" style="margin:6px 0 0"></p>
+    </div>
+
+    <h4 style="margin:6px 0 0">2 · Cómo jugarlo cuando cambia la señal (ejemplo con 100.000 €)</h4>
+    <div class="tw" style="box-shadow:none"><table>
+      <thead><tr><th>Señal</th><th>Exposición</th><th>ETF 1x</th><th>ETF 2x</th><th>Liquidez</th><th>Qué haces</th></tr></thead>
+      <tbody>
+        <tr><td>Entrar parcial</td><td>60 %</td><td>60.000 €</td><td>0 €</td><td>40.000 €</td><td>Comprar 60.000 € de 1x</td></tr>
+        <tr><td>Aumentar</td><td>100 %</td><td>100.000 €</td><td>0 €</td><td>0 €</td><td>Comprar 40.000 € de 1x</td></tr>
+        <tr><td>Apalancar</td><td>125 %</td><td>75.000 €</td><td>25.000 €</td><td>0 €</td><td>Vender 25.000 € de 1x y comprar 25.000 € de 2x</td></tr>
+        <tr><td>Reducir</td><td>80 %</td><td>80.000 €</td><td>0 €</td><td>20.000 €</td><td>Vender todo el 2x (25.000 €) y comprar 5.000 € de 1x</td></tr>
+        <tr><td>Defensa</td><td>30 %</td><td>30.000 €</td><td>0 €</td><td>70.000 €</td><td>Vender 50.000 € de 1x</td></tr>
+      </tbody></table></div>
+    <p class="small muted">Para simplificar, el ejemplo no incluye las ganancias o pérdidas entre un paso y otro: en la práctica, «Tu plan» calcula las órdenes con tu capital del momento. Orden de las operaciones: <b>primero vende y después compra</b>. Si la exposición baja de 100 %, el 2x es lo primero que sale.</p>
+
+    <h4 style="margin:6px 0 0">3 · Lo que hay que saber del ETF 2x: el reajuste diario</h4>
+    <p class="small">El 2x duplica el movimiento de <b>cada día</b>, no el de un mes o un año. Ejemplos calculados con 100 € de partida:</p>
+    <div class="tw" style="box-shadow:none"><table>
+      <thead><tr><th>Mercado (5 o 4 sesiones)</th><th>Índice</th><th>ETF 2x</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr><td>Subida continua: +2 % cinco días</td><td class="up">+10,41 %</td><td class="up">+21,67 %</td><td>Más del doble: la tendencia juega a favor</td></tr>
+        <tr><td>Bajada continua: −2 % cinco días</td><td class="dn">−9,61 %</td><td class="dn">−18,46 %</td><td>Algo menos del doble</td></tr>
+        <tr><td>Lateral: +5 %, −5 %, +5 %, −5 %</td><td class="dn">−0,50 %</td><td class="dn">−1,99 %</td><td>Pierde unas 4 veces más: es el «efecto volatilidad»</td></tr>
+      </tbody></table></div>
+    <p class="small">Por eso el índice solo usa el 2x cuando la volatilidad es <b>baja</b> y el riesgo de caída es menor de lo normal, nunca por encima del 25 % de la cartera.</p>
+
+    <div class="grid2">
+      <div class="stack small"><b>Paso a paso</b>
+        <span>1. Abre una cuenta en un bróker con ETF UCITS (en España los ETF de EE. UU. como QQQ o SPY no suelen estar disponibles para particulares).</span>
+        <span>2. Busca cada ETF por su <b>ISIN</b> (más abajo), no por el nombre.</span>
+        <span>3. Consulta la señal cada día antes de la apertura europea.</span>
+        <span>4. Usa «Tu plan» para saber cuánto comprar o vender de cada ETF. Opera en la apertura con órdenes limitadas cerca del precio.</span>
+        <span>5. Si la señal dice «Mantener», no hagas nada: la banda de 10 puntos evita operar por cambios pequeños.</span>
+        <span>6. Revisa al menos una vez al mes que el peso del 2x no se ha desviado del objetivo.</span>
+      </div>
+      <div class="stack small"><b>Riesgos y costes</b>
+        <span>• Con el 2x las caídas también se duplican en el día.</span>
+        <span>• Coste: TER del 2x (0,60 % al año) y réplica sintética mediante swap, con riesgo de contraparte limitado por la normativa UCITS. El histórico simula el apalancamiento con financiación al tipo monetario + 0,5 %.</span>
+        <span>• Fiscalidad en España (resumen; consulta a tu asesor): las ventas de ETF tributan en la base del ahorro y <b>no se benefician del régimen de traspasos</b> de los fondos (art. 94 LIRPF). Si vendes con pérdidas y recompras el mismo ETF en los dos meses siguientes, la pérdida no se computa hasta que vendas esos valores (art. 33.5.f LIRPF).</span>
+      </div>
+    </div>
+
+    <h4 style="margin:6px 0 0">4 · Los 2 ETF de cada índice</h4>
+    <div class="grid2">
+      <div class="stack small"><b>Nasdaq-100 · RINEWS <span class="pill b">En uso</span></b>
+        <span>1x: iShares Nasdaq 100 UCITS (Acc)<br><span class="note">IE00B53SZB19</span></span>
+        <span>2x: Amundi Nasdaq-100 Daily (2x) Leveraged UCITS<br><span class="note">FR0010342592</span></span></div>
+      <div class="stack small"><b>EURO STOXX 50 · RIEEWS <span class="pill r">No supera</span></b>
+        <span>1x: iShares Core EURO STOXX 50 UCITS (Acc)<br><span class="note">IE00B53L3W79</span></span>
+        <span>2x: Amundi EURO STOXX 50 Daily (2x) Leveraged UCITS (Acc)<br><span class="note">FR0010468983</span></span></div>
+      <div class="stack small"><b>S&amp;P 500 · RISEWS <span class="pill b">Registro en vivo</span></b>
+        <span>1x: iShares Core S&amp;P 500 UCITS (Acc)<br><span class="note">SXR8 (Xetra) · ISIN pendiente de confirmar</span></span>
+        <span>2x: Xtrackers S&amp;P 500 2x Leveraged Daily Swap UCITS 1C<br><span class="note">DBPG (Xetra) · ISIN pendiente de confirmar</span></span></div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <h3>Cómo leer las señales</h3>
+    <div class="rules2">
+      <div class="r2"><b><span class="dot" style="background:var(--green)"></span>Aumentar</b>RINEWS sube la exposición al menos 10 puntos: compra la diferencia en la apertura siguiente.</div>
+      <div class="r2"><b><span class="dot" style="background:var(--blue)"></span>Mantener</b>El cambio es menor de 10 puntos: no se opera, para no pagar costes por ruido.</div>
+      <div class="r2"><b><span class="dot" style="background:var(--amber)"></span>Reducir</b>RINEWS baja la exposición al menos 10 puntos: vende la diferencia y deja el resto en liquidez.</div>
+      <div class="r2"><b><span class="dot" style="background:var(--red)"></span>Mínimo defensivo</b>Nunca sale del todo: el suelo es un 30 % invertido. Con riesgo extremo se queda ahí.</div>
+    </div>
+  </div>
+
+  <div class="card stack"><div class="label">Componentes de la señal de hoy</div><div class="comp" id="comps"></div></div>
+  <div class="grid3" id="hcards"></div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Último año: exposición de RINEWS y Nasdaq-100</h3><div class="legend"><span><i style="background:var(--teal-soft);border:1px solid var(--teal)"></i>Exposición</span><span><i style="background:var(--ink)"></i>NDX</span></div></div>
+    <div class="chart" id="yearChart"></div><p class="note">Pasa el dedo o el ratón por el gráfico para ver cada día.</p>
+  </div>
+</section>
+
+<!-- ================= SIMULADOR ================= -->
+<section class="view" id="v-simulador">
+  <div class="head"><h2>Simulador</h2><p>Cuánto habría ganado tu capital siguiendo RINEWS frente a comprar y mantener el Nasdaq (QQQ, con dividendos), con cada entrada y salida. Señales fuera de muestra, ejecución en la apertura siguiente y costes incluidos.</p></div>
+
+  <div class="card stack" id="calcCard">
+    <div class="row" style="justify-content:space-between"><h3>Calculadora de entrada para hoy</h3><span class="pill t" id="calcState"></span></div>
+    <div class="grid2" style="gap:12px">
+      <div class="field"><label for="calcAmt">¿Cuánto quieres invertir? (€)</label><input class="amt num" id="calcAmt" type="text" inputmode="numeric" min="1000" step="1000" value="100000"></div>
+      <div class="callout" id="calcSum"></div>
+    </div>
+    <div class="steps2" id="calcSteps"></div>
+    <h3 style="margin-top:6px">Escalera de niveles de exposición</h3>
+    <p class="note">Cómo cambiaría la exposición de RINEWS si la volatilidad del Nasdaq bajara o subiera, con el riesgo de caída de hoy. Cuando la volatilidad baja, el índice amplía la posición; cuando sube, la reduce.</p>
+    <div class="tw" style="box-shadow:none"><table><thead><tr><th>Volatilidad (20 sesiones)</th><th>Exposición</th><th>Invertido</th><th>Acción frente a hoy</th></tr></thead><tbody id="ladder"></tbody></table></div>
+  </div>
+
+  <div class="simgrid">
+    <div class="card stack">
+      <div class="field"><label for="amt">Capital inicial (€)</label><input class="amt num" id="amt" type="text" inputmode="numeric" min="1000" step="1000" value="100000"></div>
+      <div class="grid2" style="gap:10px"><div class="field"><label for="d0">Desde</label><input id="d0" type="date"></div><div class="field"><label for="d1">Hasta</label><input id="d1" type="date"></div></div>
+      <div class="field"><span class="lab">Entrada inicial por tramos</span>
+        <div class="tranches" id="trPresets">
+          <button type="button" data-v="100" aria-pressed="true">De una vez</button>
+          <button type="button" data-v="50,50" aria-pressed="false">50/50</button>
+          <button type="button" data-v="34,33,33" aria-pressed="false">⅓ ⅓ ⅓</button>
+          <button type="button" data-v="25,25,25,25" aria-pressed="false">4 × 25 %</button>
+          <button type="button" data-v="20,30,50" aria-pressed="false">20/30/50</button>
+          <button type="button" data-v="50,30,20" aria-pressed="false">50/30/20</button>
+        </div>
+        <input id="trInput" value="100" aria-label="Porcentajes de cada tramo separados por comas">
+        <span class="note" id="trNote"></span>
+      </div>
+      <div class="field"><label for="trGap">Separación entre tramos</label><select id="trGap"><option value="1">Cada sesión</option><option value="5" selected>Cada semana (5 sesiones)</option><option value="21">Cada mes (21 sesiones)</option></select></div>
+      <div class="field"><span class="lab">Apalancamiento</span><div class="seg2" id="simLev"><button type="button" data-v="1.25" aria-pressed="true">Hasta 125 %</button><button type="button" data-v="1" aria-pressed="false">Sin apalancar</button></div></div>
+      <div class="field"><span class="lab">Cómo se ejecuta</span><div class="seg2" id="simMode"><button type="button" data-v="etf" aria-pressed="true">ETF 1x + 2x</button><button type="button" data-v="teo" aria-pressed="false">Teórico</button></div>
+        <span class="note" id="simModeNote"></span></div>
+      <div class="field"><span class="lab">Estrategia</span><div class="opts" id="opts"></div></div>
+    </div>
+    <div class="stack" style="min-width:0">
+      <div class="duel">
+        <div class="side r"><div class="label" id="lblS">RINEWS</div><div class="money" id="mS">—</div><div class="small num" id="dS"></div></div>
+        <div class="side"><div class="label">Comprar y mantener</div><div class="money" id="mB">—</div><div class="small num" id="dB"></div></div>
+      </div>
+      <div class="callout" id="verdict"></div>
+      <div class="card stack" style="padding:16px">
+        <div class="legend"><span><i style="background:var(--blue)"></i>Estrategia</span><span><i style="background:var(--grey-line)"></i>Comprar y mantener</span></div>
+        <div class="chart" id="eq"></div>
+        <div class="legend"><span><i style="background:var(--teal-soft);border:1px solid var(--teal)"></i>Exposición diaria</span><span><i style="background:var(--amber-soft);border:1px solid var(--amber)"></i>Tramo apalancado (ETF 2x)</span></div>
+        <div class="chart" id="expo"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Entradas y salidas</h3><span class="note" id="opsSum"></span></div>
+    <div class="tw" style="box-shadow:none"><table><thead><tr><th>Señal (cierre)</th><th>Se ejecuta</th><th>Acción</th><th>Exposición</th><th>Órdenes</th><th>Invertido después</th><th>Capital</th></tr></thead><tbody id="opsBody"></tbody></table></div>
+    <button class="more" id="opsMore" type="button">Ver todas</button>
+  </div>
+</section>
+
+<!-- ================= MÉTRICAS ================= -->
+<section class="view" id="v-metricas">
+  <div class="head"><h2>Métricas</h2><p id="metSub"></p></div>
+  <div class="grid3" id="kpis"></div>
+  <div class="grid2">
+    <div class="card stack"><h3>Captura de subidas y caídas</h3><p class="note">Por encima de la diagonal, la estrategia recoge más subidas que caídas: esa es la zona objetivo. Toca un punto para ver sus cifras.</p><div class="chart" id="capChart"></div></div>
+    <div class="card stack"><h3>Caída desde máximos: RINEWS frente al Nasdaq</h3><p class="note">Cuánto llegó a perder cada uno desde su último máximo.</p><div class="chart" id="ddChart"></div></div>
+  </div>
+  <div class="tw" id="metTable"></div>
+  <p class="note">¿Qué significa cada métrica? Consulta las <a href="#faq">preguntas frecuentes</a>.</p>
+</section>
+
+<!-- ================= MERCADOS ================= -->
+<section class="view" id="v-mercados">
+  <div class="head"><h2>Otros mercados</h2><p>La misma fórmula, sin ajustar, aplicada a otros índices para comprobar si funciona fuera del Nasdaq.</p></div>
+  <div class="grid2">
+    <div class="card stack"><div class="row"><span class="pill r">No supera</span><h3>RIEEWS · EURO STOXX 50</h3></div><p class="small">Rague Index Eurostoxx Early Warning System. Versión europea completa (prueba nº 22 v2): decisión al cierre europeo (17:30), datos del BCE, euro, materias primas, activos refugio y bancos europeos. Reduce la caída máxima (−29,6 % frente a −37,6 %), pero su Sharpe es peor (0,45 frente a 0,57) y rinde menos (7,4 % frente a 9,9 % anual). No supera el criterio: queda en investigación.</p><p class="note">ETF previstos: iShares Core EURO STOXX 50 UCITS ETF (Acc), ISIN IE00B53L3W79 (1x) · Amundi EURO STOXX 50 Daily (2x) Leveraged UCITS ETF Acc, ISIN FR0010468983 (2x).</p></div>
+    <div class="card stack"><div class="row"><span class="pill b">Registro en vivo</span><h3>RISEWS · S&amp;P 500</h3></div><p class="small">Rague Index S&amp;P Early Warning System. La versión con el modelo del Nasdaq reducía la caída máxima, pero no mejoraba el Sharpe (prueba nº 20). La versión 2 (prueba nº 23) adapta el modelo a un índice amplio: volatilidad objetivo propia, materias primas y activos refugio, rotación entre sectores y noticias macro de EE. UU. Resultado: 11,5 % frente a 13,3 % anual, caída máxima −19,1 % frente a −32,0 % y Sharpe 0,76 frente a 0,75. Supera el criterio por la mínima; como el periodo ya se había visto en la prueba nº 20, se publicará solo tras 6 meses de registro en vivo.</p><div id="risewsLive"></div></div>
+  </div>
+  <div class="callout" id="mktNote"></div>
+  <div class="tw" id="mktTable"></div>
+  <p class="note" id="mktFoot"></p>
+</section>
+
+<!-- ================= NOTICIAS ================= -->
+<section class="view" id="v-noticias">
+  <div class="head"><h2>Noticias</h2><p>Titulares archivados con su fecha de publicación original, y tono de la cobertura mediática mundial sobre el Nasdaq y las tecnológicas (GDELT).</p></div>
+  <div class="grid2">
+    <div class="card stack"><div class="label">Tono de las noticias · última sesión</div><div class="money" id="toneNow">—</div><p class="note" id="toneNote"></p></div>
+    <div class="card stack"><div class="label">Estado en el modelo</div><div id="newsStatus"></div></div>
+  </div>
+  <div class="card stack"><h3>Tono medio de 20 sesiones desde 2024</h3><div class="chart" id="toneChart"></div></div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><h3>Titulares archivados</h3>
+      <div class="tabs" id="nfilt"><button type="button" data-r="all" aria-pressed="true">Todos</button><button type="button" data-r="us" aria-pressed="false">EE. UU.</button><button type="button" data-r="eu" aria-pressed="false">Europa</button></div></div>
+    <p class="note">Fuentes: tarea diaria de RAGUE INDEXES (MarketWatch, Reserva Federal, BCE, Handelsblatt, con hora original) y la selección diaria de la app Sakata Management Center (fecha sin hora). Se archivan para revalidar las noticias en vivo; hoy no deciden.</p>
+    <div class="news" id="headlines"><p class="muted small">Cargando titulares…</p></div>
+  </div>
+</section>
+
+<!-- ================= VALIDACIÓN ================= -->
+<section class="view" id="v-validacion">
+  <div class="head"><h2>Validación</h2><p id="valSub"></p></div>
+  <div class="tabs" id="vtabs"><button type="button" data-t="dd" aria-pressed="true">Riesgo de caída</button><button type="button" data-t="dir" aria-pressed="false">Dirección</button><button type="button" data-t="q" aria-pressed="false">Cuantiles</button><button type="button" data-t="long" aria-pressed="false">Historia larga</button><button type="button" data-t="reg" aria-pressed="false">Registro de pruebas</button></div>
+  <div class="tw" id="vtable"></div>
+  <p class="note" id="vnote"></p>
+</section>
+
+<!-- ================= AYUDA ================= -->
+<section class="view" id="v-ayuda">
+  <div class="head"><h2>Cómo funciona RINEWS</h2><p>Un sistema de alerta temprana que combina deep learning, machine learning y control de riesgo para decidir, cada día, cuánto invertir en el Nasdaq-100.</p></div>
+
+  <div class="card stack">
+    <div class="label">La fórmula magistral</div>
+    <div class="formula" id="master">
+      <span class="fterm" tabindex="0" title="Exposición recomendada para mañana"><span class="fx">E<span class="sub">t</span></span><small>Exposición</small></span>
+      <span>=</span>
+      <span class="brk">[</span>
+      <span class="fterm" tabindex="0" title="Control de volatilidad: objetivo del 20 % anual dividido por la volatilidad de las últimas 20 sesiones"><span class="frac"><span>20 %</span><span><span class="fx">σ</span><span class="sub">20</span></span></span><small>Volatilidad</small></span>
+      <span>×</span>
+      <span class="fterm" tabindex="0" title="Ajuste por modelos: inversa de la raíz del riesgo relativo de caída previsto, limitada entre 0,70 y 1,15"><span><span class="brk" style="font-size:1.2em">(</span><span class="frac"><span>1</span><span>√<span class="fx">RR</span><span class="sub">t</span></span></span><span class="brk" style="font-size:1.2em">)</span><span class="sub">0,70 → 1,15</span></span><small>Deep learning + ML</small></span>
+      <span class="brk">]</span><span class="sub" style="font-size:.7em">30 % → 125 %</span>
+    </div>
+    <p class="note">Pasa el dedo o el ratón por cada término. <b>σ<sub>20</sub></b> es la volatilidad del Nasdaq-100 en las últimas 20 sesiones; <b>RR<sub>t</sub></b> es el riesgo relativo de una caída superior al 3 % (probabilidad prevista por el ensamble de modelos dividida por la frecuencia histórica). La exposición se limita entre el 30 % y el 125 % y solo se rebalancea si cambia al menos 10 puntos. El índice RINEWS de 0 a 100 es esa misma exposición en escala: <b>RINEWS = 100 × (E − 30 %) ÷ 95 %</b>.</p>
+    <div class="grid3" id="masterToday"></div>
+  </div>
+
+  <div class="stack"><h3>Los modelos que trabajan para ti</h3>
+    <div class="models">
+      <div class="model"><div class="ic">TCN</div><div class="kind">Deep learning · red neuronal</div><h4>Red convolucional temporal multitarea</h4><p>Lee los últimos 40 días de 55 indicadores como una secuencia, con convoluciones causales dilatadas que solo miran al pasado. Aprende a la vez dirección, rangos de rentabilidad y riesgo de caída, y comparte lo aprendido entre tareas. Se promedian 5 redes entrenadas con semillas distintas para estabilizarla.</p></div>
+      <div class="model"><div class="ic">MLP</div><div class="kind">Deep learning · red neuronal</div><h4>Perceptrón multicapa</h4><p>Red densa con normalización, dropout y regularización L2, disponible como arquitectura alternativa a la TCN dentro del mismo marco multitarea.</p></div>
+      <div class="model"><div class="ic">XGB</div><div class="kind">Machine learning · árboles</div><h4>XGBoost</h4><p>Cientos de árboles de decisión pequeños, cada uno corrigiendo los errores del anterior. Capta relaciones no lineales e interacciones entre indicadores (por ejemplo, volatilidad alta con crédito tensionado) y estima también cuantiles de rentabilidad.</p></div>
+      <div class="model"><div class="ic">RF</div><div class="kind">Machine learning · árboles</div><h4>Random Forest</h4><p>Un bosque de árboles independientes que votan. Muy robusto al ruido y a los datos atípicos: aporta estabilidad al conjunto.</p></div>
+      <div class="model"><div class="ic">EN</div><div class="kind">Estadística regularizada</div><h4>Regresión logística ElasticNet</h4><p>El modelo de referencia: lineal, transparente y difícil de sobreentrenar gracias a la penalización L1 + L2. Si los modelos complejos no le ganan, no se usan.</p></div>
+      <div class="model"><div class="ic">HMM</div><div class="kind">Modelo de estados ocultos</div><h4>Detector de regímenes</h4><p>Clasifica el mercado en calma, transición o estrés a partir de rentabilidad y volatilidad, usando solo la información disponible hasta ese día. El régimen entra como variable en el resto de modelos.</p></div>
+    </div>
+    <div class="callout t small"><b>Ensamble calibrado.</b> Las probabilidades de los cuatro modelos se calibran con el método de Platt en un bloque de datos que no se usó para entrenar, y se promedian. Así un 30 % de probabilidad significa, de verdad, que algo parecido ocurrió alrededor del 30 % de las veces.</div>
+  </div>
+
+  <div class="card stack">
+    <h3>Qué mira: 8 familias de indicadores</h3>
+    <div class="grid4 small" id="fams"></div>
+  </div>
+
+  <div class="card stack">
+    <h3>Cómo aprende sin hacer trampa</h3>
+    <p class="small">El modelo se entrena como si viviera en el pasado: en cada ventana solo ve datos anteriores, deja una separación de 5 sesiones, se calibra en un bloque intermedio y se pone a prueba en un periodo que nunca ha visto. Después avanza seis meses y repite. Son 32 ventanas desde 2011.</p>
+    <div class="wf" id="wfAnim"></div>
+    <div class="legend"><span><i style="background:var(--navy)"></i>Entrenamiento</span><span><i style="background:var(--grey-line)"></i>Embargo de 5 sesiones</span><span><i style="background:var(--teal)"></i>Calibración</span><span><i style="background:var(--green)"></i>Prueba fuera de muestra</span></div>
+    <p class="small">En el día a día, una tarea automática descarga los datos tras el cierre de Nueva York, reentrena la última ventana, registra la señal en un histórico que no se puede modificar y actualiza esta web.</p>
+  </div>
+
+  <div class="card stack">
+    <h3>Por qué no se sobreentrena</h3>
+    <div class="grid2 small">
+      <div class="stack"><span><b>1. Validación fuera de muestra.</b> Todas las cifras de esta web salen de periodos que el modelo no vio al entrenar. Nada de validación cruzada aleatoria.</span><span><b>2. Sin mirar al futuro.</b> Cada dato entra solo cuando ya estaba publicado (por ejemplo, el VIX de las 16:15 cuenta para el día siguiente). Escalado, recorte de extremos e imputación se calculan solo con datos de entrenamiento. 4 pruebas automáticas lo comprueban cada día.</span><span><b>3. Embargo y purga.</b> 5 sesiones de separación entre bloques para que las etiquetas de un bloque no se filtren al siguiente.</span></div>
+      <div class="stack"><span><b>4. Registro previo de pruebas.</b> Cada idea se anota antes de ver su resultado. Llevamos 26 y la mayoría no se adoptaron (las noticias o el stop loss fijo, por ejemplo).</span><span><b>5. Peso limitado de los modelos.</b> La base es una regla sin parámetros entrenados (volatilidad). Los modelos solo pueden mover la exposición entre −30 % y +15 %.</span><span><b>6. Prueba en vivo.</b> Desde noviembre de 2026 cada señal queda registrada antes de la apertura. Ningún cambio se adopta sin mejorar en ese registro.</span></div>
+    </div>
+  </div>
+
+  <div class="stack"><h3>Por qué usar RINEWS en lugar de comprar y mantener</h3>
+    <div class="why" id="whyCards"></div>
+    <div class="card stack"><h3>Caídas desde máximos, 2011–2026</h3><div class="chart" id="ddChart2"></div><p class="note">Comprar y mantener el Nasdaq exige aguantar caídas de más del 35 %. RINEWS reduce esas caídas porque recorta exposición cuando el riesgo sube, y la recupera cuando el mercado se calma.</p></div>
+    <div class="callout small">Frente a otros indicadores: una media móvil de 200 sesiones protege, pero pierde demasiadas subidas (12,9 % anual). El control de volatilidad simple se acerca a RINEWS; los modelos añaden la lectura del riesgo de caída y de los indicadores macro (prueba nº 21), con el mejor Sharpe de todas las alternativas probadas. Los datos están en Métricas y Validación.</div>
+  </div>
+
+  <div class="card stack"><h3>Cómo usarlo en 4 pasos</h3>
+    <div class="grid4 small">
+      <div class="stack"><b style="font-size:1.4rem;color:var(--teal)">1</b><span>Abre «Hoy» antes de la apertura: verás la señal (Aumentar, Mantener o Reducir) y la exposición.</span></div>
+      <div class="stack"><b style="font-size:1.4rem;color:var(--teal)">2</b><span>Escribe tu capital en «Tu plan»: te dice cuánto en cada ETF y cuánto en liquidez.</span></div>
+      <div class="stack"><b style="font-size:1.4rem;color:var(--teal)">3</b><span>Si empiezas de cero, entra por tramos. La calculadora del Simulador te propone cuántos.</span></div>
+      <div class="stack"><b style="font-size:1.4rem;color:var(--teal)">4</b><span>Repite cada día. Solo operas cuando la señal cambia al menos 10 puntos (unas 19 veces al año).</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="view" id="v-legal">
+  <div class="head"><h2>Aviso legal, privacidad y propiedad</h2><p>Condiciones de uso de RAGUE INDEXES. Última actualización: 27 de noviembre de 2026.</p></div>
+
+  <div class="card stack small">
+    <h3>1. Responsable del sitio</h3>
+    <p>Sitio personal y sin finalidad comercial: no vende productos ni servicios, no tiene publicidad y no cobra por su uso.</p>
+    <div class="kv"><span>Titular</span><span>Rague</span><span>Contacto</span><span><a href="mailto:jragueton@gmail.com">jragueton@gmail.com</a></span></div>
+  </div>
+
+  <div class="card stack small">
+    <h3>2. Propiedad intelectual e industrial</h3>
+    <p><b>© 2026 Rague. Todos los derechos reservados.</b> El software, los modelos, la metodología de cálculo, los textos, los gráficos, el diseño, las bases de datos y los logotipos de este sitio son obra original de su titular y están protegidos por el texto refundido de la Ley de Propiedad Intelectual (Real Decreto Legislativo 1/1996), incluida la protección de los programas de ordenador y de las bases de datos.</p>
+    <p><b>Marcas.</b> RAGUE INDEXES, RINEWS, RIEEWS, RISEWS y el logotipo de la R son signos distintivos de su titular. No se autoriza su uso sin permiso escrito.</p>
+    <p><b>Metodología propietaria y confidencial.</b> Los parámetros, los datos de entrenamiento, el código y el funcionamiento interno de los modelos constituyen secreto empresarial en el sentido de la Ley 1/2019, de Secretos Empresariales, y no se publican. Lo que se muestra en esta web es una descripción divulgativa, que no concede licencia alguna.</p>
+    <p><b>Usos prohibidos</b> sin autorización expresa y por escrito: reproducir, copiar, distribuir o comunicar públicamente total o parcialmente el contenido o las señales; extraer datos de forma automatizada (scraping); hacer ingeniería inversa de los modelos o del código; crear índices, productos o servicios derivados; y usar los nombres o el logotipo. El titular se reserva el ejercicio de todas las acciones civiles y penales que correspondan, incluidas las de cesación e indemnización de daños y perjuicios.</p>
+    <p>Para solicitar una licencia o comunicar un uso indebido: <a href="mailto:jragueton@gmail.com">jragueton@gmail.com</a>.</p>
+  </div>
+
+  <div class="card stack small">
+    <h3>3. Privacidad</h3>
+    <p><b>Este sitio no recoge datos personales:</b> no tiene formularios, registro, cookies propias ni herramientas de analítica o publicidad. Los importes que escribes en el plan, la calculadora o el simulador se procesan solo en tu navegador y no se envían a ningún servidor.</p>
+    <p><b>Alojamiento.</b> El sitio se sirve desde GitHub Pages (GitHub, Inc.). Como cualquier servidor web, GitHub puede registrar tu dirección IP por motivos técnicos y de seguridad, conforme a su propia declaración de privacidad.</p>
+    <p><b>Contacto por correo.</b> Si escribes a <a href="mailto:jragueton@gmail.com">jragueton@gmail.com</a>, tus datos se usarán solo para responderte y se conservarán el tiempo necesario para ello. Responsable: el titular indicado en el punto 1. Base jurídica: tu consentimiento al escribir (art. 6.1.a del Reglamento (UE) 2016/679, RGPD).</p>
+    <p><b>Tus derechos.</b> Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo al mismo correo, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Normativa: RGPD y Ley Orgánica 3/2018 (LOPDGDD).</p>
+  </div>
+
+  <div class="card stack small">
+    <h3>4. Información sobre inversión</h3>
+    <p>RAGUE INDEXES ofrece información cuantitativa general, igual para todos los usuarios, que no tiene en cuenta tu situación financiera, objetivos ni tolerancia al riesgo. <b>No es asesoramiento en materia de inversión ni una recomendación personalizada</b>, y el titular no es una empresa de servicios de inversión autorizada por la CNMV. Las cifras históricas son simulaciones fuera de muestra con supuestos simplificados; rentabilidades pasadas no garantizan rentabilidades futuras. Los productos apalancados pueden causar pérdidas superiores a las del índice. El autor puede mantener posiciones en los índices o ETF mencionados.</p>
+  </div>
+
+  <div class="card stack small">
+    <h3>5. Responsabilidad y ley aplicable</h3>
+    <p>El titular no garantiza la exactitud, continuidad ni disponibilidad de los datos, que proceden de fuentes de terceros (Yahoo Finance, FRED, BCE, GDELT, Alpha Vantage), y no responde de las decisiones tomadas a partir de esta web. Estas condiciones se rigen por la ley española.</p>
+  </div>
+</section>
+
+<section class="view" id="v-faq">
+  <div class="head"><h2>Preguntas frecuentes</h2><p>Las métricas explicadas para quien no ha invertido nunca.</p></div>
+  <div class="stack" id="faqList"></div>
+</section>
+
+</div></main>
+
+<footer class="foot gut">
+  <div class="wrap stack" style="gap:14px"><nav class="flinks" aria-label="Legal"><a href="#legal">Aviso legal</a><a href="#legal">Privacidad</a><a href="#legal">Propiedad intelectual</a><a href="mailto:jragueton@gmail.com">Contacto: jragueton@gmail.com</a></nav><p><b>Cláusula de salvaguarda.</b> RAGUE INDEXES y su indicador RINEWS son herramientas cuantitativas experimentales. No constituyen asesoramiento financiero ni recomendación personalizada de inversión. Los ETF mencionados se citan a título informativo; los datos proceden de justETF a 26/11/2026 y pueden cambiar. Los importes del plan y de la calculadora son cálculos orientativos a partir de la señal; antes de operar, valora tu situación, costes, fiscalidad y riesgo, y consulta a un profesional autorizado si lo necesitas. Los productos apalancados pueden generar pérdidas superiores a las del índice. Los resultados son simulaciones históricas fuera de muestra con supuestos simplificados (sin impuestos ni deslizamiento adicional); rentabilidades pasadas no garantizan rentabilidades futuras. Fuentes de datos: Yahoo Finance, FRED, BCE y GDELT.</p><p>© 2026 Rague · RAGUE INDEXES™ · Todos los derechos reservados. Prohibida la reproducción total o parcial sin autorización.</p></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Formato español con punto de miles SIEMPRE (Intl en es-ES no agrupa los números de 4 cifras: 8856 → 8.856) */
+const NF=(x,d=0)=>{if(x==null||isNaN(x))return"—";const neg=x<0&&Math.abs(x).toFixed(d)!==(0).toFixed(d);let [i,f]=Math.abs(x).toFixed(d).split(".");i=i.replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"-":"")+i+(f?","+f:"");};
+const NF1=x=>NF(x,1).replace(/,0$/,"");
+const val=id=>{const v=String($("#"+id).value).replace(/\s/g,"").replace(/\./g,"").replace(",",".");return parseFloat(v)||0;};
+const pct=(x,d=1)=>x==null||isNaN(x)?"—":NF(x*100,d)+" %";
+const spct=(x,d=1)=>x==null||isNaN(x)?"—":(x>=0?"+":"")+pct(x,d);
+const n2=(x,d=2)=>x==null||isNaN(x)?"—":NF(x,d);
+const eur=x=>NF(Math.round(x||0),0)+" €";
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fdate=d=>{const [y,m,dd]=d.split("-");return `${+dd} ${MES[+m-1]} ${y}`;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const LOGO=`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12406E"/><stop offset="1" stop-color="#0A2342"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="4" fill="url(#lgR)"/><path d="M7 17V7h10M47 7h10v10M57 47v10H47M17 57H7V47" fill="none" stroke="#3FC7D9" stroke-width="3" stroke-linecap="square"/><path d="M21 46V16h14l7 7v5l-7 7H21M33 35l10 11" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square"/></svg><span class="wm">RAGUE <span>INDEXES</span></span>`;
+const ETF=[
+ {k:"1x",name:"iShares Nasdaq 100 UCITS ETF (Acc)",isin:"IE00B53SZB19",tk:"SXRV",ter:"0,30 %",rep:"Física (réplica completa)",size:"24.986 M€",since:"2010",col:"var(--blue)",role:"ETF base (1x): sigue al Nasdaq-100 uno a uno."},
+ {k:"2x",name:"Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF",isin:"FR0010342592",tk:"L8I7",ter:"0,60 %",rep:"Sintética (swap)",size:"1.107 M€",since:"2006",col:"var(--teal)",role:"ETF apalancado (2x diario): solo para la parte por encima del 100 %."}];
+const VAR={rague:["RINEWS v1.4","Volatilidad + deep learning + ML + macro, 30–125 %"],rague13:["RINEWS v1.3","Versión anterior, sin indicadores macro nuevos"],ragueA:["RINEWS sin apalancar","Igual, con máximo del 100 %"],volB:["Control de volatilidad","Referencia simple, 30–125 %"],gradB:["Graduada por modelos","Solo riesgo ML, 30–125 %"],binary:["Dentro / fuera","Señal binaria"],sma:["Media de 200 sesiones","Referencia clásica"]};
+let S,R,cur="rague";const charts=[];
+
+/* ---------- navegación ---------- */
+$("#brandLogo").innerHTML=LOGO;
+const VIEWS=["hoy","simulador","metricas","mercados","noticias","validacion","ayuda","faq","legal"];
+function route(){const h=(location.hash||"#hoy").slice(1),v=VIEWS.includes(h)?h:"hoy";
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("#nav a,.tabbar a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  const inMore=["mercados","validacion","ayuda","faq","legal"].includes(v);$("#moreBtn").toggleAttribute("aria-current",inMore);if(inMore)$("#moreBtn").setAttribute("aria-current","page");
+  $("#sheet").classList.remove("open");requestAnimationFrame(redrawAll);}
+addEventListener("hashchange",()=>{route();const n=document.querySelector(".nav");window.scrollTo({top:Math.max(0,(n?.offsetTop||0)-4),behavior:"smooth"});});
+$("#moreBtn").addEventListener("click",()=>$("#sheet").classList.add("open"));
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("open");});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(redrawAll,120);});
+function redrawAll(){charts.forEach(f=>{try{f()}catch(e){}});}
+function reg(f){charts.push(f);f();}
+
+/* ---------- gráfico de líneas interactivo ---------- */
+function lineChart(el,o){
+  const box=$(el);if(!box||!box.offsetParent)return;const W=Math.max(300,box.clientWidth),H=o.h||Math.round(Math.min(360,Math.max(200,W*0.42)));
+  const m={l:o.ml??52,r:o.mr??14,t:12,b:24},n=o.x.length,X=i=>m.l+i/(Math.max(1,n-1))*(W-m.l-m.r);
+  const L=o.series.filter(s=>!s.right),Rr=o.series.filter(s=>s.right);
+  const rng=(ss,lg)=>{let v=ss.flatMap(s=>s.values).filter(x=>x!=null&&isFinite(x));let lo=o.ymin??Math.min(...v),hi=o.ymax??Math.max(...v);if(lg)return[Math.log(lo*.97),Math.log(hi*1.03)];const p=(hi-lo)*.06||1;return[o.ymin??lo-p,o.ymax??hi+p];};
+  const [a0,a1]=rng(L,o.log),f=o.log?Math.log:(v=>v),Y=v=>m.t+(1-(f(v)-a0)/(a1-a0))*(H-m.t-m.b);
+  let Y2=null;if(Rr.length){const [b0,b1]=o.r2||rng(Rr,false);Y2=v=>m.t+(1-(v-b0)/(b1-b0))*(H-m.t-m.b);}
+  // ticks
+  let ticks=[];const lo=o.log?Math.exp(a0):a0,hi=o.log?Math.exp(a1):a1;
+  if(o.log){for(let p=Math.floor(Math.log10(lo));p<=Math.ceil(Math.log10(hi));p++)[1,2,5].forEach(k=>{const v=k*10**p;if(v>=lo&&v<=hi)ticks.push(v)});}
+  else{const span=hi-lo,st0=span/4,mag=10**Math.floor(Math.log10(st0)),e=st0/mag,st=(e>=5?10:e>=2?5:e>=1?2:1)*mag;for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)ticks.push(v);}
+  const yf=o.yfmt||(v=>n2(v,0));
+  let g=ticks.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-7}" y="${Y(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${yf(v)}</text>`).join("");
+  if(Y2&&o.r2ticks)g+=o.r2ticks.map(v=>`<text x="${W-m.r+6}" y="${Y2(v)+4}" font-size="11" fill="var(--muted)">${o.r2fmt(v)}</text>`).join("");
+  // eje x
+  const days=o.x,span=n;let lastLab=-1e9,xt="";const yrs=span>500;
+  days.forEach((d,i)=>{const nd=days[i-1];const newY=!nd||nd.slice(0,4)!==d.slice(0,4),newM=!nd||nd.slice(0,7)!==d.slice(0,7);
+    if((yrs?newY:newM)&&X(i)-lastLab>(W<520?46:60)){xt+=`<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(i)+3}" y="${H-6}" font-size="11" fill="var(--muted)">${yrs?d.slice(0,4):MES[+d.slice(5,7)-1]+(d.slice(5,7)==="01"?" "+d.slice(2,4):"")}</text>`;lastLab=X(i);}});
+  const step=Math.max(1,Math.floor(n/(W*1.2)));
+  const pth=(s,YY)=>{let p="";s.values.forEach((v,i)=>{if(v==null||!isFinite(v))return;if(i%step&&i!==n-1)return;p+=(p?"L":"M")+X(i).toFixed(1)+","+YY(v).toFixed(1);});return p;};
+  const body=o.series.map(s=>{const YY=s.right?Y2:Y;const p=pth(s,YY);if(s.area){const base=YY(s.base??0);return `<path d="${p}L${X(n-1)},${base}L${X(0)},${base}Z" fill="${s.fill||s.color}" stroke="${s.color}" stroke-width="${s.width||1}" opacity="${s.op||1}"/>`;}return `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" stroke-linejoin="round"/>`;}).join("");
+  const ends=o.series.filter(s=>!s.area).map(s=>{const YY=s.right?Y2:Y,v=s.values[n-1];return v==null?"":`<circle cx="${X(n-1)}" cy="${YY(v)}" r="4" fill="${s.color}"/>`;}).join("");
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.label||"Gráfico")}">${xt}${g}${body}${ends}<g class="cur" style="display:none"><line y1="${m.t}" y2="${H-m.b}" stroke="var(--ink2)" stroke-dasharray="3 3"/>${o.series.map(s=>`<circle r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="2"/>`).join("")}</g><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  const svg=box.querySelector("svg"),cg=svg.querySelector(".cur"),tip=box.querySelector(".tip");
+  const show=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*(W/r.width);let i=Math.round((px-m.l)/(W-m.l-m.r)*(n-1));i=Math.max(0,Math.min(n-1,i));
+    cg.style.display="";cg.querySelector("line").setAttribute("x1",X(i));cg.querySelector("line").setAttribute("x2",X(i));
+    const cs=cg.querySelectorAll("circle");o.series.forEach((s,k)=>{const v=s.values[i],YY=s.right?Y2:Y;if(v==null){cs[k].style.display="none";return;}cs[k].style.display="";cs[k].setAttribute("cx",X(i));cs[k].setAttribute("cy",YY(v));});
+    tip.innerHTML=`<div class="d">${fdate(days[i])}</div>`+o.series.map(s=>`<div><span style="color:${s.color}">●</span> ${esc(s.name)}: <b>${(s.fmt||yf)(s.values[i])}</b></div>`).join("");
+    tip.style.opacity=1;const tx=X(i)*(r.width/W);tip.style.left=Math.max(70,Math.min(r.width-70,tx))+"px";tip.style.top=(Math.min(...o.series.map(s=>{const v=s.values[i];return v==null?H:(s.right?Y2:Y)(v);}))*(r.height/H))+"px";};
+  const hide=()=>{cg.style.display="none";tip.style.opacity=0;};
+  svg.addEventListener("pointermove",show);svg.addEventListener("pointerdown",show);svg.addEventListener("pointerleave",hide);
+}
+
+/* ---------- carga ---------- */
+Promise.all([fetch("summary.json").then(r=>r.json()),fetch("series.json").then(r=>r.json())]).then(([s,ser])=>{
+  S=s;R=ser.rows.map(r=>Object.fromEntries(ser.cols.map((c,i)=>[c,r[i]])));
+  $("#stamp").textContent="Señal del cierre del "+fdate(S.current.t.slice(0,10));
+  route();renderHoy();initPlan();initCalc();initSim();renderMet();renderMkts();renderRisews();renderNews();renderVal("dd");renderAyuda();renderFaq();
+}).catch(e=>{$("#actionCard").innerHTML='<p class="muted">No se pudieron cargar los datos: '+esc(e.message)+'</p>'});
+
+function seg(id,cb){document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v);}));}
+const segVal=id=>document.querySelector(`#${id} button[aria-pressed="true"]`).dataset.v;
+function band(score){return score>=60?["Ofensivo","g"]:score>=35?["Neutral","b"]:score>=15?["Prudente","a"]:["Defensivo","r"];}
+const COL={g:"var(--green)",b:"var(--blue)",a:"var(--amber)",r:"var(--red)"};
+const split=E=>E<=1?{w1:E,w2:0,cash:1-E}:{w1:2-E,w2:E-1,cash:0};
+
+/* ---------- HOY ---------- */
+function signalAction(c){const prev=c.exposure_prev??c.exposure,d=c.exposure-prev;
+  if(d>=0.0999)return{verb:"Aumentar",cl:"g",txt:`RINEWS sube la exposición del ${pct(prev,0)} al ${pct(c.exposure,0)}.`};
+  if(d<=-0.0999)return{verb:"Reducir",cl:"a",txt:`RINEWS baja la exposición del ${pct(prev,0)} al ${pct(c.exposure,0)}.`};
+  if(c.exposure<=0.3001)return{verb:"Mantener",cl:"r",txt:`RINEWS sigue en su posición defensiva mínima del ${pct(c.exposure,0)}.`};
+  return{verb:"Mantener",cl:"b",txt:`La exposición objetivo sigue en el ${pct(c.exposure,0)}: sin operaciones.`};}
+function renderHoy(){
+  const c=S.current,a=signalAction(c),[lab,cl]=band(c.score),sp=split(c.exposure);
+  const why=c.rv20>0.30?"la volatilidad del Nasdaq es muy alta":c.rr>1.2?"los modelos ven un riesgo de caída superior al normal":c.score>=60?"volatilidad baja y riesgo previsto normal":"riesgo en niveles intermedios";
+  $("#heroTitle").textContent=`Hoy: ${a.verb.toLowerCase()} · ${pct(c.exposure,0)} invertido en el Nasdaq-100`;
+  $("#heroSub").textContent=`Señal calculada al cierre del ${fdate(c.t.slice(0,10))} (16:00 Nueva York) para la apertura siguiente. Motivo principal: ${why}.`;
+  $("#actionCard").innerHTML=`<div class="label">Señal RINEWS para la apertura siguiente</div><div class="verb ${a.cl}">${a.verb}</div>
+    <div class="row"><span class="bigpc">${pct(c.exposure,0)}</span><span class="muted">invertido · ${pct(sp.cash,0)} en liquidez</span></div><p>${a.txt}</p>
+    <div class="kv"><span>ETF 1x (${ETF[0].tk})</span><span>${pct(sp.w1,0)} del capital</span><span>ETF 2x (${ETF[1].tk})</span><span>${pct(sp.w2,0)} del capital</span><span>Liquidez</span><span>${pct(sp.cash,0)}</span><span>Si ya sigues el índice</span><span>${a.verb==="Mantener"?"no hagas nada":(a.verb==="Aumentar"?"compra":"vende")+" la diferencia"}</span></div>`;
+  const ang=Math.max(.004,Math.min(1,c.score/100)),r=86,full=2*Math.PI*r,C=full*.75;
+  $("#gauge").innerHTML=`<div class="label">Índice RINEWS</div><svg viewBox="0 0 220 196" role="img" aria-label="RINEWS ${Math.round(c.score)} de 100">
+    <circle cx="110" cy="110" r="${r}" fill="none" stroke="var(--fill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C} ${full}" transform="rotate(135 110 110)"/>
+    <circle cx="110" cy="110" r="${r}" fill="none" stroke="${COL[cl]}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*ang} ${full}" transform="rotate(135 110 110)"/>
+    <text x="110" y="114" text-anchor="middle" font-size="54" font-weight="700" fill="var(--ink)">${Math.round(c.score)}</text><text x="110" y="140" text-anchor="middle" font-size="13" fill="var(--muted)">de 100</text>
+    <text x="40" y="190" font-size="11" fill="var(--muted)">30 %</text><text x="180" y="190" text-anchor="end" font-size="11" fill="var(--muted)">125 %</text></svg><span class="pill ${cl}">${lab}</span>
+    <div class="rscale" aria-hidden="true"><div class="seg r" style="width:15%"></div><div class="seg a" style="width:20%"></div><div class="seg b" style="width:25%"></div><div class="seg g" style="width:40%"></div><b class="t100" title="100 % invertido"></b><i style="left:${Math.max(0,Math.min(100,c.score))}%"></i></div>
+    <div class="rlab"><span>0</span><span>15</span><span>35</span><span>60</span><span>74</span><span>100</span></div>
+    <p class="small" style="text-align:left;margin-top:6px"><b>Qué significa el ${Math.round(c.score)}:</b> el índice va de 0 a 100 y traduce la exposición recomendada. <b>0</b> es el mínimo defensivo (30 % invertido); <b>74</b>, el 100 % invertido; <b>100</b>, el máximo con apalancamiento (125 %). Hoy, ${Math.round(c.score)} equivale a tener invertido el <b>${pct(c.exposure,0)}</b> de tu capital.</p>`;
+  $("#etfs").innerHTML=ETF.map((e,i)=>`<div class="etf"><div class="row" style="justify-content:space-between"><span class="pill ${i?"t":"b"}">${e.k}</span><span class="tk">${e.tk} · ${e.isin}</span></div><h4>${e.name}</h4><p class="small muted">${e.role}</p>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><span class="w">${pct(i?sp.w2:sp.w1,0)}</span><span class="note">de tu capital hoy</span></div>
+    <div class="kv"><span>Gastos (TER)</span><span>${e.ter}</span><span>Réplica</span><span>${e.rep}</span><span>Patrimonio</span><span>${e.size}</span><span>Desde</span><span>${e.since}</span></div>
+    <a class="note" href="https://www.justetf.com/es/etf-profile.html?isin=${e.isin}" target="_blank" rel="noopener">Ficha en justETF ↗</a></div>`).join("");
+  $("#allocBar").innerHTML=`<div style="width:${sp.w1*100}%;background:var(--blue)"></div><div style="width:${sp.w2*100}%;background:var(--teal)"></div><div style="width:${sp.cash*100}%;background:var(--grey-line);opacity:.45"></div>`;
+  $("#allocLeg").innerHTML=`<span><i style="background:var(--blue)"></i>ETF 1x ${pct(sp.w1,0)}</span><span><i style="background:var(--teal)"></i>ETF 2x ${pct(sp.w2,0)}</span><span><i style="background:var(--grey-line)"></i>Liquidez ${pct(sp.cash,0)}</span>`;
+  const rn=["Calma","Transición","Estrés"],ri=c.regime.indexOf(Math.max(...c.regime));
+  const items=[["Volatilidad reciente del NDX",pct(c.rv20),`Base = 20 % ÷ ${pct(c.rv20)} = ${pct(c.base,0)} (entre 30 % y 125 %).`,Math.min(1,c.rv20/.6),c.rv20>.3?"var(--red)":c.rv20>.2?"var(--amber)":"var(--green)"],
+    ["Riesgo de caída según los modelos",`×${n2(c.rr)} lo normal`,`Ajuste = 1 ÷ √${n2(c.rr)} = ×${n2(c.adj)} (entre ×0,70 y ×1,15).`,Math.min(1,c.rr/2.5),c.rr>1.2?"var(--red)":c.rr>.9?"var(--amber)":"var(--green)"],
+    ["Condiciones financieras (NFCI)",n2(c.nfci),"Por debajo de 0: condiciones más holgadas que la media.",Math.min(1,Math.abs(c.nfci||0)/1.5),c.nfci>0?"var(--red)":"var(--green)"],
+    ["Volatilidad de los bonos (MOVE)",n2(c.move,1),"Tensión en el mercado de deuda de EE. UU.",Math.min(1,(c.move||0)/160),c.move>120?"var(--red)":c.move>90?"var(--amber)":"var(--green)"],
+    ["Tono de las noticias (GDELT)",c.tone==null?"—":n2(c.tone),"Peso 0: no superó la validación.",c.tone==null?0:Math.min(1,Math.abs(c.tone)/2),c.tone<0?"var(--red)":"var(--green)"],
+    ["Régimen de mercado (HMM)",rn[ri],`Probabilidad del ${pct(c.regime[ri],0)} · VXN ${n2(c.vxn,1)}.`,c.regime[ri],ri===2?"var(--red)":ri===1?"var(--amber)":"var(--green)"]];
+  $("#comps").innerHTML=items.map(([a1,b,d,w,col])=>`<span class="nm">${a1}</span><span class="vl">${b}</span><span class="meter"><i style="width:${w*100}%;background:${col}"></i></span><span class="ds">${d}</span>`).join("");
+  $("#hcards").innerHTML=["1","3","5"].map(h=>{const x=c.h[h];return `<div class="card hcard stack"><div class="label">${h==="1"?"Próxima sesión":"Próximas "+h+" sesiones"}</div><div><div class="p num">${pct(x.dd3,0)}</div><p class="note">probabilidad de caída intradía superior al 3 %</p></div>
+    <div class="kv"><span>Caída &gt; 2 %</span><span>${pct(x.dd2,0)}</span><span>Caída &gt; 5 %</span><span>${pct(x.dd5,0)}</span><span>Cierre más alto</span><span>${pct(x.up,0)}</span><span>Rango q10 / q90</span><span>${spct(x.q10)} / ${spct(x.q90)}</span></div></div>`}).join("");
+  const rows=R.slice(-252);
+  reg(()=>lineChart("#yearChart",{x:rows.map(r=>r.d),label:"Exposición y NDX",mr:44,
+    series:[{name:"Exposición",values:rows.map(r=>r.e_rague),right:true,area:true,color:"var(--teal)",fill:"var(--teal-soft)",width:1.2,fmt:v=>pct(v,0)},{name:"NDX",values:rows.map(r=>r.ndx),color:"var(--ink)",fmt:v=>n2(v,0)}],
+    r2:[0,1.4],r2ticks:[.3,.6,1,1.25],r2fmt:v=>Math.round(v*100)+"%",yfmt:v=>NF1(v/1000)+"k"}));
+}
+
+/* ---------- PLAN ---------- */
+function initPlan(){seg("sit",renderPlan);seg("stg",renderPlan);seg("lev",renderPlan);$("#cap").addEventListener("input",renderPlan);renderPlan();}
+function renderPlan(){
+  const c=S.current,cap=Math.max(0,val("cap")||0),sit=segVal("sit"),N=+segVal("stg"),lev=+segVal("lev");
+  const tgt=Math.min(c.exposure,lev),prev=Math.min(c.exposure_prev??c.exposure,lev),have=sit==="cash"?0:prev,sp=split(tgt);
+  $("#planWhen").textContent=`Señal del cierre del ${fdate(c.t.slice(0,10))}`;
+  $("#planBoxes").innerHTML=[[eur(cap*sp.w1),`ETF 1x · ${ETF[0].tk}`],[eur(cap*sp.w2),`ETF 2x · ${ETF[1].tk}`],[eur(cap*sp.cash),"Liquidez"],[pct(tgt,0),"Exposición total"]].map(([v,l])=>`<div class="box"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  const gap=tgt-have,steps=[];
+  if(Math.abs(gap)*cap<1){$("#planText").innerHTML=`<b>No hay que operar.</b> Tu posición ya coincide con el objetivo de RINEWS.`;}
+  else if(gap>0){const n=sit==="cash"?N:1;
+    $("#planText").innerHTML=sit==="cash"?`<b>Entrar ${n>1?"de forma escalonada":"de una vez"}:</b> objetivo ${eur(cap*tgt)} (${pct(tgt,0)}). ${n>1?`Reparte la entrada en ${n} tramos iguales, uno en cada apertura. Antes de cada tramo, mira la señal nueva: si RINEWS baja el objetivo por debajo de lo ya invertido, detente.`:"Compra en la apertura siguiente."}`:`<b>Aumentar:</b> pasa del ${pct(have,0)} al ${pct(tgt,0)} en la apertura siguiente.`;
+    for(let k=1;k<=n;k++){const e0=have+gap*(k-1)/n,e1=have+gap*k/n,a0=split(e0),a1=split(e1);
+      steps.push([k===1?"Apertura siguiente":`Sesión ${k}`,`Hasta el ${pct(e1,0)} invertido`,[[ETF[0].tk,cap*(a1.w1-a0.w1)],[ETF[1].tk,cap*(a1.w2-a0.w2)]]]);}}
+  else{const a0=split(have),a1=split(tgt);$("#planText").innerHTML=`<b>Reducir:</b> pasa del ${pct(have,0)} al ${pct(tgt,0)} en la apertura siguiente y deja la diferencia en liquidez.`;
+    steps.push(["Apertura siguiente",`Hasta el ${pct(tgt,0)} invertido`,[[ETF[0].tk,cap*(a1.w1-a0.w1)],[ETF[1].tk,cap*(a1.w2-a0.w2)]]]);}
+  $("#planSteps").innerHTML=steps.map(([w,t,ops],i)=>`<div class="st2"><span class="k">${i+1}</span><span><b>${w}</b><br><span class="note">${t}</span></span><span class="amt">${ops.filter(o=>Math.abs(o[1])>=1).map(o=>`<span class="${o[1]>0?"up":"dn"}">${o[1]>0?"Comprar":"Vender"} ${eur(Math.abs(o[1]))} ${o[0]}</span>`).join("<br>")||"—"}</span></div>`).join("");
+}
+
+/* ---------- CALCULADORA ---------- */
+function plannedTranches(score){return score>=60?1:score>=35?2:score>=15?3:4;}
+function initCalc(){$("#calcAmt").addEventListener("input",renderCalc);renderCalc();}
+function renderCalc(){
+  const c=S.current,A=Math.max(0,val("calcAmt")||0),E=c.exposure,sp=split(E),n=plannedTranches(c.score),[lab]=band(c.score);
+  $("#calcState").textContent=`Hoy: ${lab.toLowerCase()} · ${pct(E,0)}`;
+  $("#calcSum").innerHTML=`Con ${eur(A)} y la señal de hoy, RINEWS invertiría <b>${eur(A*E)}</b> (${pct(E,0)}) y dejaría <b>${eur(A*sp.cash)}</b> en liquidez. En fase <b>${lab.toLowerCase()}</b>, la regla operativa es entrar en <b>${n} ${n>1?"tramos semanales":"tramo"}</b>.`;
+  const rows=[];for(let k=1;k<=n;k++){const e1=E*k/n,e0=E*(k-1)/n,a1=split(e1),a0=split(e0);rows.push([k===1?"Apertura siguiente":`Semana ${k}`,`Hasta el ${pct(e1,0)} invertido`,A*(a1.w1-a0.w1),A*(a1.w2-a0.w2)]);}
+  $("#calcSteps").innerHTML=rows.map(([w,t,b1,b2],i)=>`<div class="st2"><span class="k">${i+1}</span><span><b>${w}</b><br><span class="note">${t}. Antes de cada tramo, comprueba que la señal no ha bajado.</span></span><span class="amt"><span class="up">Comprar ${eur(b1)} ${ETF[0].tk}</span>${b2>=1?`<br><span class="up">Comprar ${eur(b2)} ${ETF[1].tk}</span>`:""}</span></div>`).join("")+
+    `<p class="note">Número de tramos según la fase (regla operativa fija, no optimizada): ofensivo 1, neutral 2, prudente 3, defensivo 4.</p>`;
+  const lv=[c.rv20,.40,.32,.25,.20,.16,.12].filter((v,i,a)=>i===0||Math.abs(v-a[0])>.01).sort((a,b)=>b-a);const seen=new Set();
+  $("#ladder").innerHTML=lv.map(v=>{const isNow=Math.abs(v-c.rv20)<1e-9,e=isNow?E:Math.min(1.25,Math.max(.3,Math.min(1.25,Math.max(.3,.2/v))*c.adj)),d=e-E;const key=Math.round(e*100);if(!isNow&&seen.has(key))return"";seen.add(key);
+    return `<tr class="${isNow?"hl":""}"><td>${pct(v,0)}${isNow?" · hoy":""}</td><td>${pct(e,0)}</td><td>${eur(A*e)}</td><td class="${d>0.0999?"g":d<-0.0999?"r":""}">${isNow?"—":Math.abs(d)<0.0999?"mantener (cambio < 10 puntos)":(d>0?"ampliar ":"reducir ")+eur(Math.abs(A*d))}</td></tr>`;}).join("");
+}
+
+/* ---------- SIMULADOR ---------- */
+let opsAll=false;
+function initSim(){
+  $("#opts").innerHTML=Object.entries(VAR).map(([k,[a,b]])=>`<label class="opt${k===cur?" on":""}" data-k="${k}"><input type="radio" name="v" id="opt-${k}" value="${k}" ${k===cur?"checked":""}><span>${a}<small>${b}</small></span></label>`).join("");
+  document.querySelectorAll("#opts input").forEach(i=>i.addEventListener("change",()=>{cur=i.value;document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o.dataset.k===cur));runSim();}));
+  const v=R.filter(r=>r.r_bh!=null);$("#d0").min=$("#d1").min=v[0].d;$("#d0").max=$("#d1").max=v[v.length-1].d;$("#d0").value=v[0].d;$("#d1").value=v[v.length-1].d;
+  document.querySelectorAll("#trPresets button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#trPresets button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#trInput").value=b.dataset.v;runSim();}));
+  ["amt","d0","d1","trInput","trGap"].forEach(id=>$("#"+id).addEventListener("input",()=>{if(id==="trInput")document.querySelectorAll("#trPresets button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===$("#trInput").value.replace(/\s/g,"")));runSim();}));
+  ["#simLev","#simMode"].forEach(g=>document.querySelectorAll(g+" button").forEach(bt=>bt.addEventListener("click",()=>{document.querySelectorAll(g+" button").forEach(x=>x.setAttribute("aria-pressed",x===bt));runSim();})));
+  $("#opsMore").addEventListener("click",()=>{opsAll=!opsAll;runSim();});runSim();
+}
+function tranches(){let t=$("#trInput").value.split(/[,;\s]+/).map(Number).filter(x=>x>0);if(!t.length)t=[100];const s=t.reduce((a,b)=>a+b,0);
+  $("#trNote").textContent=`${t.length} tramo${t.length>1?"s":""}: ${t.map(x=>Math.round(x/s*100)+" %").join(" · ")}${Math.abs(s-100)>0.5?" (normalizado a 100 %)":""}`;return t.map(x=>x/s);}
+function simCfg(){return{cap:+(document.querySelector('#simLev [aria-pressed="true"]')?.dataset.v||1.25),mode:document.querySelector('#simMode [aria-pressed="true"]')?.dataset.v||"etf"};}
+/* Simulación. Modo «etf»: se compran participaciones reales del ETF 1x y del ETF 2x (2 × índice − tipo monetario − TER 0,60 %),
+   que derivan con el mercado y solo se reajustan cuando cambia la señal o, una vez al mes, si el tramo 2x se ha desviado más de 2 puntos.
+   Modo «teo»: exposición exacta cada día, con la parte apalancada financiada al tipo monetario + 0,5 % (supuesto del histórico). */
+function simulate(rows,k,capOverride){const tr=tranches(),gap=+$("#trGap").value,cum=[];let acc=0;tr.forEach(x=>{acc+=x;cum.push(acc);});
+  const cfg=simCfg(),cap=capOverride??cfg.cap,TER=0.006/252;
+  const tgtOf=(r,i)=>{const j=Math.floor(i/gap),f=j>=cum.length?1:cum[j];return Math.min(cap,r["e_"+k]*f);};
+  if(cfg.mode==="teo"){let prev=0;return rows.map((r,i)=>{const e=tgtOf(r,i),c=r.cash||0,t=Math.abs(e-prev);
+    const ret=e*r.r_bh+Math.max(0,1-e)*c-Math.max(0,e-1)*(c+0.005/252)-t*5e-4;const sp=split(e);prev=e;return{e,ret,w1:sp.w1,w2:sp.w2,trade:null};});}
+  let h1=0,h2=0,hc=1,prevT=0,last=-99;
+  return rows.map((r,i)=>{const T=tgtOf(r,i),c=r.cash||0,tot=h1+h2+hc,w2now=h2/tot;let trade=null,cost=0;
+    const sig=Math.abs(T-prevT)>1e-9,drift=(i-last>=21)&&Math.abs(w2now-split(T).w2)>0.02;
+    if(sig||drift){const sp=split(T),n1=sp.w1*tot,n2=sp.w2*tot;trade={d1:(n1-h1)/tot,d2:(n2-h2)/tot,why:sig?"señal":"reajuste"};
+      cost=(Math.abs(n1-h1)+Math.abs(n2-h2))*5e-4;h1=n1;h2=n2;hc=tot-n1-n2;last=i;prevT=T;}
+    const before=h1+h2+hc,eff=(h1+2*h2)/before;
+    h1*=1+r.r_bh;h2*=Math.max(0,1+2*r.r_bh-c-TER);hc*=1+c;
+    const gross=h1+h2+hc,k=cost/gross;h1*=1-k;h2*=1-k;hc*=1-k;const after=gross-cost;
+    return{e:eff,ret:after/before-1,w1:h1/after,w2:h2/after,trade};});}
+function metrics(rows,sim){
+  const s=sim.map(x=>x.ret),b=rows.map(r=>r.r_bh),rf=rows.map(r=>r.cash||0),n=s.length,yrs=n/252;
+  const mean=a=>a.reduce((p,q)=>p+q,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((p,q)=>p+(q-m)**2,0)/(a.length-1));};
+  let eS=1,eB=1,pS=1,pB=1,dS=0,dB=0;const eqS=[],eqB=[],ddS=[],ddB=[];
+  for(let i=0;i<n;i++){eS*=1+s[i];eB*=1+b[i];pS=Math.max(pS,eS);pB=Math.max(pB,eB);ddS.push(eS/pS-1);ddB.push(eB/pB-1);dS=Math.min(dS,eS/pS-1);dB=Math.min(dB,eB/pB-1);eqS.push(eS);eqB.push(eB);}
+  const xs=s.map((v,i)=>v-rf[i]),xb=b.map((v,i)=>v-rf[i]),mxs=mean(xs),mxb=mean(xb);
+  const cov=xs.reduce((p,v,i)=>p+(v-mxs)*(xb[i]-mxb),0)/(n-1),beta=cov/(sd(xb)**2),alpha=(mxs-beta*mxb)*252;
+  const mo={};rows.forEach((r,i)=>{const kk=r.d.slice(0,7);(mo[kk]=mo[kk]||[1,1]);mo[kk][0]*=1+s[i];mo[kk][1]*=1+b[i];});
+  const M=Object.values(mo).map(([a,c])=>[a-1,c-1]),up=M.filter(x=>x[1]>0),dn=M.filter(x=>x[1]<0),geo=a=>Math.pow(a.reduce((p,q)=>p*(1+q),1),1/a.length)-1;
+  return{eqS,eqB,ddS,ddB,totS:eS-1,totB:eB-1,cagrS:eS**(1/yrs)-1,cagrB:eB**(1/yrs)-1,mddS:dS,mddB:dB,shS:mxs*252/(sd(s)*Math.sqrt(252)),shB:mxb*252/(sd(b)*Math.sqrt(252)),alpha,beta,
+    upc:up.length?geo(up.map(x=>x[0]))/geo(up.map(x=>x[1])):NaN,dnc:dn.length?geo(dn.map(x=>x[0]))/geo(dn.map(x=>x[1])):NaN,deltaAvg:mean(sim.map(x=>x.e))};}
+function runSim(){
+  const amt=Math.max(0,val("amt")||0);let a=$("#d0").value,b=$("#d1").value;if(b<a)[a,b]=[b,a];
+  const rows=R.filter(r=>r.d>=a&&r.d<=b&&r.r_bh!=null&&r["e_"+cur]!=null);
+  if(rows.length<40){$("#verdict").textContent="Elige un periodo de al menos dos meses.";return;}
+  const sim=simulate(rows,cur),M=metrics(rows,sim),cfg=simCfg();
+  const noLev=cfg.cap>1?metrics(rows,simulate(rows,cur,1)):null,levDays=sim.filter(x=>x.w2>0.001).length;
+  $("#simModeNote").textContent=cfg.mode==="etf"?"Participaciones reales: el 2x replica 2 × el índice cada día, menos el tipo monetario y su TER (0,60 %). Se reajusta al cambiar la señal o, cada mes, si el 2x se desvía más de 2 puntos.":"Exposición exacta cada día; la parte por encima del 100 % se financia al tipo monetario + 0,5 % (supuesto de las métricas).";
+  $("#lblS").textContent=VAR[cur][0];$("#mS").textContent=eur(amt*(1+M.totS));$("#mB").textContent=eur(amt*(1+M.totB));
+  $("#dS").innerHTML=`<span class="${M.totS>=0?"up":"dn"}">${spct(M.totS)}</span> · caída máx. ${pct(M.mddS)}`;$("#dB").innerHTML=`<span class="${M.totB>=0?"up":"dn"}">${spct(M.totB)}</span> · caída máx. ${pct(M.mddB)}`;
+  const diff=amt*(M.totS-M.totB);$("#verdict").className="callout "+(diff>=0?"b":"a");
+  $("#verdict").innerHTML=`Del ${fdate(rows[0].d)} al ${fdate(rows[rows.length-1].d)}, ${esc(VAR[cur][0])} ${diff>=0?"supera a":"queda por debajo de"} comprar y mantener en <b class="num">${eur(Math.abs(diff))}</b>, con una caída máxima de ${pct(M.mddS)} frente a ${pct(M.mddB)}.`;
+  $("#chips").innerHTML=[["Rentab. anual",pct(M.cagrS),"Nasdaq "+pct(M.cagrB)],["Sharpe",n2(M.shS),"Nasdaq "+n2(M.shB)],["Alfa anual",spct(M.alpha),""],["Beta",n2(M.beta),""],["Delta media",pct(M.deltaAvg,0),""],["Captura subidas",pct(M.upc,0),""],["Captura caídas",pct(M.dnc,0),""],["Sesiones apalancado",pct(levDays/rows.length,0),`${NF(levDays)} de ${NF(rows.length)}`]]
+    .concat(noLev?[["Aporta el apalancamiento",(amt*(M.totS-noLev.totS)>=0?"+":"−")+eur(Math.abs(amt*(M.totS-noLev.totS))),`caída máx. ${pct(M.mddS)} frente a ${pct(noLev.mddS)} sin apalancar`]]:[])
+    .map(([l,v,s])=>`<div class="chip"><div class="v">${v}</div><div class="l">${l}${s?" · "+s:""}</div></div>`).join("");
+  const x=rows.map(r=>r.d),lg=Math.max(...M.eqS,...M.eqB)/Math.min(...M.eqS,...M.eqB)>5;
+  charts.splice(charts.indexOf(window._eqF)>=0?charts.indexOf(window._eqF):charts.length,1);
+  window._eqF=()=>{lineChart("#eq",{x,label:"Evolución del capital",log:lg,series:[{name:"Comprar y mantener",values:M.eqB.map(v=>v*amt),color:"var(--grey-line)",width:1.6,fmt:eur},{name:VAR[cur][0],values:M.eqS.map(v=>v*amt),color:"var(--blue)",width:2.4,fmt:eur}],yfmt:v=>v>=1e6?NF1(v/1e6)+" M":Math.round(v/1000)+" k"});
+    lineChart("#expo",{x,h:120,label:"Exposición",ymin:0,ymax:1.3,series:[{name:"Exposición",values:sim.map(s1=>s1.e),area:true,color:"var(--teal)",fill:"var(--teal-soft)",width:1,fmt:v=>pct(v,0)},{name:"Tramo 2x",values:sim.map(s1=>Math.max(1,s1.e)),area:true,base:1,color:"var(--amber)",fill:"var(--amber-soft)",width:1,fmt:v=>v>1?"+"+pct(v-1,0):"—"}],yfmt:v=>Math.round(v*100)+"%"});};
+  reg(window._eqF);renderOps(rows,sim,M,amt);
+}
+function renderOps(rows,sim,M,amt){const ev=[];const tk1=ETF[0].tk,tk2=ETF[1].tk,etfMode=simCfg().mode==="etf";let prevE=0;
+  rows.forEach((r,i)=>{const s=sim[i],cb=amt*(i?M.eqS[i-1]:1);let changed=etfMode?!!s.trade:Math.abs(s.e-prevE)>1e-6;
+    if(changed){const before=i?sim[i-1]:{e:0,w1:0,w2:0};/* pesos al cierre anterior */
+      const eTo=etfMode?(s.trade?(before.w1+s.trade.d1)+2*(before.w2+s.trade.d2):s.e):s.e;
+      const eFrom=i?(etfMode?before.w1+2*before.w2:prevE):0;
+      const d1=etfMode?s.trade.d1:split(s.e).w1-split(prevE).w1,d2=etfMode?s.trade.d2:split(s.e).w2-split(prevE).w2;
+      const act=etfMode&&s.trade.why==="reajuste"?"Reajuste del 2x":eFrom===0?"Entrada inicial":eTo>eFrom?"Aumentar":"Reducir";
+      ev.push({d:r.d,exec:rows[i+1]?.d,act,from:eFrom,to:eTo,d1:cb*d1,d2:cb*d2,inv:cb*eTo,cap:cb});}
+    prevE=s.e;});
+  const nUp=ev.filter(x=>x.to>x.from).length;$("#opsSum").textContent=`${NF(ev.length)} operaciones: ${nUp} al alza y ${ev.length-nUp} a la baja o reajustes (${n2(ev.length/(rows.length/252),1)} al año)`;
+  const show=opsAll?ev.slice().reverse():ev.slice(-15).reverse(),o=(v,t)=>Math.abs(v)<1?"":`<span class="${v>0?"up":"dn"}">${v>0?"Comprar":"Vender"} ${eur(Math.abs(v))} ${t}</span>`;
+  $("#opsBody").innerHTML=show.map(x=>`<tr><td>${fdate(x.d)}</td><td>${x.exec?"apertura "+fdate(x.exec):"apertura siguiente"}</td><td class="${x.to>=x.from?"g":"r"}" style="font-weight:600">${x.act}</td><td>${pct(x.from,0)} → ${pct(x.to,0)}</td><td style="text-align:left">${[x.d2<0?o(x.d2,tk2):"",o(x.d1,tk1),x.d2>0?o(x.d2,tk2):""].filter(Boolean).join("<br>")}</td><td>${eur(x.inv)}</td><td>${eur(x.cap)}</td></tr>`).join("");
+  $("#opsMore").textContent=opsAll?"Ver solo las 15 últimas":`Ver todas (${NF(ev.length)})`;$("#opsMore").hidden=ev.length<=15;}
+
+/* ---------- MÉTRICAS ---------- */
+function renderMet(){const M=S.metrics,r=M.rague,b=r.buy_hold,s=r.strategy;
+  $("#metSub").textContent=`RINEWS v1.4 frente a comprar y mantener QQQ, del ${fdate(r.start)} al ${fdate(r.end)}, fuera de muestra.`;
+  $("#kpis").innerHTML=[["Rentabilidad anual",pct(s.cagr),"Nasdaq "+pct(b.cagr)],["Caída máxima",pct(s.max_dd),"Nasdaq "+pct(b.max_dd)],["Sharpe",n2(s.sharpe),"Nasdaq "+n2(b.sharpe)],["Alfa anual",spct(r.alpha_ann),`t = ${n2(r.alpha_t)} (significativo si supera 2)`],["Beta",n2(r.beta),"sensibilidad al Nasdaq"],["Delta media · hoy",pct(r.avg_exposure,0)+" · "+pct(S.current.exposure,0),"exposición efectiva"]]
+    .map(([l,v,d])=>`<div class="card stack" style="gap:4px"><div class="label">${l}</div><div class="money" style="font-size:1.8rem">${v}</div><div class="note">${d}</div></div>`).join("");
+  const order=["rague","rague13","ragueA","volB","gradB","binary","sma"];
+  $("#metTable").innerHTML=`<table><thead><tr><th>Estrategia</th><th>Rentab. anual</th><th>Caída máx.</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Alfa</th><th>t alfa</th><th>Beta</th><th>Delta media</th><th>Captura +</th><th>Captura −</th><th>Sesiones bajo máximos</th></tr></thead><tbody>`+
+   order.map(k=>{const x=M[k];if(!x)return"";const t=x.strategy;return `<tr class="${k==="rague"?"hl":""}"><td>${esc(VAR[k]?VAR[k][0]:x.name)}</td><td>${pct(t.cagr)}</td><td>${pct(t.max_dd)}</td><td>${n2(t.sharpe)}</td><td>${n2(t.sortino)}</td><td>${n2(t.calmar)}</td><td class="${x.alpha_ann>0?"g":"r"}">${spct(x.alpha_ann)}</td><td>${n2(x.alpha_t)}</td><td>${n2(x.beta)}</td><td>${pct(x.avg_exposure,0)}</td><td>${pct(x.up_capture,0)}</td><td>${pct(x.down_capture,0)}</td><td>${NF(t.longest_dd_days)}</td></tr>`}).join("")+
+   `<tr><td>Comprar y mantener QQQ</td><td>${pct(b.cagr)}</td><td>${pct(b.max_dd)}</td><td>${n2(b.sharpe)}</td><td>${n2(b.sortino)}</td><td>${n2(b.calmar)}</td><td>—</td><td>—</td><td>1,00</td><td>100 %</td><td>100 %</td><td>100 %</td><td>${NF(b.longest_dd_days)}</td></tr></tbody></table>`;
+  reg(()=>capChart(order));
+  const rows=R.filter(x=>x.r_bh!=null),sim=rows.map(x=>({e:x.e_rague,ret:x.r_rague})),MM=metrics(rows,sim);
+  const dd=el=>lineChart(el,{x:rows.map(x=>x.d),label:"Caídas desde máximos",ymax:0,series:[{name:"Nasdaq (QQQ)",values:MM.ddB,area:true,color:"var(--grey-line)",fill:"var(--grey-line)",op:.35,width:1,fmt:v=>pct(v)},{name:"RINEWS",values:MM.ddS,area:true,color:"var(--teal)",fill:"var(--teal-soft)",width:1.4,fmt:v=>pct(v)}],yfmt:v=>Math.round(v*100)+"%"});
+  reg(()=>dd("#ddChart"));reg(()=>dd("#ddChart2"));
+}
+function capChart(order){const box=$("#capChart");if(!box||!box.offsetParent)return;const M=S.metrics,W=Math.max(300,box.clientWidth),H=Math.round(W*.78),m={l:44,r:14,t:12,b:40},lo=.6,hi=1.1;
+  const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),Y=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
+  const name={rague:"RINEWS v1.4",rague13:"RINEWS v1.3",ragueA:"Sin apalancar",volB:"Control de volatilidad",gradB:"Graduada ML",binary:"Dentro/fuera",sma:"SMA200",bh:"Nasdaq"};
+  const pts=order.filter(k=>M[k]).map(k=>({k,dn:M[k].down_capture,up:M[k].up_capture})).concat([{k:"bh",dn:1,up:1}]);
+  const gr=[.6,.7,.8,.9,1,1.1].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${X(v)}" y="${H-m.b+15}" font-size="11" fill="var(--muted)" text-anchor="middle">${Math.round(v*100)}%</text><text x="${m.l-6}" y="${Y(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${Math.round(v*100)}%</text>`).join("");
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Captura al alza frente a captura a la baja">${gr}<path d="M${X(lo)},${Y(lo)} L${X(hi)},${Y(hi)} L${X(lo)},${Y(hi)} Z" fill="var(--green-soft)"/><line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="var(--grey-line)" stroke-dasharray="4 4"/><text x="${X(.62)}" y="${Y(1.07)}" font-size="11" fill="var(--green)">zona objetivo</text>
+   ${pts.map(p=>`<circle class="pt" data-k="${p.k}" cx="${X(p.dn)}" cy="${Y(p.up)}" r="${p.k==="rague"?8:6}" fill="${p.k==="rague"?"var(--blue)":p.k==="bh"?"var(--ink)":"var(--grey-line)"}" stroke="var(--card)" stroke-width="2" style="cursor:pointer"/>`).join("")}
+   <text x="${(W+m.l)/2}" y="${H-6}" font-size="11" fill="var(--muted)" text-anchor="middle">captura de caídas →</text><text x="12" y="${(H-m.b)/2}" font-size="11" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 12 ${(H-m.b)/2})">captura de subidas →</text></svg><div class="tip"></div>`;
+  const tip=box.querySelector(".tip"),svg=box.querySelector("svg");
+  const showP=(k)=>{const p=pts.find(q=>q.k===k),r=svg.getBoundingClientRect();tip.innerHTML=`<b>${name[k]}</b><div>Subidas: <b>${pct(p.up,0)}</b> · Caídas: <b>${pct(p.dn,0)}</b></div>`;tip.style.left=(X(p.dn)*r.width/W)+"px";tip.style.top=(Y(p.up)*r.height/H-6)+"px";tip.style.opacity=1;};
+  box.querySelectorAll(".pt").forEach(c=>{c.addEventListener("pointerenter",()=>showP(c.dataset.k));c.addEventListener("pointerdown",()=>showP(c.dataset.k));});
+  svg.addEventListener("pointerleave",()=>tip.style.opacity=0);showP("rague");}
+
+/* ---------- MERCADOS ---------- */
+function renderRisews(){const el=$("#risewsLive");if(!el)return;const r=S.risews;
+  if(!r){el.innerHTML=`<div class="callout small">Registro en vivo activado: la primera señal se anotará tras el próximo cierre de Nueva York.</div>`;return;}
+  const sp=split(r.exposure),[lab,cl]=band(r.risews_index);
+  el.innerHTML=`<div class="callout b small stack" style="gap:8px"><div class="row" style="justify-content:space-between"><b>Señal en registro · cierre del ${fdate(String(r.timestamp_decision).slice(0,10))}</b><span class="pill ${cl}">${lab}</span></div>
+   <div class="kv"><span>Índice RISEWS</span><span>${NF(r.risews_index,0)} de 100</span><span>Exposición</span><span>${pct(r.exposure,0)}</span><span>ETF 1x (SXR8)</span><span>${pct(sp.w1,0)}</span><span>ETF 2x (DBPG)</span><span>${pct(sp.w2,0)}</span><span>Liquidez</span><span>${pct(sp.cash,0)}</span><span>Sesiones registradas</span><span>${NF(r.sessions_logged)} de ~126</span></div>
+   <span class="note">Se anota cada día antes de la apertura y no se puede modificar. No es todavía una señal operativa: se activará si tras 6 meses en vivo mantiene la mejora.</span></div>`;}
+function renderMkts(){const K=S.markets||[];$("#mktNote").innerHTML=S.markets_note||"";
+  $("#mktTable").innerHTML=`<table><thead><tr><th>Mercado</th><th style="text-align:left">Versión</th><th>Periodo</th><th>Rentab. Rague</th><th>Rentab. mercado</th><th>Caída máx. Rague</th><th>Caída máx. mercado</th><th>Sharpe Rague</th><th>Sharpe mercado</th></tr></thead><tbody>`+
+   K.map(x=>`<tr class="${x.hl?"hl":""}"><td>${esc(x.market)}</td><td style="text-align:left">${esc(x.version)}</td><td>${esc(x.period)}</td><td class="${x.s.cagr>x.b.cagr?"g":"r"}">${pct(x.s.cagr)}</td><td>${pct(x.b.cagr)}</td><td class="${x.s.max_dd>x.b.max_dd?"g":"r"}">${pct(x.s.max_dd)}</td><td>${pct(x.b.max_dd)}</td><td class="${x.s.sharpe>x.b.sharpe?"g":"r"}">${n2(x.s.sharpe)}</td><td>${n2(x.b.sharpe)}</td></tr>`).join("")+"</tbody></table>";
+  $("#mktFoot").textContent="Pruebas nº 19 y 20, fijadas antes de ver los datos. Verde: mejor que el mercado. Nasdaq y S&P 500 completos con QQQ/SPY con dividendos; resto, retornos de precio sin dividendos.";}
+
+/* ---------- NOTICIAS ---------- */
+let HL=[],nreg="all";
+function renderNews(){const c=S.current;$("#toneNow").textContent=c.tone==null?"—":n2(c.tone);
+  const t=R.filter(r=>r.tone!=null).slice(-252).map(r=>r.tone),mu=t.reduce((a,b)=>a+b,0)/t.length;
+  $("#toneNote").textContent=`Media del último año: ${n2(mu)}. Por debajo de la media, la cobertura es más pesimista de lo habitual.`;
+  $("#newsStatus").innerHTML=`<span class="pill a">Peso 0 · no superó la validación</span><p class="note" style="margin-top:8px">${esc(S.news_result||"")}</p>`;
+  const rows=R.filter(r=>r.d>="2024-01-01"),sm=rows.map((r,i)=>{const w=rows.slice(Math.max(0,i-19),i+1).map(x=>x.tone).filter(v=>v!=null);return w.length?w.reduce((a,b)=>a+b,0)/w.length:null;});
+  reg(()=>lineChart("#toneChart",{x:rows.map(r=>r.d),label:"Tono de las noticias",series:[{name:"Tono (media 20 sesiones)",values:sm,color:"var(--teal)",fmt:v=>n2(v)}],yfmt:v=>n2(v,1)}));
+  document.querySelectorAll("#nfilt button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#nfilt button").forEach(x=>x.setAttribute("aria-pressed",x===b));nreg=b.dataset.r;drawHL();}));
+  loadHeadlines();}
+async function loadHeadlines(){const box=$("#headlines");
+  let db=null;try{db=window.claude?.use?await claude.use("db"):null;}catch(e){}
+  if(!db){try{const j=await fetch("headlines.json").then(r=>{if(!r.ok)throw 0;return r.json();});HL=(j.items||j).slice().sort((a,b)=>String(b.pub).localeCompare(String(a.pub)));drawHL();}
+    catch(e){box.innerHTML='<p class="muted small">No hay titulares archivados disponibles.</p>';}return;}
+  const t=setTimeout(()=>{if(!HL.length)box.innerHTML='<p class="muted small">No se pudieron cargar los titulares.</p>';},10000);
+  try{const snap=await db.collection("headlines").orderBy("pub","desc").limit(120).get();clearTimeout(t);HL=snap.docs.map(d=>d.data()||{});drawHL();}catch(e){clearTimeout(t);box.innerHTML='<p class="muted small">No se pudieron cargar los titulares.</p>';}}
+function drawHL(){const box=$("#headlines");const L=HL.filter(x=>nreg==="all"||x.region===nreg).slice(0,40);box.innerHTML="";
+  if(!L.length){box.innerHTML='<p class="muted small">Todavía no hay titulares de esta región.</p>';return;}
+  L.forEach(x=>{const div=document.createElement("div");div.className="nitem";const ok=String(x.url||"").startsWith("https://"),a=document.createElement(ok?"a":"span");if(ok){a.href=x.url;a.target="_blank";a.rel="noopener";}a.textContent=String(x.title||"");
+    const meta=document.createElement("span");meta.className="note";const p=String(x.pub||"");
+    meta.textContent=[x.source,p.length>10?p.replace("T"," ").slice(0,16)+" UTC":p?fdate(p.slice(0,10))+" (sin hora)":"",x.region==="eu"?"Europa":x.region==="us"?"EE. UU.":"",x.score!=null?"tono "+x.score:""].filter(Boolean).join(" · ");
+    div.append(a,meta);if(x.summary_ca){const s=document.createElement("span");s.className="small muted";s.textContent=String(x.summary_ca);div.append(s);}box.append(div);});}
+
+/* ---------- VALIDACIÓN ---------- */
+const MN={ens:"Ensamble",baseline:"ElasticNet",xgb:"XGBoost",rf:"Random Forest",nn:"Red TCN"};
+function renderVal(t){document.querySelectorAll("#vtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));let h="",note="";
+  if(t==="dd"||t==="dir"){const tg=t==="dd"?["dd3_1","dd3_3","dd3_5","dd2_1","dd5_1","dd2_5","dd5_5"]:["up_1","up_3","up_5","co_1","co_5"];
+    const lab=g=>{const[a,hh]=g.split("_");return(a==="up"?"Cierre más alto":a==="co"?"Cierre > apertura t+1":"Caída > "+a.slice(2)+" %")+" · "+hh+" ses.";};
+    h=`<table><thead><tr><th>Objetivo</th><th>Modelo</th><th>Frecuencia</th><th>Brier</th><th>Skill vs histórico</th><th>Log-loss</th><th>AUC-PR</th></tr></thead><tbody>`+tg.flatMap(g=>["ens","xgb","nn","baseline","rf"].map(m=>{const r=S.prob.find(x=>x.target===g&&x.model===m);if(!r)return"";return `<tr class="${m==="ens"?"hl":""}"><td>${lab(g)}</td><td>${MN[m]}</td><td>${pct(r.base_rate)}</td><td>${n2(r.brier,4)}</td><td class="${r.bss>0?"g":"r"}">${spct(r.bss)}</td><td>${n2(r.logloss,4)}</td><td>${n2(r.auc_pr,3)}</td></tr>`})).join("")+"</tbody></table>";
+    note="Skill positivo: el modelo mejora a la frecuencia histórica conocida en cada fecha. AUC-PR se compara con la frecuencia (azar).";}
+  else if(t==="q"){h=`<table><thead><tr><th>Modelo</th><th>Horizonte</th><th>Cobertura q10–q90</th><th>Pinball q10</th><th>Pinball q50</th><th>Pinball q90</th></tr></thead><tbody>`+S.quant.map(r=>`<tr><td>${MN[r.model]}</td><td>${r.h}</td><td>${pct(r.coverage_10_90)}</td><td>${n2(r.pinball_q10*1e3,3)}</td><td>${n2(r.pinball_q50*1e3,3)}</td><td>${n2(r.pinball_q90*1e3,3)}</td></tr>`).join("")+"</tbody></table>";note="Cobertura ideal: 80 %. Pinball en milésimas (menor es mejor).";}
+  else if(t==="long"){const L=S.long||{};const rows=[["^NDX_1.25","Nasdaq-100 · completo"],["^NDX_1.25_1986","1986–1999"],["^NDX_1.25_2000","2000–2010"],["^NDX_1.25_2011","2011–2026"]];
+    h=`<table><thead><tr><th>Periodo</th><th>Años</th><th>Rentab. base</th><th>Rentab. Nasdaq</th><th>Caída máx. base</th><th>Caída máx. Nasdaq</th><th>Sharpe base</th><th>Sharpe Nasdaq</th></tr></thead><tbody>`+rows.map(([k,l])=>{const v=L[k];if(!v)return"";const a=v.strat,b=v.bh;return `<tr class="${k==="^NDX_1.25"?"hl":""}"><td>${l}</td><td>${v.start.slice(0,4)}–${v.end.slice(0,4)}</td><td class="${a.cagr>b.cagr?"g":"r"}">${pct(a.cagr)}</td><td>${pct(b.cagr)}</td><td class="${a.max_dd>b.max_dd?"g":"r"}">${pct(a.max_dd)}</td><td>${pct(b.max_dd)}</td><td class="${a.sharpe>b.sharpe?"g":"r"}">${n2(a.sharpe)}</td><td>${n2(b.sharpe)}</td></tr>`}).join("")+"</tbody></table>";
+    note="Prueba nº 19: base de RINEWS (control de volatilidad, sin modelos, que no existen antes de 2005) con la fórmula sin tocar; retornos de precio sin dividendos.";}
+  else{h=`<table><thead><tr><th>Nº</th><th style="text-align:left">Prueba (fijada antes de ver el resultado)</th><th style="text-align:left">Resultado</th></tr></thead><tbody>`+(S.registry||[]).map(([a,b,c])=>`<tr><td>${a}</td><td style="text-align:left;white-space:normal;min-width:240px">${esc(b)}</td><td style="text-align:left;white-space:normal;min-width:240px">${esc(c)}</td></tr>`).join("")+"</tbody></table>";note="Cada prueba sobre datos históricos se registra antes de ver su resultado.";}
+  $("#vtable").innerHTML=h;$("#vnote").textContent=note;$("#valSub").textContent=`Walk-forward anclado, ${S.n_windows} ventanas, del ${fdate(S.oos_start)} al ${fdate(S.oos_end)}. Embargo de 5 sesiones; escalado e imputación ajustados solo con datos de entrenamiento.`;}
+document.querySelectorAll("#vtabs button").forEach(b=>b.addEventListener("click",()=>renderVal(b.dataset.t)));
+
+/* ---------- AYUDA ---------- */
+function renderAyuda(){const c=S.current,M=S.metrics.rague;
+  $("#masterToday").innerHTML=[["Volatilidad hoy",pct(c.rv20),`20 % ÷ ${pct(c.rv20)} = ${pct(c.base,0)}`],["Riesgo relativo hoy",n2(c.rr),`1 ÷ √${n2(c.rr)} = ×${n2(c.adj)}`],["Exposición hoy",pct(c.exposure,0),`RINEWS = ${Math.round(c.score)} / 100`]]
+    .map(([l,v,d])=>`<div class="box"><div class="l">${l}</div><div class="v">${v}</div><div class="l">${d}</div></div>`).join("");
+  const F=[["Liquidez y tipos","Bonos a 2 y 10 años, pendiente de la curva, balance de la Fed, repos, reservas, semiconductores"],["Volatilidad","VXN, VIX, estructura temporal, volatilidad realizada"],["Opciones","Índice SKEW, VVIX"],["Amplitud","% de sectores sobre sus medias, avances/descensos, McClellan, Nasdaq equiponderado"],["Momento","Rentabilidades 1, 5 y 20 días, RSI, MACD, distancias a medias, Bollinger"],["Crédito y divisas","Alto rendimiento frente a grado de inversión, dólar, yen, euro, Nasdaq frente a S&P"],["Macro (v1.4)","Liquidez neta descontando el Tesoro, condiciones financieras NFCI, volatilidad de bonos MOVE, VIX9D/VIX"],["Noticias (en sombra)","Tono y volumen de noticias GDELT; se archivan, hoy no deciden"]];
+  $("#fams").innerHTML=F.map(([t,d],i)=>`<div class="stack" style="gap:2px"><b>${i+1}. ${t}</b><span class="muted">${d}</span></div>`).join("");
+  let k=0;const wf=()=>{const rows=[];for(let r=0;r<4;r++){const tr=30+((k+r)%6)*8;rows.push(`<div class="wfrow"><span>Ventana ${r+1+k}</span><div class="wfbar"><div style="width:${tr}%;background:var(--navy)"></div><div style="width:2%;background:var(--grey-line)"></div><div style="width:12%;background:var(--teal)"></div><div style="width:2%;background:var(--grey-line)"></div><div style="width:10%;background:var(--green)"></div></div></div>`);}$("#wfAnim").innerHTML=rows.join("");};
+  wf();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{k=(k+1)%28;wf();},1600);
+  const b=M.buy_hold,s=M.strategy;
+  $("#whyCards").innerHTML=[[pct(s.max_dd,0),`peor caída de RINEWS frente a ${pct(b.max_dd,0)} del Nasdaq (2011–2026)`],[n2(s.sharpe),`Sharpe frente a ${n2(b.sharpe)}: más rentabilidad por cada unidad de riesgo`],[pct(s.cagr),`rentabilidad anual frente a ${pct(b.cagr)}, con un ${pct(M.avg_exposure,0)} de exposición media`],["−83 % → −51 %","en la burbuja puntocom (2000–2002), la base de RINEWS habría recortado la peor caída del Nasdaq (prueba nº 19)"],[pct(M.down_capture,0),`de las caídas mensuales sufridas, frente a un ${pct(M.up_capture,0)} de las subidas recogidas`],["Cada día","decisión automática, registrada antes de la apertura y verificable"]]
+    .map(([v,d])=>`<div class="card"><div class="big">${v}</div><p class="small muted">${d}</p></div>`).join("");}
+
+/* ---------- FAQ ---------- */
+function renderFaq(){const M=S.metrics.rague;
+  const Q=[["¿Qué significa el número del índice RINEWS (de 0 a 100)?",`Es la exposición recomendada puesta en una escala de 0 a 100, para leerla de un vistazo. La fórmula es <b>RINEWS = 100 × (exposición − 30 %) ÷ 95 %</b>. El 0 equivale al mínimo defensivo (30 % invertido, nunca se sale del todo) y el 100 al máximo (125 % invertido, con el ETF 2x).`,`Tramos: 0–15 defensivo (30–44 % invertido) · 15–35 prudente (44–63 %) · 35–60 neutral (63–87 %) · 60–100 ofensivo (87–125 %). El 74 es el punto del 100 % invertido: por encima, el índice usa apalancamiento. No es una probabilidad ni una previsión de rentabilidad: es cuánto conviene tener invertido.`],
+["¿Qué es el alfa?",`Es la rentabilidad extra que obtiene una estrategia y que no se explica por moverse con el mercado. Si el Nasdaq sube un 10 % y tu estrategia, con la mitad de riesgo, sube un 7 %, parte de ese 7 % es «mérito propio»: eso es el alfa.`,`RINEWS: alfa de ${spct(M.alpha_ann)} al año. Su estadístico t es ${n2(M.alpha_t)}; por debajo de 2 no se puede descartar que sea suerte, así que lo tratamos con prudencia.`],
+   ["¿Qué es la beta?","Mide cuánto se mueve una inversión cuando se mueve el mercado. Beta 1 = se mueve igual; beta 0,5 = la mitad; beta 0 = no le afecta.",`RINEWS tiene una beta de ${n2(M.beta)}: de media, cuando el Nasdaq se mueve un 1 %, RINEWS se mueve un ${n2(M.beta)} %.`],
+   ["¿Qué es la delta?","Aquí la usamos como la exposición efectiva: qué parte de tu capital está realmente invertida en el índice en cada momento. Delta 100 % = todo invertido; 35 % = un tercio; 125 % = apalancado.",`Delta media de RINEWS: ${pct(M.avg_exposure,0)}. Hoy: ${pct(S.current.exposure,0)}.`],
+   ["¿Qué son la captura de subidas y la de caídas?","Miran los meses en que el mercado sube y los meses en que baja. La captura de subidas dice qué parte de las subidas te llevas; la de caídas, qué parte de las caídas sufres. Lo ideal es capturar mucho de las subidas y poco de las caídas.",`RINEWS: ${pct(M.up_capture,0)} de las subidas y ${pct(M.down_capture,0)} de las caídas.`],
+   ["¿Qué es el ratio de Sharpe?","Rentabilidad por unidad de riesgo. Se calcula como la rentabilidad por encima de la liquidez dividida por la volatilidad. Dos inversiones que ganan lo mismo: la de mayor Sharpe lo ha conseguido con menos sustos. Por encima de 1 es muy bueno en bolsa a largo plazo.",`RINEWS: ${n2(M.strategy.sharpe)} frente a ${n2(M.buy_hold.sharpe)} del Nasdaq.`],
+   ["¿Y el Sortino y el Calmar?","El Sortino es como el Sharpe, pero solo penaliza la volatilidad de las caídas. El Calmar divide la rentabilidad anual entre la peor caída: cuánto ganas por cada punto de caída máxima que hay que aguantar.",`RINEWS: Sortino ${n2(M.strategy.sortino)} y Calmar ${n2(M.strategy.calmar)}.`],
+   ["¿Qué es la caída máxima?","La mayor pérdida desde un máximo hasta el mínimo siguiente. Es lo que hay que aguantar sin vender. Una caída del 50 % exige subir un 100 % para recuperarse.",`RINEWS: ${pct(M.strategy.max_dd)} frente a ${pct(M.buy_hold.max_dd)} del Nasdaq.`],
+   ["¿Qué significa «fuera de muestra»?","Que el resultado se mide en un periodo que el modelo no vio al aprender. Es como evaluar a un alumno con un examen que no conocía.",""],
+   ["¿Por qué nunca baja del 30 %?","Porque salir del todo hace perder los rebotes más fuertes, que suelen llegar justo después de las peores caídas. El 30 % mínimo mantiene parte de esos rebotes.",""],
+   ["¿Por qué puede llegar al 125 %?","Cuando la volatilidad es baja y el riesgo previsto también, el índice aprovecha para tener algo más de exposición. Si no quieres apalancarte, elige «Sin apalancar» en tu plan.",""],
+   ["¿Qué es un ETF apalancado 2x?","Un fondo cotizado que busca duplicar cada día el movimiento del índice. Si el Nasdaq-100 sube un 1 % en el día, sube cerca de un 2 %; si cae un 1 %, cae cerca de un 2 %. Al reajustarse cada día, en periodos largos y volátiles su resultado no es exactamente el doble.",""],
+   ["¿Cada cuánto hay que operar?","Solo cuando la señal cambia al menos 10 puntos: de media unas 19 veces al año. El resto de días, «Mantener».",""],
+   ["¿Garantiza ganar más que el Nasdaq?","No. En 2011–2026 iguala la rentabilidad con mucha menos caída, y en 40 años de historia la base habría batido al índice gracias a esquivar la crisis puntocom. Pero el pasado no garantiza el futuro, y por eso cada señal se registra en vivo.",""]];
+  $("#faqList").innerHTML=Q.map(([q,a,ex],i)=>`<details class="faq"${i===0?" open":""}><summary>${q}</summary><div class="ans"><p>${a}</p>${ex?`<div class="ex">${ex}</div>`:""}</div></details>`).join("");}
+
+/* Campos de importe con punto de miles */
+document.addEventListener("DOMContentLoaded",()=>{["cap","lvCap","calcAmt","amt"].forEach(id=>{const el=$("#"+id);if(!el)return;
+  const fmt=()=>{el.value=NF(val(id),0);};fmt();el.addEventListener("blur",fmt);el.addEventListener("focus",()=>{el.value=String(val(id));});});});
+/* Mini calculadora de apalancamiento */
+function lvRender(){const cap=Math.max(0,val("lvCap")||0),E=+$("#lvE").value/100;
+  const w2=Math.max(0,E-1),w1=E>1?2-E:E,cash=Math.max(0,1-E);
+  $("#lvEv").textContent=pct(E,0);
+  $("#lvOut").innerHTML=`<span>ETF 1x</span><span>${eur(cap*w1)} (${pct(w1,0)})</span><span>ETF 2x</span><span>${eur(cap*w2)} (${pct(w2,0)})</span><span>Liquidez</span><span>${eur(cap*cash)} (${pct(cash,0)})</span><span>Exposición total</span><span>${eur(cap*E)}</span>`;
+  $("#lvMove").innerHTML=`Si el índice sube un 1 % en el día, la cartera gana unos ${eur(cap*E*0.01)}; si cae un 1 %, pierde unos ${eur(cap*E*0.01)}.`;}
+document.addEventListener("DOMContentLoaded",()=>{if($("#lvE")){$("#lvE").addEventListener("input",lvRender);$("#lvCap").addEventListener("input",lvRender);lvRender();}});
+</script>
+
+</body>
+</html>

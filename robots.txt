@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Uso de los contenidos para entrenar modelos de IA: no autorizado
+User-agent: GPTBot
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
