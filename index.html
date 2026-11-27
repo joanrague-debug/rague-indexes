@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="RAGUE INDEXES: sistema cuantitativo de alerta temprana que calcula cada día qué parte del capital conviene tener invertida en el Nasdaq-100.">
+<title>RINEWS · Indicador de riesgo del Nasdaq-100 y señal diaria de exposición | RAGUE INDEXES</title>
+<meta name="description" content="Señal diaria de cuánto invertir en el Nasdaq-100 (30–125 %), con modelos de machine learning validados fuera de muestra. 2011–2026: 17,5 % anual y caída máxima -26,5 % frente a -36,7 % del índice.">
+<link rel="canonical" href="https://ragueindexes.es/">
+<link rel="alternate" hreflang="es" href="https://ragueindexes.es/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="theme-color" content="#081a33">
-<meta property="og:title" content="RAGUE INDEXES">
-<meta property="og:description" content="Sistema de alerta temprana para invertir en el Nasdaq-100.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="RAGUE INDEXES">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="RINEWS · Indicador de riesgo del Nasdaq-100 y señal diaria de exposición | RAGUE INDEXES">
+<meta property="og:description" content="Señal diaria de cuánto invertir en el Nasdaq-100 (30–125 %), con modelos de machine learning validados fuera de muestra. 2011–2026: 17,5 % anual y caída máxima -26,5 % frente a -36,7 % del índice.">
+<meta property="og:url" content="https://ragueindexes.es/">
 <meta property="og:image" content="https://ragueindexes.es/thumb.png">
-<meta name="copyright" content="© 2026 Rague. Todos los derechos reservados.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>RAGUE INDEXES</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RINEWS · Indicador de riesgo del Nasdaq-100 y señal diaria de exposición | RAGUE INDEXES">
+<meta name="twitter:description" content="Señal diaria de cuánto invertir en el Nasdaq-100 (30–125 %), con modelos de machine learning validados fuera de muestra. 2011–2026: 17,5 % anual y caída máxima -26,5 % frente a -36,7 % del índice.">
+<meta name="twitter:image" content="https://ragueindexes.es/thumb.png">
+<link rel="icon" type="image/svg+xml" href="https://ragueindexes.es/favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ragueindexes.es/#org", "name": "RAGUE INDEXES", "url": "https://ragueindexes.es/", "logo": "https://ragueindexes.es/favicon.svg", "email": "jragueton@gmail.com"}, {"@type": "WebSite", "@id": "https://ragueindexes.es/#web", "name": "RAGUE INDEXES", "url": "https://ragueindexes.es/", "inLanguage": "es-ES", "publisher": {"@id": "https://ragueindexes.es/#org"}}, {"@type": "WebPage", "@id": "https://ragueindexes.es/#home", "url": "https://ragueindexes.es/", "name": "RINEWS · Indicador de riesgo del Nasdaq-100", "isPartOf": {"@id": "https://ragueindexes.es/#web"}, "inLanguage": "es-ES", "dateModified": "2026-11-27", "about": [{"@type": "Thing", "name": "Nasdaq-100"}, {"@type": "Thing", "name": "Gestión del riesgo"}, {"@type": "Thing", "name": "ETF apalancados"}]}, {"@type": "Dataset", "@id": "https://ragueindexes.es/#dataset", "name": "RINEWS: exposición recomendada diaria al Nasdaq-100", "description": "Serie diaria de la exposición recomendada por RINEWS (30–125 %) y su rentabilidad simulada fuera de muestra frente a comprar y mantener QQQ, del 2011-01-03 al 2026-11-23.", "url": "https://ragueindexes.es/", "creator": {"@id": "https://ragueindexes.es/#org"}, "inLanguage": "es-ES", "isAccessibleForFree": true, "temporalCoverage": "2011-01-03/2026-11-23", "variableMeasured": ["Exposición recomendada", "Índice RINEWS (0–100)", "Rentabilidad diaria simulada"], "license": "https://ragueindexes.es/aviso-legal/", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ragueindexes.es/summary.json"}]}]}</script>
+<link rel="preload" href="summary.json" as="fetch" crossorigin>
 <style>
 /* Layout: cabecera con textura marina + navegación segmentada (escritorio) o barra inferior (móvil); vistas de tarjetas amplias */
 :root{
@@ -343,6 +354,7 @@ details.faq{border-radius:4px;border:1px solid var(--line);box-shadow:none}
   .tabbar{border-top:1px solid var(--line)}
   .idx{background:rgba(255,255,255,.04)}
 }
+a.idx{text-decoration:none}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 18px;position:relative;z-index:2}.flinks a{color:#fff;font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}.flinks a:hover{border-color:#fff}
 .rscale{position:relative;display:flex;height:6px;margin-top:12px;width:100%}
 .rscale .seg{height:100%}.rscale .seg.r{background:var(--red)}.rscale .seg.a{background:var(--amber)}.rscale .seg.b{background:var(--blue)}.rscale .seg.g{background:var(--green)}
@@ -609,7 +621,7 @@ details.faq{border-radius:4px;border:1px solid var(--line);box-shadow:none}
   <div class="card stack">
     <div class="row" style="justify-content:space-between"><h3>Titulares archivados</h3>
       <div class="tabs" id="nfilt"><button type="button" data-r="all" aria-pressed="true">Todos</button><button type="button" data-r="us" aria-pressed="false">EE. UU.</button><button type="button" data-r="eu" aria-pressed="false">Europa</button></div></div>
-    <p class="note">Fuentes: tarea diaria de RAGUE INDEXES (MarketWatch, Reserva Federal, BCE, Handelsblatt, con hora original) y la selección diaria de la app Sakata Management Center (fecha sin hora). Se archivan para revalidar las noticias en vivo; hoy no deciden.</p>
+    <p class="note">Fuentes: tarea diaria de RAGUE INDEXES (MarketWatch, Reserva Federal, BCE, Handelsblatt, con hora original) y una selección diaria de prensa económica (fecha sin hora). Se archivan para revalidar las noticias en vivo; hoy no deciden.</p>
     <div class="news" id="headlines"><p class="muted small">Cargando titulares…</p></div>
   </div>
 </section>
@@ -733,6 +745,17 @@ details.faq{border-radius:4px;border:1px solid var(--line);box-shadow:none}
   <div class="stack" id="faqList"></div>
 </section>
 
+<section class="card stack small" id="cifras" aria-labelledby="cifras-t">
+  <h3 id="cifras-t">RINEWS en cifras</h3>
+  <p><b>RINEWS</b> es el indicador de RAGUE INDEXES que calcula cada día qué parte del capital conviene tener invertida en el <b>Nasdaq-100</b>, entre el 30 % y el 125 %.
+  Señal vigente: cierre del 25 de noviembre de 2026, exposición del <b>35 %</b> (índice RINEWS 6 de 100).</p>
+  <p>Validación fuera de muestra del 3 de enero de 2011 al 23 de noviembre de 2026, 32 ventanas walk-forward con embargo:
+  rentabilidad anual del <b>17,5 %</b> frente al 17,4 % de comprar y mantener QQQ; caída máxima del <b>-26,5 %</b> frente al -36,7 %;
+  ratio de Sharpe de <b>0,88</b> frente a 0,80; beta 0,83; exposición media del 104 %.
+  Simulaciones históricas con costes de 5 pb; rentabilidades pasadas no garantizan rentabilidades futuras.</p>
+  <p class="note">Más información: <a href="https://ragueindexes.es/como-funciona/">cómo funciona</a> · <a href="https://ragueindexes.es/preguntas-frecuentes/">preguntas frecuentes</a> ·
+  <a href="https://ragueindexes.es/apalancamiento-con-etf/">apalancamiento con ETF</a> · <a href="https://ragueindexes.es/aviso-legal/">aviso legal</a></p>
+</section>
 </div></main>
 
 <footer class="foot gut">

@@ -1,10 +1,24 @@
+# Buscadores y asistentes de IA que citan y enlazan las fuentes: permitidos
 User-agent: *
 Allow: /
 
-# Uso de los contenidos para entrenar modelos de IA: no autorizado
+# Rastreadores dedicados a entrenar modelos de IA: no autorizados (véase el aviso legal)
 User-agent: GPTBot
 Disallow: /
+
 User-agent: CCBot
 Disallow: /
-User-agent: Google-Extended
+
+User-agent: ClaudeBot
 Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+Sitemap: https://ragueindexes.es/sitemap.xml

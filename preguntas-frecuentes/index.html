@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preguntas frecuentes: RINEWS, alfa, beta, Sharpe y ETF apalancados | RAGUE INDEXES</title>
+<meta name="description" content="Qué es RINEWS, qué significa su número de 0 a 100, cómo se calcula, sus resultados fuera de muestra y cómo aplicarlo con un ETF 1x y un ETF 2x.">
+<link rel="canonical" href="https://ragueindexes.es/preguntas-frecuentes/">
+<link rel="alternate" hreflang="es" href="https://ragueindexes.es/preguntas-frecuentes/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#081a33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAGUE INDEXES">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Preguntas frecuentes: RINEWS, alfa, beta, Sharpe y ETF apalancados | RAGUE INDEXES">
+<meta property="og:description" content="Qué es RINEWS, qué significa su número de 0 a 100, cómo se calcula, sus resultados fuera de muestra y cómo aplicarlo con un ETF 1x y un ETF 2x.">
+<meta property="og:url" content="https://ragueindexes.es/preguntas-frecuentes/">
+<meta property="og:image" content="https://ragueindexes.es/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preguntas frecuentes: RINEWS, alfa, beta, Sharpe y ETF apalancados | RAGUE INDEXES">
+<meta name="twitter:description" content="Qué es RINEWS, qué significa su número de 0 a 100, cómo se calcula, sus resultados fuera de muestra y cómo aplicarlo con un ETF 1x y un ETF 2x.">
+<meta name="twitter:image" content="https://ragueindexes.es/thumb.png">
+<link rel="icon" type="image/svg+xml" href="https://ragueindexes.es/favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://ragueindexes.es/preguntas-frecuentes/", "mainEntity": [{"@type": "Question", "name": "¿Qué es RINEWS?", "acceptedAnswer": {"@type": "Answer", "text": "RINEWS (Rague Nasdaq Early Warning System) es un indicador cuantitativo de RAGUE INDEXES que calcula cada día, tras el cierre de Nueva York, qué parte del capital conviene tener invertida en el Nasdaq-100, entre un mínimo del 30 % y un máximo del 125 %."}}, {"@type": "Question", "name": "¿Qué significa el número del índice RINEWS (de 0 a 100)?", "acceptedAnswer": {"@type": "Answer", "text": "Es la exposición recomendada en una escala de 0 a 100: RINEWS = 100 × (exposición − 30 %) ÷ 95 %. El 0 equivale al 30 % invertido (mínimo defensivo), el 74 al 100 % y el 100 al 125 % (máximo, con un ETF apalancado 2x). Tramos: 0–15 defensivo, 15–35 prudente, 35–60 neutral y 60–100 ofensivo. No es una probabilidad ni una previsión de rentabilidad."}}, {"@type": "Question", "name": "¿Cómo se calcula RINEWS?", "acceptedAnswer": {"@type": "Answer", "text": "Exposición = [20 % ÷ volatilidad de 20 sesiones del Nasdaq-100] × [ajuste de los modelos], limitada entre el 30 % y el 125 %. El ajuste es la inversa de la raíz del riesgo relativo de una caída superior al 3 % que prevé un ensamble calibrado de modelos (red neuronal TCN, XGBoost, Random Forest y regresión ElasticNet, con un detector de regímenes HMM), acotado entre 0,70 y 1,15. Solo se opera si la exposición cambia al menos 10 puntos."}}, {"@type": "Question", "name": "¿Qué resultados ha tenido RINEWS?", "acceptedAnswer": {"@type": "Answer", "text": "En la validación fuera de muestra del 3 de enero de 2011 al 23 de noviembre de 2026 (32 ventanas walk-forward), RINEWS v1.4 obtuvo una rentabilidad anual del 17,5 % frente al 17,4 % de comprar y mantener QQQ, con una caída máxima del -26,5 % frente al -36,7 % y un ratio de Sharpe de 0,88 frente a 0,80. Son simulaciones históricas; no garantizan resultados futuros."}}, {"@type": "Question", "name": "¿Qué es el alfa?", "acceptedAnswer": {"@type": "Answer", "text": "La rentabilidad extra que no se explica por moverse con el mercado. RINEWS: 2,6 % al año, con un estadístico t de 1,44 (por debajo de 2 no se puede descartar que sea suerte)."}}, {"@type": "Question", "name": "¿Qué es la beta?", "acceptedAnswer": {"@type": "Answer", "text": "Cuánto se mueve una inversión cuando se mueve el mercado. RINEWS tiene una beta de 0,83 frente al Nasdaq-100."}}, {"@type": "Question", "name": "¿Qué es la delta o exposición efectiva?", "acceptedAnswer": {"@type": "Answer", "text": "La parte del capital realmente invertida en el índice en cada momento. Exposición media de RINEWS: 104 %."}}, {"@type": "Question", "name": "¿Qué son la captura de subidas y la de caídas?", "acceptedAnswer": {"@type": "Answer", "text": "La parte de las subidas mensuales del mercado que se recoge y la parte de las caídas que se sufre. RINEWS: 98 % de las subidas y 97 % de las caídas."}}, {"@type": "Question", "name": "¿Qué es el ratio de Sharpe?", "acceptedAnswer": {"@type": "Answer", "text": "La rentabilidad por encima de la liquidez dividida por la volatilidad: rentabilidad por unidad de riesgo. RINEWS: 0,88 frente a 0,80 del Nasdaq-100. Sortino 1,14 y Calmar 0,66."}}, {"@type": "Question", "name": "¿Qué es la caída máxima?", "acceptedAnswer": {"@type": "Answer", "text": "La mayor pérdida desde un máximo hasta el mínimo siguiente. RINEWS: -26,5 % frente a -36,7 % del Nasdaq-100 en el mismo periodo."}}, {"@type": "Question", "name": "¿Qué significa «fuera de muestra»?", "acceptedAnswer": {"@type": "Answer", "text": "Que el resultado se mide en un periodo que el modelo no vio al entrenar. RINEWS se valida con ventanas walk-forward: entrena con el pasado, deja un embargo de 5 sesiones, calibra, y se evalúa en los 6 meses siguientes; después avanza y repite."}}, {"@type": "Question", "name": "¿Cómo se aplica con ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Con dos ETF UCITS: uno normal (1x) y uno apalancado (2x). Si la exposición E es igual o menor que el 100 %: ETF 1x = E y el resto en liquidez. Si E supera el 100 %: ETF 2x = E − 100 % y ETF 1x = 200 % − E. Para el Nasdaq-100: iShares Nasdaq 100 UCITS (Acc), ISIN IE00B53SZB19, y Amundi Nasdaq-100 Daily (2x) Leveraged UCITS, ISIN FR0010342592."}}, {"@type": "Question", "name": "¿Por qué nunca baja del 30 % ni sube del 125 %?", "acceptedAnswer": {"@type": "Answer", "text": "Salir del todo hace perder los rebotes más fuertes, que suelen llegar justo después de las peores caídas. El máximo del 125 % limita el uso del ETF 2x a un 25 % de la cartera."}}, {"@type": "Question", "name": "¿Cada cuánto hay que operar?", "acceptedAnswer": {"@type": "Answer", "text": "Solo cuando la señal cambia al menos 10 puntos de exposición: de media unas 19 veces al año."}}, {"@type": "Question", "name": "¿Es asesoramiento financiero?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es información cuantitativa general, igual para todos, que no tiene en cuenta la situación de cada persona. No es una recomendación personalizada de inversión."}}]}</script>
+<style>
+/* Layout: cabecera con textura marina + navegación segmentada (escritorio) o barra inferior (móvil); vistas de tarjetas amplias */
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#14212e; --ink2:#3d4a57; --muted:#7b8794; --line:rgba(20,33,46,.09); --fill:#eef2f5;
+  --navy:#0a2342; --blue:#1f5c99; --blue-soft:rgba(31,92,153,.10); --teal:#1593a8; --teal-soft:rgba(21,147,168,.12);
+  --green:#2a9363; --green-soft:rgba(42,147,99,.12); --amber:#b8770f; --amber-soft:rgba(184,119,15,.13);
+  --red:#cf4a3f; --red-soft:rgba(207,74,63,.11); --grey-line:#a3adb7;
+  --sea1:#dbe7f2; --sea2:#c2d7ea; --sea3:#a6c4df; --sand:#eef3f8;
+  --shadow:0 1px 2px rgba(10,30,50,.04),0 10px 30px rgba(10,30,50,.06);
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#071019; --card:#111c27; --ink:#eef3f7; --ink2:#c9d3dc; --muted:#8a97a4; --line:rgba(255,255,255,.09); --fill:#1a2733;
+  --navy:#a9c9ec; --blue:#6aa8ea; --blue-soft:rgba(106,168,234,.15); --teal:#3fc7d9; --teal-soft:rgba(63,199,217,.15);
+  --green:#53c48d; --green-soft:rgba(83,196,141,.15); --amber:#f0aa48; --amber-soft:rgba(240,170,72,.15);
+  --red:#ff7a6e; --red-soft:rgba(255,122,110,.15); --grey-line:#5f6c79;
+  --sea1:#0b1d33; --sea2:#0f2a47; --sea3:#14365a; --sand:#091726; --shadow:0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#071019; --card:#111c27; --ink:#eef3f7; --ink2:#c9d3dc; --muted:#8a97a4; --line:rgba(255,255,255,.09); --fill:#1a2733;
+  --navy:#a9c9ec; --blue:#6aa8ea; --blue-soft:rgba(106,168,234,.15); --teal:#3fc7d9; --teal-soft:rgba(63,199,217,.15);
+  --green:#53c48d; --green-soft:rgba(83,196,141,.15); --amber:#f0aa48; --amber-soft:rgba(240,170,72,.15);
+  --red:#ff7a6e; --red-soft:rgba(255,122,110,.15); --grey-line:#5f6c79;
+  --sea1:#0b1d33; --sea2:#0f2a47; --sea3:#14365a; --sand:#091726; --shadow:0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sea1)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:.86rem}.note{font-size:.84rem;color:var(--muted)}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- cabecera marina ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sea1) 0%,var(--sand) 100%);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:drift 38s linear infinite}
+.waves svg.w2{animation-duration:56s;animation-direction:reverse;opacity:.7}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.waves svg{animation:none}.view{animation:none!important}}
+.brandbar{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding-block:18px 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px;flex:none}
+.brand .wm{font-weight:700;letter-spacing:.16em;font-size:1.02rem;color:var(--navy)}
+.brand .wm span{color:var(--teal)}
+.idxsel{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.idx{white-space:nowrap;flex:none;font:600 .78rem var(--f);border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.idx[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.idx[disabled]{opacity:.6;cursor:not-allowed}
+.idx i{font-style:normal;font-weight:500;font-size:.7rem;opacity:.85}
+.herotext{position:relative;z-index:2;padding-block:14px 92px;display:flex;flex-direction:column;gap:6px}
+.herotext .eyebrow{font:600 .74rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.herotext h1{font-size:clamp(1.9rem,5.4vw,3rem);font-weight:750;color:var(--navy);line-height:1.08}
+.herotext p{color:var(--ink2);max-width:62ch}
+
+/* ---------- navegación ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:12px;padding-block:9px}
+.seg{display:flex;gap:2px;background:var(--fill);padding:3px;border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg a{font-size:.86rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:7px 14px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+.seg a[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stamp{margin-left:auto;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.tabbar{display:none}
+.sheet{display:none}
+
+main{padding-block:26px 40px}
+.view{display:none;flex-direction:column;gap:22px;animation:fade .35s ease}
+.view.on{display:flex}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;flex-direction:column;gap:6px}
+.head h2{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:720}
+.head p{color:var(--muted);font-size:1.02rem;max-width:64ch}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:1.06rem;font-weight:650}
+.label{font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pill.g{background:var(--green-soft);color:var(--green)}.pill.a{background:var(--amber-soft);color:var(--amber)}.pill.r{background:var(--red-soft);color:var(--red)}.pill.b{background:var(--blue-soft);color:var(--blue)}.pill.t{background:var(--teal-soft);color:var(--teal)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.88rem}
+.kv>span:nth-child(odd){color:var(--muted)}
+.kv>span:nth-child(even){font-variant-numeric:tabular-nums;text-align:right;font-weight:550}
+.callout{border-radius:14px;padding:14px 16px;background:var(--fill);font-size:.93rem}
+.callout.b{background:var(--blue-soft)}.callout.a{background:var(--amber-soft)}.callout.t{background:var(--teal-soft)}
+.money{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:720;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* señal */
+.signal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px}
+.verb{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.verb.g{color:var(--green)}.verb.r{color:var(--red)}.verb.b{color:var(--blue)}.verb.a{color:var(--amber)}
+.bigpc{font-size:2.5rem;font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.gauge svg{width:210px;max-width:100%;height:auto}
+.alloc{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--fill)}
+.alloc div{height:100%;transition:width .6s ease}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+/* ETF */
+.etf{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.etf .tk{font:600 .78rem var(--mono);color:var(--muted)}
+.etf h4{margin:0;font-size:1rem;font-weight:650;letter-spacing:-.01em}
+.etf .w{font-size:1.8rem;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* controles */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .lab{font-size:.8rem;font-weight:500;color:var(--muted)}
+input,select{font:500 1rem var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:12px;padding:12px;width:100%;min-width:0}
+input.amt{font-size:1.45rem;font-weight:720;letter-spacing:-.02em}
+.seg2{display:flex;gap:2px;background:var(--fill);padding:3px;border-radius:12px}
+.seg2 button{flex:1;min-width:0;font:500 .84rem var(--f);border:0;background:transparent;color:var(--ink2);padding:9px 8px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg2 button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.box{background:var(--fill);border-radius:14px;padding:12px 14px}
+.box .v{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.box .l{font-size:.74rem;color:var(--muted)}
+.steps2{display:flex;flex-direction:column}
+.st2{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.st2:last-child{border-bottom:0}
+.st2 .k{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.st2 .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rules2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.r2{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:14px;font-size:.85rem;display:flex;flex-direction:column;gap:4px}
+.r2 b{font-size:.94rem}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.comp .nm{font-weight:520}.comp .vl{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.comp .ds{grid-column:1/-1;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px}
+.hcard .p{font-size:2rem;font-weight:720;letter-spacing:-.03em;line-height:1}
+
+/* simulador */
+.simgrid{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:18px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent;background:var(--fill);font-size:.9rem}
+.opt input{width:auto;margin-top:4px;accent-color:var(--blue)}
+.opt.on{border-color:var(--blue);background:var(--blue-soft)}
+.opt small{display:block;color:var(--muted);font-size:.77rem}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{border-radius:16px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
+.side.r{background:var(--blue-soft);box-shadow:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.chip{background:var(--card);box-shadow:var(--shadow);border-radius:14px;padding:12px 14px}
+.chip .v{font-size:1.08rem;font-weight:680;font-variant-numeric:tabular-nums}
+.chip .l{font-size:.73rem;color:var(--muted)}
+.tranches{display:flex;gap:6px;flex-wrap:wrap}
+.tranches button{font:600 .8rem var(--f);border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 11px;cursor:pointer}
+.tranches button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+
+/* gráficos interactivos */
+.chart{position:relative;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s;z-index:5}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .d{color:var(--muted);font-size:.72rem}
+
+/* tablas */
+.tw{overflow-x:auto;border-radius:16px;background:var(--card);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:10px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{font-size:.71rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+td.g,.up{color:var(--green)}td.r,.dn{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:500 .84rem var(--f);border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink2);padding:8px 13px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+.more{font:500 .84rem var(--f);border:0;background:var(--fill);color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;align-self:flex-start}
+
+/* ayuda */
+.formula{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:500 clamp(1rem,2.6vw,1.35rem) var(--f);padding:22px 12px;border-radius:18px;background:linear-gradient(135deg,var(--sea1),var(--card));color:var(--navy)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 6px 2px}
+.frac span:last-child{padding-top:2px}
+.fx{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.brk{font-size:1.6em;font-weight:300;color:var(--teal)}
+.sub{font-size:.62em;vertical-align:-.35em}
+.fterm{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:12px;cursor:help}
+.fterm:hover,.fterm:focus{background:var(--teal-soft)}
+.fterm small{font:600 .62rem var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.model{border-radius:18px;padding:18px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.model::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--teal-soft)}
+.model .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--bg);font-weight:800;font-size:.9rem;z-index:1}
+.model h4{margin:0;font-size:1rem;font-weight:680;z-index:1}
+.model .kind{font:600 .7rem var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);z-index:1}
+.model p{font-size:.86rem;color:var(--ink2);z-index:1}
+.wf{display:flex;flex-direction:column;gap:6px}
+.wfrow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;font-size:.75rem;color:var(--muted)}
+.wfbar{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--fill)}
+.wfbar div{height:100%}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why .card{display:flex;flex-direction:column;gap:6px}
+.why .big{font-size:2rem;font-weight:760;letter-spacing:-.03em;color:var(--teal)}
+details.faq{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:0 18px}
+details.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:620;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.3rem;color:var(--teal);transition:transform .2s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq .ans{padding:0 0 16px;color:var(--ink2);font-size:.93rem;display:flex;flex-direction:column;gap:8px}
+.ex{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.news{display:flex;flex-direction:column}
+.nitem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nitem:last-child{border-bottom:0}
+.nitem a{color:var(--ink);text-decoration:none;font-weight:560}
+.nitem a:hover{color:var(--blue)}
+.foot{position:relative;overflow:hidden;background:linear-gradient(0deg,var(--sea1),var(--bg));margin-top:30px;padding-block:90px calc(30px + env(safe-area-inset-bottom,0px))}
+.foot .waves{top:0;bottom:auto;transform:scaleY(-1)}
+.foot p{position:relative;z-index:2;font-size:.8rem;color:var(--muted);max-width:92ch}
+
+@media (max-width:900px){.signal,.simgrid{grid-template-columns:1fr}.grid3,.models,.why{grid-template-columns:1fr 1fr}.rules2,.grid4,.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .nav{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 .66rem var(--f);color:var(--muted);text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
+  .tabbar svg{width:23px;height:23px}
+  .tabbar [aria-current="page"]{color:var(--blue)}
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);align-items:flex-end}
+  .sheet.open{display:flex}
+  .sheet .pan{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+  .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;margin-bottom:8px}
+  .sheet a{padding:15px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:550;display:flex;justify-content:space-between}
+  .sheet a:last-child{border-bottom:0}
+  main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  .grid2,.grid3,.models,.why,.duel{grid-template-columns:1fr}
+  .card{padding:18px;border-radius:18px}
+  .idxsel{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .herotext{padding-block:6px 78px}
+  .waves{height:90px}
+  .st2{grid-template-columns:30px minmax(0,1fr)}.st2 .amt{grid-column:2;text-align:left}
+}
+@media (max-width:420px){.rules2,.boxes,.grid4{grid-template-columns:1fr}}
+
+/* ===== Estilo banca de inversión (27-11-2026): sobria, tipografía editorial, filetes finos, sin adornos ===== */
+:root{
+  --bg:#f4f5f6; --card:#ffffff; --ink:#0b1726; --ink2:#334253; --muted:#6b7785; --line:#dde2e7; --fill:#f0f2f4;
+  --navy:#0a1f3c; --blue:#1d4f86; --blue-soft:rgba(29,79,134,.08); --teal:#14889b; --teal-soft:rgba(20,136,155,.09);
+  --green:#1f7a52; --green-soft:rgba(31,122,82,.09); --amber:#9a6a12; --amber-soft:rgba(154,106,18,.10);
+  --red:#b23b31; --red-soft:rgba(178,59,49,.08); --grey-line:#9aa5b1;
+  --sea1:#0a1f3c; --sand:#0a1f3c; --shadow:none;
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --hero:#081a33; --hero2:#0d2a50;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060d17; --card:#0d1724; --ink:#e9eef3; --ink2:#c3ccd6; --muted:#8693a1; --line:#1e2b3a; --fill:#132030;
+  --navy:#c9d8ea; --blue:#79a9de; --blue-soft:rgba(121,169,222,.12); --teal:#4cc0d0; --teal-soft:rgba(76,192,208,.12);
+  --green:#5cc391; --green-soft:rgba(92,195,145,.12); --amber:#e3a94e; --amber-soft:rgba(227,169,78,.12);
+  --red:#f07a6f; --red-soft:rgba(240,122,111,.12); --grey-line:#5d6b7a; --hero:#040b15; --hero2:#0a1a2f; --sea1:#040b15; --shadow:none}}
+:root[data-theme="dark"]{
+  --bg:#060d17; --card:#0d1724; --ink:#e9eef3; --ink2:#c3ccd6; --muted:#8693a1; --line:#1e2b3a; --fill:#132030;
+  --navy:#c9d8ea; --blue:#79a9de; --blue-soft:rgba(121,169,222,.12); --teal:#4cc0d0; --teal-soft:rgba(76,192,208,.12);
+  --green:#5cc391; --green-soft:rgba(92,195,145,.12); --amber:#e3a94e; --amber-soft:rgba(227,169,78,.12);
+  --red:#f07a6f; --red-soft:rgba(240,122,111,.12); --grey-line:#5d6b7a; --hero:#040b15; --hero2:#0a1a2f; --sea1:#040b15; --shadow:none}
+body{letter-spacing:-.005em}
+body::before{background:var(--hero)}
+.hero{background:linear-gradient(115deg,var(--hero) 0%,var(--hero) 45%,var(--hero2) 100%);border-bottom:1px solid rgba(255,255,255,.08)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--teal) 0,var(--teal) 120px,transparent 120px)}
+.engr{position:absolute;inset:0;pointer-events:none}
+.engr svg{position:absolute;inset:0;width:100%;height:100%}
+.engr path{fill:none;stroke:#ffffff;stroke-opacity:.06;stroke-width:.8}
+.brand .wm{color:#fff;letter-spacing:.24em;font-weight:600;font-size:.92rem}
+.brand .wm span{color:#7fd3df}
+.brand svg rect{stroke:rgba(255,255,255,.18);stroke-width:1}
+.idx{border-radius:2px;background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.82);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem;padding:7px 12px}
+.idx i{text-transform:none;letter-spacing:0;font-weight:400;opacity:.7}
+.idx[aria-pressed="true"]{background:#fff;color:var(--hero);border-color:#fff}
+.idx[disabled]{opacity:.55}
+.herotext{padding-block:26px 46px;gap:10px}
+.herotext .eyebrow{color:#7fd3df;letter-spacing:.2em;font-size:.7rem}
+.herotext h1{font-family:var(--serif);font-weight:500;color:#fff;letter-spacing:-.015em;line-height:1.12;font-size:clamp(1.85rem,4.6vw,2.9rem);max-width:22ch}
+.herotext p{color:rgba(255,255,255,.72);font-size:1rem}
+.nav{background:color-mix(in srgb,var(--card) 94%,transparent);border-bottom:1px solid var(--line)}
+.navin{padding-block:0}
+.seg{background:transparent;padding:0;border-radius:0;gap:0}
+.seg a{border-radius:0;padding:16px 14px 14px;font-size:.74rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent}
+.seg a:hover{color:var(--ink)}
+.seg a[aria-current="page"]{background:transparent;box-shadow:none;color:var(--ink);border-bottom-color:var(--teal)}
+.stamp{font-size:.72rem;letter-spacing:.04em}
+.head h2,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+.head p{font-size:.98rem}
+.card{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.card h3,h3{font-weight:600;letter-spacing:-.01em}
+.label{letter-spacing:.12em;font-size:.68rem}
+.pill{border-radius:2px;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;padding:4px 8px}
+.callout{border-radius:2px;border-left:2px solid var(--line)}
+.callout.b{border-left-color:var(--blue)}.callout.t{border-left-color:var(--teal)}.callout.a{border-left-color:var(--amber)}
+.verb{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.bigpc,.money,.hcard .p,.why .big{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.alloc{border-radius:0;height:10px}
+.etf{border-radius:4px}
+input,select{border-radius:2px;background:var(--fill);border:1px solid var(--line)}
+.seg2{border-radius:3px;padding:2px;border:1px solid var(--line)}
+.seg2 button{border-radius:2px;font-weight:600;font-size:.8rem}
+.seg2 button[aria-pressed="true"]{box-shadow:none;background:var(--navy);color:var(--bg)}
+.box,.chip{border-radius:3px}
+.chip{border:1px solid var(--line)}
+.r2,.side,.model{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.side.r{border-color:color-mix(in srgb,var(--blue) 30%,var(--line))}
+.st2 .k{border-radius:2px}
+.tw{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+th{letter-spacing:.09em;font-size:.66rem}
+.tabs button{border-radius:2px;box-shadow:none;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.tranches button{border-radius:2px}
+.more{border-radius:2px;border:1px solid var(--line)}
+.formula{border-radius:2px;background:var(--fill);border-left:2px solid var(--teal);color:var(--ink);font-family:var(--serif)}
+.model::after{display:none}
+.model .ic{border-radius:2px;font-size:.78rem;letter-spacing:.04em}
+.model .kind{letter-spacing:.1em}
+details.faq{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.opt{border-radius:3px}
+.tip{border-radius:3px}
+.foot{background:var(--hero);margin-top:40px;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--teal)}
+.foot p{color:rgba(255,255,255,.62)}
+.foot b{color:#fff}
+@media (max-width:700px){
+  .herotext{padding-block:10px 34px}
+  .tabbar{border-top:1px solid var(--line)}
+  .idx{background:rgba(255,255,255,.04)}
+}
+a.idx{text-decoration:none}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;position:relative;z-index:2}.flinks a{color:#fff;font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}.flinks a:hover{border-color:#fff}
+.rscale{position:relative;display:flex;height:6px;margin-top:12px;width:100%}
+.rscale .seg{height:100%}.rscale .seg.r{background:var(--red)}.rscale .seg.a{background:var(--amber)}.rscale .seg.b{background:var(--blue)}.rscale .seg.g{background:var(--green)}
+.rscale .t100{position:absolute;left:73.7%;top:0;width:2px;height:6px;background:var(--card)}
+.rscale i{position:absolute;top:-5px;width:2px;height:16px;background:var(--ink);transform:translateX(-1px)}
+.rlab{position:relative;height:16px;width:100%;font-size:.66rem;color:var(--muted);margin-top:4px}
+.rlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rlab span:nth-child(1){left:0;transform:none}.rlab span:nth-child(2){left:15%}.rlab span:nth-child(3){left:35%}.rlab span:nth-child(4){left:60%}.rlab span:nth-child(5){left:73.7%}.rlab span:nth-child(6){right:0;left:auto;transform:none}
+</style>
+</head>
+<body>
+<header class="hero"><div class="engr" aria-hidden="true"></div><div class="gut"><div class="wrap"><div class="brandbar"><a class="brand" href="https://ragueindexes.es/" aria-label="RAGUE INDEXES, inicio"><svg aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="4" fill="#0A2342"/><path d="M7 17V7h10M47 7h10v10M57 47v10H47M17 57H7V47" fill="none" stroke="#3FC7D9" stroke-width="3"/><path d="M21 46V16h14l7 7v5l-7 7H21M33 35l10 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="square"/></svg><span class="wm">RAGUE <span>INDEXES</span></span></a><nav class="idxsel" aria-label="Secciones"><a class="idx" href="https://ragueindexes.es/">Señal de hoy</a><a class="idx" href="https://ragueindexes.es/como-funciona/">Cómo funciona</a><a class="idx" href="https://ragueindexes.es/preguntas-frecuentes/">Preguntas</a><a class="idx" href="https://ragueindexes.es/apalancamiento-con-etf/">Apalancamiento</a></nav></div></div></div></header><main class="gut"><div class="wrap"><section class="view on"><div class="head"><h1 style="font-family:var(--serif);font-weight:500">Preguntas frecuentes sobre RINEWS y el Nasdaq-100</h1><p>Datos actualizados el 27 de noviembre de 2026.</p></div><div class="stack"><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es RINEWS?</h2></summary><div class="ans"><p>RINEWS (Rague Nasdaq Early Warning System) es un indicador cuantitativo de RAGUE INDEXES que calcula cada día, tras el cierre de Nueva York, qué parte del capital conviene tener invertida en el Nasdaq-100, entre un mínimo del 30 % y un máximo del 125 %.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué significa el número del índice RINEWS (de 0 a 100)?</h2></summary><div class="ans"><p>Es la exposición recomendada en una escala de 0 a 100: RINEWS = 100 × (exposición − 30 %) ÷ 95 %. El 0 equivale al 30 % invertido (mínimo defensivo), el 74 al 100 % y el 100 al 125 % (máximo, con un ETF apalancado 2x). Tramos: 0–15 defensivo, 15–35 prudente, 35–60 neutral y 60–100 ofensivo. No es una probabilidad ni una previsión de rentabilidad.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Cómo se calcula RINEWS?</h2></summary><div class="ans"><p>Exposición = [20 % ÷ volatilidad de 20 sesiones del Nasdaq-100] × [ajuste de los modelos], limitada entre el 30 % y el 125 %. El ajuste es la inversa de la raíz del riesgo relativo de una caída superior al 3 % que prevé un ensamble calibrado de modelos (red neuronal TCN, XGBoost, Random Forest y regresión ElasticNet, con un detector de regímenes HMM), acotado entre 0,70 y 1,15. Solo se opera si la exposición cambia al menos 10 puntos.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué resultados ha tenido RINEWS?</h2></summary><div class="ans"><p>En la validación fuera de muestra del 3 de enero de 2011 al 23 de noviembre de 2026 (32 ventanas walk-forward), RINEWS v1.4 obtuvo una rentabilidad anual del 17,5 % frente al 17,4 % de comprar y mantener QQQ, con una caída máxima del -26,5 % frente al -36,7 % y un ratio de Sharpe de 0,88 frente a 0,80. Son simulaciones históricas; no garantizan resultados futuros.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es el alfa?</h2></summary><div class="ans"><p>La rentabilidad extra que no se explica por moverse con el mercado. RINEWS: 2,6 % al año, con un estadístico t de 1,44 (por debajo de 2 no se puede descartar que sea suerte).</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es la beta?</h2></summary><div class="ans"><p>Cuánto se mueve una inversión cuando se mueve el mercado. RINEWS tiene una beta de 0,83 frente al Nasdaq-100.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es la delta o exposición efectiva?</h2></summary><div class="ans"><p>La parte del capital realmente invertida en el índice en cada momento. Exposición media de RINEWS: 104 %.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué son la captura de subidas y la de caídas?</h2></summary><div class="ans"><p>La parte de las subidas mensuales del mercado que se recoge y la parte de las caídas que se sufre. RINEWS: 98 % de las subidas y 97 % de las caídas.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es el ratio de Sharpe?</h2></summary><div class="ans"><p>La rentabilidad por encima de la liquidez dividida por la volatilidad: rentabilidad por unidad de riesgo. RINEWS: 0,88 frente a 0,80 del Nasdaq-100. Sortino 1,14 y Calmar 0,66.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué es la caída máxima?</h2></summary><div class="ans"><p>La mayor pérdida desde un máximo hasta el mínimo siguiente. RINEWS: -26,5 % frente a -36,7 % del Nasdaq-100 en el mismo periodo.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Qué significa «fuera de muestra»?</h2></summary><div class="ans"><p>Que el resultado se mide en un periodo que el modelo no vio al entrenar. RINEWS se valida con ventanas walk-forward: entrena con el pasado, deja un embargo de 5 sesiones, calibra, y se evalúa en los 6 meses siguientes; después avanza y repite.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Cómo se aplica con ETF?</h2></summary><div class="ans"><p>Con dos ETF UCITS: uno normal (1x) y uno apalancado (2x). Si la exposición E es igual o menor que el 100 %: ETF 1x = E y el resto en liquidez. Si E supera el 100 %: ETF 2x = E − 100 % y ETF 1x = 200 % − E. Para el Nasdaq-100: iShares Nasdaq 100 UCITS (Acc), ISIN IE00B53SZB19, y Amundi Nasdaq-100 Daily (2x) Leveraged UCITS, ISIN FR0010342592.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Por qué nunca baja del 30 % ni sube del 125 %?</h2></summary><div class="ans"><p>Salir del todo hace perder los rebotes más fuertes, que suelen llegar justo después de las peores caídas. El máximo del 125 % limita el uso del ETF 2x a un 25 % de la cartera.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Cada cuánto hay que operar?</h2></summary><div class="ans"><p>Solo cuando la señal cambia al menos 10 puntos de exposición: de media unas 19 veces al año.</p></div></details><details class="faq" open><summary><h2 style="font:inherit;margin:0">¿Es asesoramiento financiero?</h2></summary><div class="ans"><p>No. Es información cuantitativa general, igual para todos, que no tiene en cuenta la situación de cada persona. No es una recomendación personalizada de inversión.</p></div></details></div></section><p style="margin:26px 0"><a class="more" href="https://ragueindexes.es/">← Ver la señal de hoy y el simulador</a></p></div></main>
+<footer class="foot gut">
+  <div class="wrap stack" style="gap:14px"><nav class="flinks" aria-label="Legal"><a href="https://ragueindexes.es/aviso-legal/">Aviso legal</a><a href="https://ragueindexes.es/aviso-legal/">Privacidad</a><a href="https://ragueindexes.es/aviso-legal/">Propiedad intelectual</a><a href="mailto:jragueton@gmail.com">Contacto: jragueton@gmail.com</a></nav><p><b>Cláusula de salvaguarda.</b> RAGUE INDEXES y su indicador RINEWS son herramientas cuantitativas experimentales. No constituyen asesoramiento financiero ni recomendación personalizada de inversión. Los ETF mencionados se citan a título informativo; los datos proceden de justETF a 26/11/2026 y pueden cambiar. Los importes del plan y de la calculadora son cálculos orientativos a partir de la señal; antes de operar, valora tu situación, costes, fiscalidad y riesgo, y consulta a un profesional autorizado si lo necesitas. Los productos apalancados pueden generar pérdidas superiores a las del índice. Los resultados son simulaciones históricas fuera de muestra con supuestos simplificados (sin impuestos ni deslizamiento adicional); rentabilidades pasadas no garantizan rentabilidades futuras. Fuentes de datos: Yahoo Finance, FRED, BCE y GDELT.</p><p>© 2026 Rague · RAGUE INDEXES™ · Todos los derechos reservados. Prohibida la reproducción total o parcial sin autorización.</p></div>
+</footer>
+</body>
+</html>
