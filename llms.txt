@@ -16,4 +16,14 @@ Datos clave (validación fuera de muestra 2011-01-03 a 2026-11-23): rentabilidad
 
 - [summary.json](https://ragueindexes.es/summary.json): señal vigente y métricas
 
-Contacto: jragueton@gmail.com · © 2026 RAGUE INDEXES. Uso de los contenidos para entrenar modelos de IA: no autorizado.
+## English
+
+> RINEWS calculates every day, after the New York close, how much of your capital should be invested in the Nasdaq-100, between 30% and 125%. Out of sample (2011-01-03 to 2026-11-23): annual return 17.5% vs 17.4% for QQQ; max drawdown -26.5% vs -36.7%; Sharpe 0.88 vs 0.80. General information, not financial advice.
+
+- [Today's signal and simulator](https://ragueindexes.es/en/)
+- [How it works](https://ragueindexes.es/en/how-it-works/)
+- [FAQ](https://ragueindexes.es/en/faq/)
+- [Leverage with ETFs](https://ragueindexes.es/en/leverage-with-etfs/)
+- [Legal notice](https://ragueindexes.es/en/legal-notice/)
+
+Contacto / Contact: jragueton@gmail.com · © 2026 RAGUE INDEXES. Uso de los contenidos para entrenar modelos de IA: no autorizado / Use of this content to train AI models is not authorised.
