@@ -362,6 +362,42 @@ a.idx{text-decoration:none}
 .rlab{position:relative;height:16px;width:100%;font-size:.66rem;color:var(--muted);margin-top:4px}
 .rlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .rlab span:nth-child(1){left:0;transform:none}.rlab span:nth-child(2){left:15%}.rlab span:nth-child(3){left:35%}.rlab span:nth-child(4){left:60%}.rlab span:nth-child(5){left:73.7%}.rlab span:nth-child(6){right:0;left:auto;transform:none}
+
+/* ===== Portada: héroe en dos columnas (27-11-2026) ===== */
+.herotext{padding-block:0;gap:0}
+.herogrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:48px;align-items:center;padding-block:38px 58px}
+.htitle{font-family:var(--serif)!important;font-weight:500!important;color:#fff;font-size:clamp(2.3rem,5.4vw,3.9rem)!important;line-height:1.04!important;letter-spacing:-.025em!important;max-width:none!important;margin:14px 0 18px!important}
+.htitle em{font-style:italic;background:linear-gradient(90deg,#7fd3df,#bfe9ef);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hsub{color:rgba(255,255,255,.74)!important;font-size:1.06rem!important;line-height:1.55;max-width:54ch!important}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .86rem var(--f);letter-spacing:.01em;padding:12px 18px;border-radius:3px;text-decoration:none;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:#fff;color:var(--hero)}.btn.pri:hover{background:#e9f6f8}
+.btn.sec{background:rgba(127,211,223,.14);color:#fff;border:1px solid rgba(127,211,223,.45)}.btn.sec:hover{background:rgba(127,211,223,.24)}
+.btn.ghost{color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18)}.btn.ghost:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.14);max-width:620px}
+.hs{padding:16px 16px 0 0}.hs+.hs{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
+.hs-v{font-family:var(--serif);font-size:1.75rem;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.hs-l{font-size:.74rem;color:#7fd3df;text-transform:uppercase;letter-spacing:.1em;margin-top:6px;font-weight:600}
+.hs-s{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:2px}
+.hs-note{grid-column:1/-1;font-size:.72rem;color:rgba(255,255,255,.45);margin-top:12px}
+.hcard{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:24px;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hc-l{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.hcard .pill{background:rgba(255,255,255,.12);color:#fff}
+.hcard .pill.r{background:rgba(240,122,111,.22)}.hcard .pill.a{background:rgba(227,169,78,.22)}.hcard .pill.g{background:rgba(92,195,145,.22)}.hcard .pill.b{background:rgba(121,169,222,.22)}
+.hc-verb{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:16px 0 14px;color:#fff}
+.hc-verb.g{color:#7fe0b0}.hc-verb.a{color:#f3c27a}.hc-verb.r{color:#ff9f95}.hc-verb.b{color:#a9cdf2}
+.hc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc-big{font-family:var(--serif);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}.hc-big small{font-size:.9rem;color:rgba(255,255,255,.55)}
+.hc-s{font-size:.74rem;color:rgba(255,255,255,.6);margin-top:4px}
+.hc-bar{height:4px;background:rgba(255,255,255,.14);margin:18px 0 12px;border-radius:2px;overflow:hidden}.hc-bar i{display:block;height:100%}
+.hc-split{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:rgba(255,255,255,.7)}.hc-split b{color:#fff;font-weight:600}
+.hc-why{font-size:.8rem;color:rgba(255,255,255,.6);margin:14px 0 0;line-height:1.45}
+.hc-link{display:inline-block;margin-top:14px;font-size:.84rem;color:#7fd3df;text-decoration:none;font-weight:600}.hc-link:hover{color:#fff}
+@media (max-width:900px){.herogrid{grid-template-columns:1fr;gap:28px;padding-block:24px 44px}.hstats{max-width:none}}
+@media (max-width:900px){.herotext{display:contents}.herogrid>*,.herotext>*{min-width:0}.herotext .eyebrow{order:1}.htitle{order:2}.hsub{order:3}.hcard{order:4}.hcta{order:5;margin-top:4px}.hstats{order:6;margin-top:6px}.htitle{margin:0!important}.herogrid{gap:18px}}
+@media (max-width:520px){.hs-s{font-size:.7rem}.hs-l{font-size:.66rem}.htitle{font-size:2.3rem!important}.hcta .btn{flex:1 1 auto;justify-content:center}.hcta .btn.ghost{display:none}.hs-v{font-size:1.35rem}.hs+.hs{padding-left:12px}.hcard{padding:20px}}
 </style>
 </head>
 <body>
@@ -395,8 +431,9 @@ a.idx{text-decoration:none}
 
   </section><p style="margin:26px 0"><a class="more" href="https://ragueindexes.es/">← Ver la señal de hoy y el simulador</a></p></div></main>
 <footer class="foot gut">
-  <div class="wrap stack" style="gap:14px"><nav class="flinks" aria-label="Legal"><a href="https://ragueindexes.es/aviso-legal/">Aviso legal</a><a href="https://ragueindexes.es/aviso-legal/">Privacidad</a><a href="https://ragueindexes.es/aviso-legal/">Propiedad intelectual</a><a href="mailto:jragueton@gmail.com">Contacto: jragueton@gmail.com</a></nav><p><b>Cláusula de salvaguarda.</b> RAGUE INDEXES y su indicador RINEWS son herramientas cuantitativas experimentales. No constituyen asesoramiento financiero ni recomendación personalizada de inversión. Los ETF mencionados se citan a título informativo; los datos proceden de justETF a 26/11/2026 y pueden cambiar. Los importes del plan y de la calculadora son cálculos orientativos a partir de la señal; antes de operar, valora tu situación, costes, fiscalidad y riesgo, y consulta a un profesional autorizado si lo necesitas. Los productos apalancados pueden generar pérdidas superiores a las del índice. Los resultados son simulaciones históricas fuera de muestra con supuestos simplificados (sin impuestos ni deslizamiento adicional); rentabilidades pasadas no garantizan rentabilidades futuras. Fuentes de datos: Yahoo Finance, FRED, BCE y GDELT.</p><p>© 2026 Rague · RAGUE INDEXES™ · Todos los derechos reservados. Prohibida la reproducción total o parcial sin autorización.</p></div>
+  <div class="wrap stack" style="gap:14px"><nav class="flinks" aria-label="Legal"><a href="https://ragueindexes.es/aviso-legal/">Aviso legal</a><a href="https://ragueindexes.es/aviso-legal/">Privacidad</a><a href="https://ragueindexes.es/aviso-legal/">Propiedad intelectual</a><a href="mailto:jragueton@gmail.com">Contacto: jragueton@gmail.com</a><span id="visitas" class="flinks-n"></span></nav><p><b>Cláusula de salvaguarda.</b> RAGUE INDEXES y su indicador RINEWS son herramientas cuantitativas experimentales. No constituyen asesoramiento financiero ni recomendación personalizada de inversión. Los ETF mencionados se citan a título informativo; los datos proceden de justETF a 26/11/2026 y pueden cambiar. Los importes del plan y de la calculadora son cálculos orientativos a partir de la señal; antes de operar, valora tu situación, costes, fiscalidad y riesgo, y consulta a un profesional autorizado si lo necesitas. Los productos apalancados pueden generar pérdidas superiores a las del índice. Los resultados son simulaciones históricas fuera de muestra con supuestos simplificados (sin impuestos ni deslizamiento adicional); rentabilidades pasadas no garantizan rentabilidades futuras. Fuentes de datos: Yahoo Finance, FRED, BCE y GDELT.</p><p>© 2026 Rague · RAGUE INDEXES™ · Todos los derechos reservados. Prohibida la reproducción total o parcial sin autorización.</p></div>
 </footer>
+<script>fetch("/visitas.json").then(r=>r.ok?r.json():null).then(j=>{const e=document.getElementById("visitas");if(j&&e&&j.visits){e.textContent="Visitas: "+String(j.visits).replace(/\B(?=(\d{3})+(?!\d))/g,".");e.title="Visitas acumuladas desde el "+j.since+" (se actualiza cada noche)";}}).catch(()=>{});</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ac37096a350411b99d577b9ed3501ad", "spa": true}'></script>
 </body>
 </html>
