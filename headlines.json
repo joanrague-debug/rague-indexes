@@ -1,7 +1,364 @@
 {
-"updated": "2026-12-02",
-"updated_utc": "2026-12-02T21:58:00+00:00",
+"updated": "2026-12-03",
+"updated_utc": "2026-12-03T21:55:45+00:00",
 "items": [
+{
+"title": "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
+"source": "CoinDesk",
+"pub": "2026-12-03T21:42:27Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027"
+},
+{
+"title": "Anthropic shares reach a new high as cybersecurity fears spike",
+"source": "MarketWatch",
+"pub": "2026-12-03T21:39:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1?mod=mw_rss_topstories"
+},
+{
+"title": "Micron’s stock is now a ‘buy’ — and more of Goldman Sachs’s new calls on the chip sector",
+"source": "MarketWatch",
+"pub": "2026-12-03T21:33:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories"
+},
+{
+"title": "Belief in ‘buying the dip’ is near an all-time high. Why that’s a warning sign for stocks.",
+"source": "MarketWatch",
+"pub": "2026-12-03T21:29:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/belief-in-buying-the-dip-is-near-an-all-time-high-why-thats-a-warning-sign-for-stocks-f4f73221?mod=mw_rss_topstories"
+},
+{
+"title": "Congress is fired up about Nvidia. Jensen Huang’s Washington problems are just beginning.",
+"source": "MarketWatch",
+"pub": "2026-12-03T21:26:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/congress-is-fired-up-about-nvidia-jensen-huangs-washington-problems-are-just-beginning-3df0e255?mod=mw_rss_topstories"
+},
+{
+"title": "How Warren Buffett’s stock-selection strategy can live forever",
+"source": "MarketWatch",
+"pub": "2026-12-03T20:36:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/how-warren-buffetts-stock-selection-strategy-can-live-forever-b8efc8bd?mod=mw_rss_topstories"
+},
+{
+"title": "Should you worry about AI cracking the encryption on your bank account? Here’s what to know.",
+"source": "MarketWatch",
+"pub": "2026-12-03T20:32:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know-d5771d04?mod=mw_rss_topstories"
+},
+{
+"title": "Big Tech’s encryption warning is rattling crypto markets. Here’s what needs to happen before bitcoin gets back to $60,000.",
+"source": "MarketWatch",
+"pub": "2026-12-03T19:57:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/why-big-techs-encryption-warning-sent-bitcoin-down-over-10-77ba7697?mod=mw_rss_topstories"
+},
+{
+"title": "Nvidia’s Jensen Huang is battling to defend his stewardship over the AI ecosystem. And here’s how exposed the S&P 500 really is.",
+"source": "MarketWatch",
+"pub": "2026-12-03T19:57:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/nvidias-jensen-huang-is-battling-to-defend-his-stewardship-over-the-ai-ecosystem-and-heres-how-exposed-the-s-p-500-really-is-d5330984?mod=mw_rss_topstories"
+},
+{
+"title": "They lined up at 3:45 a.m. for the Jensen Huang hearing. ‘We’re here to watch Jensen get raked over the coals.’",
+"source": "MarketWatch",
+"pub": "2026-12-03T19:44:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/they-lined-up-at-3-45-a-m-for-the-jensen-huang-hearing-were-here-to-watch-jensen-get-raked-over-the-coals-291e7211?mod=mw_rss_topstories"
+},
+{
+"title": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
+"source": "MarketWatch",
+"pub": "2026-12-03T19:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35?mod=mw_rss_topstories"
+},
+{
+"title": "Wall Street: Wall Street schließt uneinheitlich – Warnung vor KI-Sicherheitsrisiken",
+"source": "Handelsblatt",
+"pub": "2026-12-03T18:32:43Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-schliesst-uneinheitlich-warnung-vor-ki-sicherheitsrisiken/100274841.html"
+},
+{
+"title": "CFTC proposes new protections for retail investors as it embraces prediction markets",
+"source": "CoinDesk",
+"pub": "2026-12-03T18:27:37Z",
+"region": "us",
+"url": "https://www.coindesk.com/policy/2026/12/03/cftc-proposes-new-protections-for-retail-investors-as-it-embraces-prediction-markets"
+},
+{
+"title": "Musterdepot – Zukunft: Die nächsten KI-Gewinner kommen aus dem Gesundheitswesen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T17:10:32Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/musterdepots/aktien-die-naechsten-ki-gewinner-kommen-aus-dem-gesundheitswesen/100273085.html"
+},
+{
+"title": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
+"source": "CoinDesk",
+"pub": "2026-12-03T17:03:38Z",
+"region": "us",
+"url": "https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk"
+},
+{
+"title": "Märkte Insight: Gold hat als sicherer Hafen versagt – gehört aber trotzdem ins Portfolio",
+"source": "Handelsblatt",
+"pub": "2026-12-03T17:02:38Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/boerse-inside/geldanlage-gold-hat-als-sicherer-hafen-versagt-gehoert-aber-ins-portfolio/100273077.html"
+},
+{
+"title": "Dax aktuell: Dax schließt unverändert – Aktie von Daimler Truck gewinnt",
+"source": "Handelsblatt",
+"pub": "2026-12-03T16:59:45Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-unveraendert-aktie-von-daimler-truck-gewinnt/100274656.html"
+},
+{
+"title": "Sparkassen: Dietl-Benzin wird Vizechefin der Deka und könnte 2028 auf Vorstandschef Stocker folgen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T16:43:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/sparkassen-dietl-benzin-koennte-die-erste-frau-an-der-spitze-der-deka-werden/100274816.html"
+},
+{
+"title": "Übernahme: Unicredit will über Vertrauensentzug für alle Commerzbank-Vorstände abstimmen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T16:27:56Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/commerzbank-unicredit-laesst-ueber-alle-sieben-vorstaende-abstimmen/100274849.html"
+},
+{
+"title": "Crypto for Advisors: Crypto markets priced Anthropic before Wall Street did",
+"source": "CoinDesk",
+"pub": "2026-12-03T16:00:00Z",
+"region": "us",
+"url": "https://www.coindesk.com/coindesk-indices/2026/12/03/crypto-for-advisors-crypto-markets-priced-anthropic-before-wall-street-did"
+},
+{
+"title": "Bitcoin's quantum fears are getting ahead of the evidence: Longtime cypherpunk Jameson Lopp",
+"source": "CoinDesk",
+"pub": "2026-12-03T15:26:36Z",
+"region": "us",
+"url": "https://www.coindesk.com/tech/2026/12/03/bitcoin-s-quantum-fears-are-getting-ahead-of-the-evidence-casa-s-jameson-lopp-says"
+},
+{
+"title": "Geldanlage: Aus diesen Branchen flüchten viele Deutsche mit ihrem Geld",
+"source": "Handelsblatt",
+"pub": "2026-12-03T15:02:21Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/aktien/geldanlage-aus-diesen-branchen-fluechten-viele-deutsche-mit-ihrem-geld/100261503.html"
+},
+{
+"title": "Saylor's Strategy has the cash to survive bitcoin's plunge, but the real test comes in September 2027",
+"source": "CoinDesk",
+"pub": "2026-12-03T14:32:11Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/saylor-s-strategy-is-feeling-the-heat-but-its-real-test-comes-in-september-2027"
+},
+{
+"title": "Cyberdevisen: KI-Sorgen erreichen den Kryptomarkt – Bitcoin bricht an einem Tag um 15 Prozent ein",
+"source": "Handelsblatt",
+"pub": "2026-12-03T14:00:31Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kryptowaehrung-bitcoin-faellt-auf-zwei-jahres-tief/100274676.html"
+},
+{
+"title": "Sequoia backs new crypto trading tech platform Twilight",
+"source": "CoinDesk",
+"pub": "2026-12-03T14:00:00Z",
+"region": "us",
+"url": "https://www.coindesk.com/business/2026/12/03/sequoia-backs-new-crypto-trading-platform-twilight"
+},
+{
+"title": "Immobilien: So bewerten Analysten den Immobiliensektor nach dem LEG-Einstieg",
+"source": "Handelsblatt",
+"pub": "2026-12-03T13:58:37Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-so-bewerten-analysten-den-sektor-nach-dem-leg-einstieg/100274016.html"
+},
+{
+"title": "Genossenschaftsbanken: Finanzaufsicht rügt Kreditgeschäft der Volksbank Brawo",
+"source": "Handelsblatt",
+"pub": "2026-12-03T13:49:03Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/bafin-finanzaufsicht-ruegt-kreditgeschaeft-der-volksbank-brawo/100274716.html"
+},
+{
+"title": "Finanzaufsicht: Bafin billigt Prospekt für israelische Staatsanleihen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T13:48:33Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/finanzaufsicht-bafin-billigt-prospekt-fuer-israelische-staatsanleihen/100274705.html"
+},
+{
+"title": "Polygon brings payments to rival Base, even though its POL token gets no fees",
+"source": "CoinDesk",
+"pub": "2026-12-03T13:45:02Z",
+"region": "us",
+"url": "https://www.coindesk.com/business/2026/12/03/polygon-brings-payments-to-rival-base-even-though-its-pol-token-gets-no-fees"
+},
+{
+"title": "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
+"source": "CoinDesk",
+"pub": "2026-12-03T12:38:49Z",
+"region": "us",
+"url": "https://www.coindesk.com/daybook-us/2026/12/03/as-bitcoin-wilts-there-s-one-crypto-market-sector-that-s-forging-ahead"
+},
+{
+"title": "Zcash moves closer to quantum-safe transactions with new upgrade targeted in weeks",
+"source": "CoinDesk",
+"pub": "2026-12-03T12:10:56Z",
+"region": "us",
+"url": "https://www.coindesk.com/tech/2026/12/03/zcash-developers-line-up-quantum-resistant-upgrades-as-nsa-urges-faster-shift"
+},
+{
+"title": "Wirecard: Urteil im Wirecard-Prozess für Mitte Januar angekündigt",
+"source": "Handelsblatt",
+"pub": "2026-12-03T12:06:48Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/wirecard-urteil-im-wirecard-prozess-fuer-mitte-januar-angekuendigt/100274748.html"
+},
+{
+"title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
+"source": "CoinDesk",
+"pub": "2026-12-03T11:48:26Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
+},
+{
+"title": "Geldanlage: Deutsche Anleihen legen deutlich zu",
+"source": "Handelsblatt",
+"pub": "2026-12-03T11:25:13Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/anleihen/geldanlage-deutsche-anleihen-legen-deutlich-zu/100274789.html"
+},
+{
+"title": "South Korea delays crypto income tax for fourth time",
+"source": "CoinDesk",
+"pub": "2026-12-03T11:18:48Z",
+"region": "us",
+"url": "https://www.coindesk.com/business/2026/12/03/south-korea-delays-crypto-income-tax-for-fourth-time"
+},
+{
+"title": "Ark Invest: Cathie Wood nutzt die Marktturbulenzen und baut ihre KI-Wette aus",
+"source": "Handelsblatt",
+"pub": "2026-12-03T11:02:18Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/trends/cathie-wood-auf-diese-aktien-setzt-die-tech-investorin-in-unruhigen-zeiten/100274082.html"
+},
+{
+"title": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000",
+"source": "CoinDesk",
+"pub": "2026-12-03T10:27:34Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000"
+},
+{
+"title": "Live updates: Bitcoin pulls off worst levels as Bitcoin Core developers promise imminent quantum fix",
+"source": "CoinDesk",
+"pub": "2026-12-03T10:00:49Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto"
+},
+{
+"title": "Geld. Leben. Looman.: Lohnt sich das neue Altersvorsorgedepot wirklich für jeden?",
+"source": "Handelsblatt",
+"pub": "2026-12-03T10:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/geldanlage-lohnt-sich-das-neue-altersvorsorgedepot-wirklich-fuer-jeden/100273780.html"
+},
+{
+"title": "Vermögen: Wo die meisten Milliardäre leben und wie sie ihr Geld anlegen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T09:02:49Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/vermoegen-wieso-es-in-deutschland-immer-mehr-milliardaere-gibt/100272731.html"
+},
+{
+"title": "Immobilien: Infineon-Start-up sieht Geschäftschancen in der Gebäudetechnik",
+"source": "Handelsblatt",
+"pub": "2026-12-03T09:00:10Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-infineon-start-up-sieht-geschaeftschancen-in-der-gebaeudetechnik/100269063.html"
+},
+{
+"title": "Four wallets dormant for 17 years move 50 BTC each after NSA quantum alert",
+"source": "CoinDesk",
+"pub": "2026-12-03T08:56:27Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years"
+},
+{
+"title": "Banken: Senator will Banklizenz der UBS in den USA prüfen lassen",
+"source": "Handelsblatt",
+"pub": "2026-12-03T08:07:23Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/ubs-in-den-usa-finanzministerium-prueft-wie-die-bank-ihre-banklizenz-bekam/100274690.html"
+},
+{
+"title": "Märkte Asien: Asiatische Aktienmärkte schließen uneinheitlich",
+"source": "Handelsblatt",
+"pub": "2026-12-03T08:03:13Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/maerkte-asien-asiatische-aktienmaerkte-schliessen-uneinheitlich/100274629.html"
+},
+{
+"title": "The U.S. just issued a quantum security warning that could put bitcoin’s math to the test",
+"source": "CoinDesk",
+"pub": "2026-12-03T07:28:07Z",
+"region": "us",
+"url": "https://www.coindesk.com/tech/2026/12/03/u-s-says-ai-discoveries-affect-cryptography-in-use-is-bitcoin-s-math-at-risk"
+},
+{
+"title": "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work",
+"source": "CoinDesk",
+"pub": "2026-12-03T06:46:21Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/japan-s-next-technology-has-sold-1-300-bitcoin-in-eight-days-to-pay-for-ai-work"
+},
+{
+"title": "Geldanlage: „Rotation hat sich umgekehrt“: Auf diese Aktien abseits von KI setzen Profi-Investoren jetzt",
+"source": "Handelsblatt",
+"pub": "2026-12-03T06:27:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/trends/aktien-auf-diese-neue-strategie-setzen-profi-investoren-jetzt/100271999.html"
+},
+{
+"title": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk",
+"source": "CoinDesk",
+"pub": "2026-12-03T05:45:09Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces"
+},
+{
+"title": "Trump Media gave its bitcoin lender the right to sell coins backing a $200 million loan",
+"source": "CoinDesk",
+"pub": "2026-12-03T05:14:43Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/trump-media-gave-its-bitcoin-lender-the-right-to-sell-coins-backing-a-usd200-million-loan"
+},
+{
+"title": "Nvidia's General Counsel contradicts CEO Jensen Huang before Congress",
+"source": "CoinDesk",
+"pub": "2026-12-03T04:32:15Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/nvidia-s-general-counsel-contradicts-ceo-jensen-huang-before-congress"
+},
+{
+"title": "Cash is getting tight again and the Dollar Index is rallying",
+"source": "CoinDesk",
+"pub": "2026-12-03T03:30:30Z",
+"region": "us",
+"url": "https://www.coindesk.com/markets/2026/12/03/cash-is-getting-tight-again-and-the-dollar-index-is-rallying"
+},
 {
 "title": "Snowflake’s stock pops as blowout sales forecast outweighs earnings miss",
 "source": "MarketWatch",
@@ -101,6 +458,13 @@
 "url": "https://www.marketwatch.com/story/jensen-huang-makes-a-surprise-appearance-on-an-nvidia-panel-in-a-display-of-confidence-3d8b10e9?mod=mw_rss_topstories"
 },
 {
+"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
+"source": "CoinDesk",
+"pub": "2026-12-02T18:00:00Z",
+"region": "us",
+"url": "https://www.coindesk.com/policy/2026/12/02/sbi-backed-b2c2-wins-new-york-crypto-license-as-it-expands-on-wall-street"
+},
+{
 "title": "Märkte Insight: Was bringt der 24-Stunden-Handel an den Börsen wirklich?",
 "source": "Handelsblatt",
 "pub": "2026-12-02T17:38:45Z",
@@ -148,13 +512,6 @@
 "pub": "2026-12-02T15:52:58Z",
 "region": "us",
 "url": "https://www.coindesk.com/policy/2026/12/02/dollar-stablecoins-lead-in-eu-as-2-3-of-mica-licensed-stablecoins-are-inactive-eba"
-},
-{
-"title": "SBI-backed B2C2 wins New York crypto license as it expands on Wall Street",
-"source": "CoinDesk",
-"pub": "2026-12-02T15:36:49Z",
-"region": "us",
-"url": "https://www.coindesk.com/policy/2026/12/02/sbi-backed-b2c2-wins-new-york-crypto-license-as-it-expands-on-wall-street"
 },
 {
 "title": "Immobilien: Vonovia vor dem nächsten Umbruch an der Konzernspitze: Wer folgt auf Clara Streit im Aufsichtsrat?",
