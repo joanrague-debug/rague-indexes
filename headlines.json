@@ -1,7 +1,21 @@
 {
 "updated": "2026-12-05",
-"updated_utc": "2026-12-05T03:57:43+00:00",
+"updated_utc": "2026-12-05T09:13:57+00:00",
 "items": [
+{
+"title": "Kryptowährung: Trump Media überweist Kryptokreditgeber offenbar 25 Millionen Dollar",
+"source": "Handelsblatt",
+"pub": "2026-12-05T08:57:48Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/boerse-inside/kryptowaehrung-trump-media-ueberweist-kryptokreditgeber-wohl-25-millionen-dollar/100275295.html"
+},
+{
+"title": "Kryptowährung: Panik am Kryptomarkt – Bitcoin fällt zeitweise unter 42.000 Dollar",
+"source": "Handelsblatt",
+"pub": "2026-12-05T06:36:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/bitcoin-wie-sicher-ist-die-kryptowaehrung-wirklich/100275016.html"
+},
 {
 "title": "Why Nvidia’s CEO says he cut off contact with Alice Huang — and other takeaways from his House testimony",
 "source": "MarketWatch",
@@ -80,18 +94,18 @@
 "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm"
 },
 {
-"title": "Kryptowährung: Panik am Kryptomarkt – Bitcoin fällt zeitweise unter 43.000 Dollar",
-"source": "Handelsblatt",
-"pub": "2026-12-04T21:02:54Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/bitcoin-wie-sicher-ist-die-kryptowaehrung-wirklich/100275016.html"
-},
-{
 "title": "Kryptowährung: Bitcoin verliert weiter – und rutscht unter 49.000 Dollar",
 "source": "Handelsblatt",
 "pub": "2026-12-04T20:07:05Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kryptowaehrung-bitcoin-verliert-weiter-und-rutscht-zeitweise-unter-43.000-dollar/100275002.html"
+},
+{
+"title": "Kryptowährung: Bitcoin verliert weiter – und rutscht unter 42.000 Dollar",
+"source": "Handelsblatt",
+"pub": "2026-12-04T20:07:05Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kryptowaehrung-bitcoin-verliert-weiter-und-rutscht-zeitweise-unter-42.000-dollar/100275002.html"
 },
 {
 "title": "Dow, S&P 500, Nasdaq: Wall Street schließt im Minus – Nvidia-Aktie fällt",
