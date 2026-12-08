@@ -1,7 +1,224 @@
 {
-"updated": "2026-12-05",
-"updated_utc": "2026-12-05T15:55:38+00:00",
+"updated": "2026-12-08",
+"updated_utc": "2026-12-08T08:02:27+00:00",
 "items": [
+{
+"title": "Immobilien: Das bringt der Nachfolger des Wohn-Riesters",
+"source": "Handelsblatt",
+"pub": "2026-12-08T07:48:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/vorsorge/altersvorsorge-sparen/immobilien-wem-die-eigenheimrente-knapp-90.000-euro-vorteil-bringt/100274243.html"
+},
+{
+"title": "Philip R. Lane: Interview with Le Monde",
+"source": "BCE",
+"pub": "2026-12-08T07:30:00Z",
+"region": "eu",
+"url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html"
+},
+{
+"title": "Börse am 8. Dezember: Sieben Punkte, die für Anleger heute wichtig sind",
+"source": "Handelsblatt",
+"pub": "2026-12-08T05:32:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-und-boerse-aktuell-sieben-punkte-die-fuer-anleger-heute-wichtig-sind/100002161.html"
+},
+{
+"title": "Nikkei, Topix, CSI 300: Asiens Börsen notieren uneinheitlich – KI-Sorgen bremsen",
+"source": "Handelsblatt",
+"pub": "2026-12-08T04:25:35Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-topix-csi-300-asiens-boersen-notieren-uneinheitlich-ki-sorgen-bremsen/100275832.html"
+},
+{
+"title": "How Apple’s stock earned the title of ‘super’ staple within your portfolio, according to an analyst",
+"source": "MarketWatch",
+"pub": "2026-12-08T00:38:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/how-apples-stock-earned-the-title-of-super-staple-within-your-portfolio-according-to-an-analyst-2c027125?mod=mw_rss_topstories"
+},
+{
+"title": "How 23/5 stock trading is going as Nasdaq and NYSE Arca launch overnight hours",
+"source": "MarketWatch",
+"pub": "2026-12-08T00:27:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/how-23-5-stock-trading-is-going-as-nasdaq-and-nyse-arca-launch-overnight-hours-d10ad8aa?mod=mw_rss_topstories"
+},
+{
+"title": "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
+"source": "MarketWatch",
+"pub": "2026-12-07T23:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories"
+},
+{
+"title": "Bitcoin’s doomsday clock is ticking again. Is the AI encryption scare just a blip, or something worse?",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:51:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/bitcoins-doomsday-clock-is-ticking-again-is-the-ai-encryption-scare-just-a-blip-or-something-worse-588195dd?mod=mw_rss_topstories"
+},
+{
+"title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:45:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories"
+},
+{
+"title": "Micron is ‘the canary in the AI coal mine,’ raising the stakes for next week’s earnings",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/micron-is-the-canary-in-the-ai-coal-mine-raising-the-stakes-for-next-weeks-earnings-3c619dd3?mod=mw_rss_topstories"
+},
+{
+"title": "Lilly’s newest weight-loss shot helped patients lose more weight than Zepbound",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:27:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/lillys-newest-weight-loss-shot-helped-patients-lose-more-weight-than-zepbound-09dd8365?mod=mw_rss_topstories"
+},
+{
+"title": "Two reasons why CoreWeave and other neocloud stocks fell on Monday",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:24:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/two-reasons-coreweave-and-other-neocloud-stocks-are-falling-on-monday-09b6f642?mod=mw_rss_topstories"
+},
+{
+"title": "Tesla’s stock slides as SpaceX merger talks are called off, but one analyst sees a ‘silver lining’",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:20:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/teslas-stock-slides-as-spacex-merger-talks-are-called-off-f67d7d6a?mod=mw_rss_topstories"
+},
+{
+"title": "Why Meta’s stock is bucking the tech sector’s weakness and charming investors",
+"source": "MarketWatch",
+"pub": "2026-12-07T21:18:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/why-metas-stock-is-bucking-the-tech-sectors-weakness-and-charming-investors-1dd4ab0c?mod=mw_rss_topstories"
+},
+{
+"title": "Wall Street: Wall Street schließt im Minus – Nvidia-Aktie bricht erneut ein",
+"source": "Handelsblatt",
+"pub": "2026-12-07T20:44:29Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-schliesst-im-minus-nvidia-aktie-bricht-erneut-ein/100275666.html"
+},
+{
+"title": "Deep Read: „Gute Erfolgsaussichten“ – Investoren und Kanzleien prüfen Klagen gegen Unicredit",
+"source": "Handelsblatt",
+"pub": "2026-12-07T18:58:28Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/commerzbank-deal-hedgefonds-und-anwaelte-bereiten-klagen-gegen-unicredit-vor/100273266.html"
+},
+{
+"title": "Geldpolitik: Designierter EZB-Chef will entschlossen gegen Inflation vorgehen",
+"source": "Handelsblatt",
+"pub": "2026-12-07T18:19:10Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-designierter-ezb-chef-will-entschlossen-gegen-inflation-vorgehen/100275799.html"
+},
+{
+"title": "Wirecard: Urteil im Wirecard-Prozess für Mitte Januar angekündigt",
+"source": "Handelsblatt",
+"pub": "2026-12-07T18:08:36Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/wirecard-urteil-im-wirecard-prozess-fuer-mitte-januar-angekuendigt/100274748.html"
+},
+{
+"title": "Dax aktuell: Dax schließt im Minus und entfernt sich von 26.000-Punkte-Marke",
+"source": "Handelsblatt",
+"pub": "2026-12-07T17:22:27Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-im-minus-unterhalb-der-26.000-punkte-marke/100275554.html"
+},
+{
+"title": "Märkte Insight: Diese Aktien könnten von der Krypto-Panik profitieren",
+"source": "Handelsblatt",
+"pub": "2026-12-07T16:54:30Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/maerkte-insight-diese-aktien-koennten-von-der-krypto-panik-profitieren/100275467.html"
+},
+{
+"title": "Bankeinbruch: Sparkassen-Einbrecher machten etwa 150 Millionen Euro Beute",
+"source": "Handelsblatt",
+"pub": "2026-12-07T16:44:15Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/bankeinbruch-sparkassen-einbrecher-machten-etwa-150-millionen-euro-beute/100275786.html"
+},
+{
+"title": "Börsengänge: Die Kurse schwanken, die Verunsicherung steigt: Droht dem IPO-Markt 2027 erneut die Flaute?",
+"source": "Handelsblatt",
+"pub": "2026-12-07T15:26:20Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/aktien/maerkte-droht-bei-boersengaengen-in-deutschland-2027-erneut-die-flaute/100272397.html"
+},
+{
+"title": "Bankenübernahme: Unicredit steigert Commerzbank-Anteil auf fast 50 Prozent",
+"source": "Handelsblatt",
+"pub": "2026-12-07T15:20:48Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/bankenuebernahme-unicredit-steigert-commerzbank-anteil-auf-fast-50-prozent/100275757.html"
+},
+{
+"title": "Dax-Sentiment: Das Sicherheitsnetz am deutschen Aktienmarkt wird dünner",
+"source": "Handelsblatt",
+"pub": "2026-12-07T14:03:28Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/trends/dax-das-sicherheitsnetz-am-deutschen-aktienmarkt-wird-duenner/100275466.html"
+},
+{
+"title": "Kapitalmarkt: Türkei will mit neuer Fondsaufsicht Anforderungen von MSCI erfüllen",
+"source": "Handelsblatt",
+"pub": "2026-12-07T13:44:32Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/kapitalmarkt-tuerkei-will-mit-neuer-fondsaufsicht-anforderungen-von-msci-erfuellen/100275719.html"
+},
+{
+"title": "Geldpolitik: Nagel: Weitere Zinserhöhung der EZB dürfte niemanden überraschen",
+"source": "Handelsblatt",
+"pub": "2026-12-07T11:24:52Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-weitere-zinserhoehung-der-ezb-duerftelaut-nagel-niemanden-ueberraschen/100275667.html"
+},
+{
+"title": "Geldanlage: Vier bis acht Prozent Rendite und ein „Notfallkoffer“: So funktionieren die Strategien der Superreichen",
+"source": "Handelsblatt",
+"pub": "2026-12-07T11:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/geldanlage-auf-welche-anlagestrategien-setzen-spitzenverdiener/100217036.html"
+},
+{
+"title": "Geld. Leben. Looman.: Warum Sie sich den Kauf einer Ferienwohnung dreimal überlegen sollten",
+"source": "Handelsblatt",
+"pub": "2026-12-07T09:29:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/immobilien-so-wird-die-eigene-ferienwohnung-fuer-kaeufer-nicht-zur-kostenfalle/100258261.html"
+},
+{
+"title": "Nikkei, Kospi, Taiex: Auftakt des 23-Stunden-Handels an der Wall Street in Asien – Nvidia-Aktie fällt",
+"source": "Handelsblatt",
+"pub": "2026-12-07T08:58:50Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/asien-auftakt-des-23-stunden-handels-an-der-wall-street-nvidia-faellt/100275506.html"
+},
+{
+"title": "Vermögen: Risiko Pflegeheim – wann Sie für Ihre Eltern zahlen müssen",
+"source": "Handelsblatt",
+"pub": "2026-12-07T08:07:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/steuern-recht/recht/vermoegen-wann-das-sozialamt-schenkungen-der-eltern-zurueckfordern-darf/100246311.html"
+},
+{
+"title": "Einkommen: Anteil der Niedriglohnjobs gesunken",
+"source": "Handelsblatt",
+"pub": "2026-12-07T07:23:10Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/einkommen-anteil-der-niedriglohnjobs-gesunken/100275567.html"
+},
 {
 "title": "Nachlassplanung: Wie das Erbe auch in einer Patchwork-Familie bei den Richtigen landet",
 "source": "Handelsblatt",
@@ -92,13 +309,6 @@
 "pub": "2026-12-05T12:30:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/fed-likely-to-forge-ahead-with-rate-hikes-despite-warnings-from-wall-street-b21eb808?mod=mw_rss_topstories"
-},
-{
-"title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
-"source": "MarketWatch",
-"pub": "2026-12-05T12:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories"
 },
 {
 "title": "Kryptowährungen: Binance startet Millionenprogramm zum Schutz vor KI-Risiken",
@@ -239,13 +449,6 @@
 "pub": "2026-12-04T14:16:00Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/steuern-warum-das-altersvorsorgedepot-im-todesfall-zur-steuerfalle-werden-kann/100267569.html"
-},
-{
-"title": "Wirecard: Urteil im Wirecard-Prozess für Mitte Januar angekündigt",
-"source": "Handelsblatt",
-"pub": "2026-12-04T14:10:01Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/wirecard-urteil-im-wirecard-prozess-fuer-mitte-januar-angekuendigt/100274748.html"
 },
 {
 "title": "„You Can See Everything“: Was fasziniert die Menschen an der Betrügerin Holmes?",
@@ -1093,13 +1296,6 @@
 "pub": "2026-12-02T07:03:17Z",
 "region": "us",
 "url": "https://www.coindesk.com/markets/2026/12/02/binance-serves-north-korean-hackers-a-court-order-via-23-444-tiny-bitcoin-payments"
-},
-{
-"title": "Börse am 2. Dezember: Sieben Punkte, die für Anleger heute wichtig sind",
-"source": "Handelsblatt",
-"pub": "2026-12-02T05:28:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-und-boerse-aktuell-sieben-punkte-die-fuer-anleger-heute-wichtig-sind/100002161.html"
 },
 {
 "title": "Hedge funds have dumped their bitcoin shorts and it's not necessarily bullish",
