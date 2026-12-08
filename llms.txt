@@ -2,7 +2,7 @@
 
 > RINEWS (Rague Nasdaq Early Warning System) es un indicador cuantitativo que calcula cada día, tras el cierre de Nueva York, qué parte del capital conviene tener invertida en el Nasdaq-100, entre el 30 % y el 125 %. Información general, no asesoramiento.
 
-Datos clave (validación fuera de muestra 2011-01-03 a 2026-11-23): rentabilidad anual 17,5 % frente a 17,4 % de QQQ; caída máxima -26,5 % frente a -36,7 %; Sharpe 0,88 frente a 0,80. Señal vigente (cierre del 2026-12-04): exposición 48 %, índice 19/100.
+Datos clave (validación fuera de muestra 2011-01-03 a 2026-11-23): rentabilidad anual 17,5 % frente a 17,4 % de QQQ; caída máxima -26,5 % frente a -36,7 %; Sharpe 0,88 frente a 0,80. Señal vigente (cierre del 2026-12-07): exposición 48 %, índice 19/100.
 
 ## Páginas
 
