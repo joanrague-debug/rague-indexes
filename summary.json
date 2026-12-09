@@ -1,62 +1,62 @@
 {
  "current": {
-  "t": "2026-12-07 16:00:00-05:00",
-  "ndx": 26454.1796875,
+  "t": "2026-12-08 16:00:00-05:00",
+  "ndx": 26691.380859375,
   "exposure": 0.4809,
   "exposure_prev": 0.4809,
-  "exposure_target": 0.4395755416566856,
+  "exposure_target": 0.44699213473472343,
   "score": 19.042105263157897,
-  "rv20": 0.4226279857800433,
-  "base": 0.47322942807694235,
-  "rr": 1.158981350091038,
-  "adj": 0.9288846288426827,
+  "rv20": 0.4047160773393461,
+  "base": 0.49417359773504654,
+  "rr": 1.2222479413681364,
+  "adj": 0.9045245168568887,
   "regime": [
-   2.55514120993469e-58,
-   2.974726494101628e-23,
+   2.1744805802944742e-53,
+   2.483039498149506e-19,
    1.0
   ],
-  "vxn": 30.329999923706055,
-  "qqq": 644.1599731445312,
-  "eurusd": 1.0813149213790894,
+  "vxn": 32.439998626708984,
+  "qqq": 649.72998046875,
+  "eurusd": 1.0821573734283447,
   "tone": null,
   "nfci": -0.407,
-  "move": 90.43000030517578,
+  "move": 94.25,
   "h": {
    "1": {
-    "up": 0.5458394963079056,
-    "co": 0.5234625405355745,
-    "dd2": 0.20919946808822726,
-    "dd3": 0.025680515974382086,
+    "up": 0.5402973892695598,
+    "co": 0.5063758483961438,
+    "dd2": 0.22283473055515202,
+    "dd3": 0.03006347812100471,
     "dd5": 0.0,
-    "q10": -0.024624718601451077,
-    "q50": 0.0012381833582263378,
-    "q90": 0.021626575544593334,
-    "r": -0.0003589422267396003,
-    "rv": 0.20162640511989594
+    "q10": -0.027271679438430577,
+    "q50": 0.0004318232669913143,
+    "q90": 0.0206626311075721,
+    "r": -0.0019286376191303134,
+    "rv": 0.22352828085422516
    },
    "3": {
-    "up": 0.5817357994880965,
-    "co": 0.5482591696438238,
-    "dd2": 0.42848488691941067,
-    "dd3": 0.2200310183507646,
-    "dd5": 0.01973882615174089,
-    "q10": -0.03725314584510763,
-    "q50": -0.0007435708262141846,
-    "q90": 0.03248176203305194,
-    "r": -0.0021249025594443083,
-    "rv": 0.19796115159988403
+    "up": 0.5649207261839952,
+    "co": 0.53016088310765,
+    "dd2": 0.42091100257924147,
+    "dd3": 0.22573219612800519,
+    "dd5": 0.022216428868324846,
+    "q10": -0.04347764316309436,
+    "q50": -0.0042325368554338464,
+    "q90": 0.030868541098367577,
+    "r": -0.0060131666250526905,
+    "rv": 0.21804697811603546
    },
    "5": {
-    "up": 0.5173509347500083,
-    "co": 0.5329092786185755,
-    "dd2": 0.5366581711656119,
-    "dd3": 0.31047583934250733,
-    "dd5": 0.0536917888552596,
-    "q10": -0.048394430802103296,
-    "q50": 0.0012512002191955019,
-    "q90": 0.04726751347013572,
-    "r": -0.004107159096747637,
-    "rv": 0.2433946281671524
+    "up": 0.508797330841598,
+    "co": 0.5252765608783756,
+    "dd2": 0.5406310896165373,
+    "dd3": 0.3208810685707111,
+    "dd5": 0.05601867215496428,
+    "q10": -0.05542896584589834,
+    "q50": -0.003370367645431402,
+    "q90": 0.04228291506051136,
+    "r": -0.0092656584456563,
+    "rv": 0.2628255784511566
    }
   }
  },
@@ -1908,7 +1908,7 @@
    "Claude"
   ]
  ],
- "updated_utc": "2026-12-08T08:04:57+00:00",
+ "updated_utc": "2026-12-09T07:15:18+00:00",
  "live": [
   {
    "timestamp_decision": "2026-11-25 16:00:00-05:00",
@@ -2053,36 +2053,54 @@
    "model_version": 1.4,
    "news_in_models": false,
    "data_status": "{\"yahoo\": \"ok (2026-12-07) \u00b7 35 s\", \"fred\": \"ok (API) \u00b7 3 s\", \"gdelt\": \"error: GDELT devolvi\u00f3 un mensaje en lugar de datos (l\u00edmite de peticiones) \u00b7 70 s\", \"bce\": \"ok \u00b7 128 s\", \"yahoo_eu\": \"ok (sin datos: ^V2TX,V2TX.DE,^SX7E) \u00b7 67 s\", \"gdelt_eu\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22euro%20stoxx%22%20OR%20eurozone%20OR%20%22euro%20zone%22%20OR%20ECB%20OR%20%22european%20stocks%22%20OR%20DAX%20OR%20%22CAC%2040%22%20OR%20Lagarde%29%20sourcelang%3Aenglish&format=csv&mode=timelinevolraw&timespan=3months \u00b7 133 s\", \"gdelt_eu_paises\": \"ok (sin datos: NL (HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?quer),FR,GM,SP,IT) \u00b7 81 s\", \"gdelt_us_macro\": \"error: GDELT devolvi\u00f3 un mensaje en lugar de datos \u00b7 60 s\", \"alphavantage\": \"ok (QQQ: diferencia m\u00e1x. con Yahoo 0.00 %; SPY: diferencia m\u00e1x. con Yahoo 0.00 %) \u00b7 31 s\", \"visitas\": \"ok (135 visitas acumuladas) \u00b7 2 s\", \"titulares\": \"ok (39 nuevos, 278 en total; fallan CoinDesk: HTTP 429 en https://www.coindesk.com/arc/outboundfeeds/rss/) \u00b7 16 s\"}"
+  },
+  {
+   "timestamp_decision": "2026-12-08 16:00:00-05:00",
+   "logged_utc": "2026-12-09T07:15:18+00:00",
+   "ndx_close": 26691.38,
+   "exposure_target": 0.447,
+   "exposure": 0.4809,
+   "rague_index": 19.0,
+   "rr": 1.2222,
+   "p_dd3_1": 0.0301,
+   "p_dd3_3": 0.2257,
+   "p_dd3_5": 0.3209,
+   "p_up_1": 0.5403,
+   "p_up_3": 0.5649,
+   "p_up_5": 0.5088,
+   "model_version": 1.4,
+   "news_in_models": false,
+   "data_status": "{\"yahoo\": \"ok (2026-12-08) \u00b7 31 s\", \"fred\": \"ok (API) \u00b7 4 s\", \"gdelt\": \"ok \u00b7 43 s\", \"bce\": \"ok \u00b7 268 s\", \"yahoo_eu\": \"ok (sin datos: ^V2TX,V2TX.DE,^SX7E) \u00b7 68 s\", \"gdelt_eu\": \"ok \u00b7 48 s\", \"gdelt_eu_paises\": \"ok (sin datos: NL (HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?quer),FR,GM,SP,IT) \u00b7 83 s\", \"gdelt_us_macro\": \"error: presupuesto de tiempo de GDELT agotado \u00b7 0 s\", \"alphavantage\": \"ok (QQQ: diferencia m\u00e1x. con Yahoo 0.00 %; SPY: diferencia m\u00e1x. con Yahoo 0.00 %) \u00b7 30 s\", \"visitas\": \"ok (139 visitas acumuladas) \u00b7 1 s\", \"titulares\": \"ok (28 nuevos, 300 en total; fallan CoinDesk: HTTP 429 en https://www.coindesk.com/arc/outboundfeeds/rss/) \u00b7 16 s\"}"
   }
  ],
  "etf_prices": {
   "1x": {
    "ticker": "SXRV.DE",
    "name": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
-   "date": "2026-12-04",
-   "close": 1433.6
+   "date": "2026-12-08",
+   "close": 1400.6
   },
   "2x": {
    "ticker": "L8I7.DE",
    "name": "Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc",
-   "date": "2026-12-04",
-   "close": 8.243
+   "date": "2026-12-08",
+   "close": 7.878
   }
  },
  "risews": {
-  "timestamp_decision": "2026-12-07 16:00:00-05:00",
-  "logged_utc": "2026-12-08T08:07:50+00:00",
-  "spx_close": 7222.54,
-  "exposure_target": 0.5299,
-  "exposure": 0.4564,
-  "risews_index": 16.5,
-  "rr": 0.4766,
+  "timestamp_decision": "2026-12-08 16:00:00-05:00",
+  "logged_utc": "2026-12-09T07:17:28+00:00",
+  "spx_close": 7257.08,
+  "exposure_target": 0.5577,
+  "exposure": 0.5577,
+  "risews_index": 27.1,
+  "rr": 0.5242,
   "p_dd3_1": 0.0,
-  "p_dd3_3": 0.0666,
-  "p_dd3_5": 0.1167,
+  "p_dd3_3": 0.0698,
+  "p_dd3_5": 0.134,
   "model_version": "risews-2",
   "exposure_prev": 0.4564,
-  "sessions_logged": 7,
+  "sessions_logged": 8,
   "first_logged": "2026-11-27 16:00:00-05:00"
  }
 }
