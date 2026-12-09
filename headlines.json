@@ -1,7 +1,147 @@
 {
 "updated": "2026-12-09",
-"updated_utc": "2026-12-09T12:55:56+00:00",
+"updated_utc": "2026-12-09T17:31:53+00:00",
 "items": [
+{
+"title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+"source": "BCE",
+"pub": "2026-12-09T17:30:00Z",
+"region": "eu",
+"url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html"
+},
+{
+"title": "Planning to pay off debt and save more in 2027? Why Wednesday’s Fed decision is critical for your financial resolutions.",
+"source": "MarketWatch",
+"pub": "2026-12-09T17:24:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/planning-to-pay-off-debt-and-save-more-in-2027-why-wednesdays-fed-decision-is-critical-for-your-financial-resolutions-76e94eb6?mod=mw_rss_topstories"
+},
+{
+"title": "Oracle’s stock sentiment is ‘near max negative.’ But that could be a good thing for the bulls, analysts say.",
+"source": "MarketWatch",
+"pub": "2026-12-09T17:23:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/oracles-stock-sentiment-is-near-max-negative-but-that-could-be-a-good-thing-for-the-bulls-analysts-say-678659eb?mod=mw_rss_topstories"
+},
+{
+"title": "Märkte Insight: Die flaue Performance von SpaceX und Anthropic muss kein schlechtes Zeichen sein",
+"source": "Handelsblatt",
+"pub": "2026-12-09T17:02:23Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/maerkte-insight-die-performance-von-spacex-und-anthropic-ist-kein-grund-zur-sorge/100276046.html"
+},
+{
+"title": "These inflation numbers will be key to the Fed’s interest-rate hikes in 2027. Here’s what to know.",
+"source": "MarketWatch",
+"pub": "2026-12-09T16:58:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/these-inflation-numbers-will-be-key-to-the-feds-interest-rate-hikes-in-2027-heres-what-to-know-4b21761c?mod=mw_rss_topstories"
+},
+{
+"title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
+"source": "MarketWatch",
+"pub": "2026-12-09T16:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-68-retired-and-live-on-98-000-a-year-would-a-400-000-lump-sum-settlement-kill-me-in-taxes-8bda4876?mod=mw_rss_topstories"
+},
+{
+"title": "AI agents are now communicating with each other in a language humans don’t understand, Microsoft executive warns",
+"source": "MarketWatch",
+"pub": "2026-12-09T16:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/ai-is-veering-off-course-microsoft-executive-says-why-this-warning-is-different-8a48f829?mod=mw_rss_topstories"
+},
+{
+"title": "Geldanlage: Dieser Fehler kann bei Kapitalverlusten teuer werden",
+"source": "Handelsblatt",
+"pub": "2026-12-09T16:21:49Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/geldanlage-dieser-fehler-kann-bei-kapitalverlusten-teuer-werden/100273836.html"
+},
+{
+"title": "The affordability crisis is barreling down on retirees. Here’s what might help.",
+"source": "MarketWatch",
+"pub": "2026-12-09T15:59:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/the-affordability-crisis-is-barreling-down-on-retirees-heres-what-might-help-2e0c0dc7?mod=mw_rss_topstories"
+},
+{
+"title": "Verius-Fonds: Immobilienanlagen der Kassenärzte waren laut NRW-Regierung rechtswidrig",
+"source": "Handelsblatt",
+"pub": "2026-12-09T15:54:50Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-anlagen-der-kassenaerzte-waren-laut-nrw-regierung-rechtswidrig/100276138.html"
+},
+{
+"title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
+"source": "MarketWatch",
+"pub": "2026-12-09T15:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-55-inherited-an-850-000-ira-and-owe-300-000-on-my-house-at-5-5-should-i-pay-off-my-mortgage-d7673123?mod=mw_rss_topstories"
+},
+{
+"title": "My brother stole $550,000 from our dying mother in hospital — right in front of me. Don’t let this happen to you.",
+"source": "MarketWatch",
+"pub": "2026-12-09T15:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/my-brother-stole-550-000-from-my-mother-when-she-was-dying-in-her-hospital-bed-dont-let-this-happen-to-you-27d4b304?mod=mw_rss_topstories"
+},
+{
+"title": "Dax aktuell: Dax schließt im Plus – und kratzt an 26.000-Punkte-Marke",
+"source": "Handelsblatt",
+"pub": "2026-12-09T14:56:26Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-im-plus-und-kratzt-an-26.000-punkte-marke/100276239.html"
+},
+{
+"title": "I want to rage quit my job and live off my 401(k). Is this a bad idea at age 30?",
+"source": "MarketWatch",
+"pub": "2026-12-09T14:56:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/i-want-to-rage-quit-my-job-and-live-off-my-401-k-is-this-a-bad-idea-8ee3b4c8?mod=mw_rss_topstories"
+},
+{
+"title": "Wall Street: US-Börsen sind kaum bewegt – Für Nvidia endet später eine wichtige Frist",
+"source": "Handelsblatt",
+"pub": "2026-12-09T14:53:06Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-kaum-bewegt-fuer-nvidia-endet-eine-wichtige-frist/100276328.html"
+},
+{
+"title": "This biotech’s stock is rallying as rival delays clinical-trial results for liver-disease drug",
+"source": "MarketWatch",
+"pub": "2026-12-09T14:51:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/this-biotechs-stock-is-rallying-as-rival-delays-clinical-trial-results-for-liver-disease-drug-28c7cf2c?mod=mw_rss_topstories"
+},
+{
+"title": "Deep Read: Ein Start-up aus der Pfalz wird zur Bewährungsprobe der deutschen Rohstoffpolitik",
+"source": "Handelsblatt",
+"pub": "2026-12-09T14:23:18Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/vulcan-energy-bewaehrungsprobe-fuer-die-deutsche-rohstoffpolitik/100270647.html"
+},
+{
+"title": "FIRE: „Wer finanziell unabhängig wird, gerät oft in eine Existenzkrise“",
+"source": "Handelsblatt",
+"pub": "2026-12-09T13:58:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/vorsorge/fruehe-rente-wer-frugal-lebt-und-bewusst-konsumiert-kauft-sich-freiheit/100149007.html"
+},
+{
+"title": "EZB: 3000 Euro – Lagarde bestätigt Obergrenze für digitalen Euro",
+"source": "Handelsblatt",
+"pub": "2026-12-09T13:17:47Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-3000-euro-lagarde-bestaetigt-obergrenze-fuer-digitalen-euro/100276408.html"
+},
+{
+"title": "Joachim Nagel: Inflationsgipfel im Euro-Raum könnte im Frühjahr erreicht sein",
+"source": "Handelsblatt",
+"pub": "2026-12-09T12:48:47Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/joachim-nagel-inflationsgipfel-im-euro-raum-koennte-im-fruehjahr-erreicht-sein/100276386.html"
+},
 {
 "title": "Microsoft runs 1 million AI agents against 200,000 employees. Its security chief says frontier AI labs won’t win the cybersecurity battle.",
 "source": "MarketWatch",
@@ -59,25 +199,11 @@
 "url": "https://www.marketwatch.com/story/cybersecurity-stocks-are-having-a-banner-year-heres-why-michael-burry-is-betting-against-two-of-the-biggest-winners-92d5b7df?mod=mw_rss_topstories"
 },
 {
-"title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
-"source": "MarketWatch",
-"pub": "2026-12-09T11:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-55-inherited-an-850-000-ira-and-owe-300-000-on-my-house-at-5-5-should-i-pay-off-my-mortgage-d7673123?mod=mw_rss_topstories"
-},
-{
 "title": "Nvidia’s delayed 10-Q is due today. Here’s what’s at stake.",
 "source": "MarketWatch",
 "pub": "2026-12-09T11:00:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/nvidias-delayed-10-q-is-due-today-heres-whats-at-stake-25bea323?mod=mw_rss_topstories"
-},
-{
-"title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
-"source": "MarketWatch",
-"pub": "2026-12-09T10:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-68-retired-and-live-on-98-000-a-year-would-a-400-000-lump-sum-settlement-kill-me-in-taxes-8bda4876?mod=mw_rss_topstories"
 },
 {
 "title": "Vertraulicher Call: Versicherungs-Start-up Wefox sucht neue Mehrheitseigner – erste Offerten liegen vor",
@@ -183,13 +309,6 @@
 "pub": "2026-12-09T01:03:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/lululemon-has-gotten-off-to-a-tough-start-this-holiday-season-3b2fee56?mod=mw_rss_topstories"
-},
-{
-"title": "My brother stole $550,000 from our dying mother in hospital — right in front of me. Don’t let this happen to you.",
-"source": "MarketWatch",
-"pub": "2026-12-09T00:31:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/my-brother-stole-550-000-from-my-mother-when-she-was-dying-in-her-hospital-bed-dont-let-this-happen-to-you-27d4b304?mod=mw_rss_topstories"
 },
 {
 "title": "Tesla’s stock could fall another 26% now that a SpaceX merger is off the table, analyst says",
@@ -1982,125 +2101,6 @@
 "pub": "2026-11-26T10:18:10Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/immobilien/gewerbeimmobilien-bueromieten-steigen-in-guten-lagen-ladenmieten-sinken/100272962.html"
-},
-{
-"title": "Geld. Leben. Looman.: Auch ein abgezahltes Eigenheim kann im Alter zur Last werden",
-"source": "Handelsblatt",
-"pub": "2026-11-26T10:04:41Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/immobilien-wann-das-abbezahlte-eigenheim-im-alter-zur-last-wird/100272467.html"
-},
-{
-"title": "Banken: DKB-Chef nennt erstmals Details zum neuen Altersvorsorgedepot und kritisiert Neobroker",
-"source": "Handelsblatt",
-"pub": "2026-11-26T09:52:30Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/geldanlage-dkb-chef-kritisiert-grosse-wette-beim-altersvorsorgedepot/100272510.html"
-},
-{
-"title": "Steuern: Wie Sie Ihre Erbschaft anzeigen müssen und wann Strafen drohen",
-"source": "Handelsblatt",
-"pub": "2026-11-26T08:25:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/steuern-recht/recht/finanzamt-welche-zehn-fehler-sie-als-erbe-vermeiden-sollten/100233322.html"
-},
-{
-"title": "Geld: Der Millionenerbe, der die Millionen nicht will",
-"source": "Handelsblatt",
-"pub": "2026-11-26T07:12:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/steuern-recht/erbe-es-war-so-ein-gefuehl-gerechtigkeitsempfinden/100204748.html"
-},
-{
-"title": "Nikkei, Kospi, Topix: Asiens Börsen stabilisieren sich – KI- und Chipaktien steigen teilweise stark",
-"source": "Handelsblatt",
-"pub": "2026-11-26T04:02:05Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-kospi-topix-asiens-boersen-stabilisieren-sich-ki-und-chipaktien-steigen-teilweise-stark/100272835.html"
-},
-{
-"title": "Dax aktuell: Dax schließt im Plus – Tech-Aktien erholen sich",
-"source": "Handelsblatt",
-"pub": "2026-11-26",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-deutlich-im-plus-tech-aktien-erholen-sich/100272884.html"
-},
-{
-"title": "Geldpolitik: Niederlande ziehen zurück – Personalpaket für EZB-Spitze steht",
-"source": "Handelsblatt",
-"pub": "2026-11-26",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-pablo-hernandez-de-cos-wird-neuer-chef-der-euro-notenbank/100272970.html"
-},
-{
-"title": "Futures point to Black Friday gains on Wall Street as global markets welcome U.S. resilience",
-"source": "MarketWatch",
-"pub": "2026-11-26",
-"region": "us",
-"url": "https://www.marketwatch.com/story/futures-point-to-black-friday-gains-for-wall-street-as-global-markets-welcome-u-s-resilience-ad6bcef2?mod=mw_rss_topstories"
-},
-{
-"title": "Unicredit: Orcel will Aufsichtsratschef der Commerzbank werden und Vorstände rasch austauschen",
-"source": "Handelsblatt",
-"pub": "2026-11-26",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/unicredit-orcel-will-aufsichtsratschef-der-commerzbank-werden/100272891.html"
-},
-{
-"title": "Bill to lock up U.S. government bitcoin for 20 years advances to full House",
-"source": "CoinDesk",
-"pub": "2026-11-26",
-"region": "us",
-"url": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house"
-},
-{
-"title": "Spain gives anti-laundering unit power to freeze crypto accounts without a judge",
-"source": "CoinDesk",
-"pub": "2026-11-26",
-"region": "eu",
-"url": "https://www.coindesk.com/business/2026/11/26/spain-gives-anti-laundering-unit-power-to-freeze-crypto-accounts-without-a-judge"
-},
-{
-"title": "Bitcoin's dormant supply rises, a behavior seen during previous bear-market bottoming phases",
-"source": "CoinDesk",
-"pub": "2026-11-26",
-"region": "us",
-"url": "https://www.coindesk.com/markets/2026/11/26/bitcoin-s-dormant-supply-rises-a-behavior-seen-during-previous-bear-market-bottoming-phases"
-},
-{
-"title": "Nvidia shipment freeze and U.S. chip curbs put AI stocks under pressure",
-"source": "CoinDesk",
-"pub": "2026-11-26",
-"region": "us",
-"url": "https://www.coindesk.com/markets/2026/11/26/nvidia-shipment-freeze-and-u-s-chip-curbs-put-ai-stocks-under-pressure"
-},
-{
-"title": "Bitcoin ETFs are bleeding cash and the Fed is unlikely to help",
-"source": "CoinDesk",
-"pub": "2026-11-26",
-"region": "us",
-"url": "https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help"
-},
-{
-"title": "Beige Book: US-Wirtschaft wächst laut Notenbank-Bericht leicht bis moderat",
-"source": "Handelsblatt",
-"pub": "2026-11-25T20:24:20Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/konjunktur-us-wirtschaft-waechst-laut-notenbank-bericht-leicht-bis-moderat/100272820.html"
-},
-{
-"title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-"source": "Reserva Federal",
-"pub": "2026-11-25T20:00:00Z",
-"region": "us",
-"url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm"
-},
-{
-"title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-"source": "Reserva Federal",
-"pub": "2026-11-25T20:00:00Z",
-"region": "us",
-"url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm"
 }
 ]
 }
