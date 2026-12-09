@@ -1,13 +1,118 @@
 {
 "updated": "2026-12-09",
-"updated_utc": "2026-12-09T07:13:20+00:00",
+"updated_utc": "2026-12-09T12:55:56+00:00",
 "items": [
 {
-"title": "Wall Street: US-Börsen schließen im Plus – Tesla-Aktie verliert aber weiter",
+"title": "Microsoft runs 1 million AI agents against 200,000 employees. Its security chief says frontier AI labs won’t win the cybersecurity battle.",
+"source": "MarketWatch",
+"pub": "2026-12-09T12:42:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/microsoft-runs-1-million-ai-agents-against-200-000-employees-its-security-chief-says-frontier-ai-labs-wont-win-the-cybersecurity-battle-026aaa4e?mod=mw_rss_topstories"
+},
+{
+"title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
+"source": "MarketWatch",
+"pub": "2026-12-09T12:28:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/aside-from-tech-u-s-stocks-are-actually-holding-up-this-quarter-a54b7bf5?mod=mw_rss_topstories"
+},
+{
+"title": "Why the Dow and S&P 500 are on ‘death cross’ watch on Fed decision day",
+"source": "MarketWatch",
+"pub": "2026-12-09T12:27:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/why-the-dow-and-s-p-500-are-on-death-cross-watch-on-fed-decision-day-8b8a921e?mod=mw_rss_topstories"
+},
+{
+"title": "Pablo Hernández de Cos: Investoren fordern designierten EZB-Chef heraus: Zinsen erhöhen oder Ruf ruinieren",
 "source": "Handelsblatt",
-"pub": "2026-12-09T11:50:00Z",
+"pub": "2026-12-09T12:21:28Z",
 "region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-schliessen-im-plus-tesla-aktie-verliert-aber-weiter/100276054.html"
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-investoren-erwarten-vom-neuen-praesidenten-noch-hoehere-zinsen/100274336.html"
+},
+{
+"title": "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
+"source": "MarketWatch",
+"pub": "2026-12-09T12:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories"
+},
+{
+"title": "Steuern: Verfassungsgericht kippt beschränkte Verrechnung von Aktienverlusten",
+"source": "Handelsblatt",
+"pub": "2026-12-09T12:07:09Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/steuern-verfassungsgericht-kippt-beschraenkte-verrechnung-von-aktienverlusten/100275574.html"
+},
+{
+"title": "Versicherung: Zusätzliche Absicherung für das Alter: Die besten privaten Pflegetagegeld-Versicherungen",
+"source": "Handelsblatt",
+"pub": "2026-12-09T11:42:32Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/ranking-2026-die-besten-privaten-pflegetagegeld-versicherungen/100244626.html"
+},
+{
+"title": "Cybersecurity stocks are having a banner year. Here’s why Michael Burry is betting against two of the biggest winners.",
+"source": "MarketWatch",
+"pub": "2026-12-09T11:24:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/cybersecurity-stocks-are-having-a-banner-year-heres-why-michael-burry-is-betting-against-two-of-the-biggest-winners-92d5b7df?mod=mw_rss_topstories"
+},
+{
+"title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
+"source": "MarketWatch",
+"pub": "2026-12-09T11:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-55-inherited-an-850-000-ira-and-owe-300-000-on-my-house-at-5-5-should-i-pay-off-my-mortgage-d7673123?mod=mw_rss_topstories"
+},
+{
+"title": "Nvidia’s delayed 10-Q is due today. Here’s what’s at stake.",
+"source": "MarketWatch",
+"pub": "2026-12-09T11:00:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/nvidias-delayed-10-q-is-due-today-heres-whats-at-stake-25bea323?mod=mw_rss_topstories"
+},
+{
+"title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
+"source": "MarketWatch",
+"pub": "2026-12-09T10:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-68-retired-and-live-on-98-000-a-year-would-a-400-000-lump-sum-settlement-kill-me-in-taxes-8bda4876?mod=mw_rss_topstories"
+},
+{
+"title": "Vertraulicher Call: Versicherungs-Start-up Wefox sucht neue Mehrheitseigner – erste Offerten liegen vor",
+"source": "Handelsblatt",
+"pub": "2026-12-09T10:07:04Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-wefox-sucht-neue-mehrheitseigner-erste-offerten-liegen-vor/100275775.html"
+},
+{
+"title": "Kristen Wiig sells striking Pasadena home at a loss for $4.6 million",
+"source": "MarketWatch",
+"pub": "2026-12-09T10:00:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/kristen-wiig-sells-striking-pasadena-home-at-a-loss-for-4-6-million-2cbba5d5?mod=mw_rss_topstories"
+},
+{
+"title": "Trump reportedly emailed Fed board members — but there’s still one line he hasn’t crossed",
+"source": "MarketWatch",
+"pub": "2026-12-09T09:19:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/trump-reportedly-emailed-fed-board-members-but-theres-still-one-line-he-hasnt-crossed-62ad23ab?mod=mw_rss_topstories"
+},
+{
+"title": "Dax aktuell: Tech-Werte bewegen sich gegensätzlich – Dax nah an 26.000 Punkten",
+"source": "Handelsblatt",
+"pub": "2026-12-09T08:25:42Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-tech-werte-bewegen-sich-gegensaetzlich-dax-nah-an-26.000-punkten/100276239.html"
+},
+{
+"title": "Privatbank: Oddo BHF kauft Beratung und baut Investmentbanking aus",
+"source": "Handelsblatt",
+"pub": "2026-12-09T08:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/privatbank-oddo-bhf-kauft-beratung-und-baut-investmentbanking-weiter-aus/100274177.html"
 },
 {
 "title": "Immobilien: Überraschender Deal: McMakler kauft Homeday und will 2027 wachsen",
@@ -94,6 +199,13 @@
 "url": "https://www.marketwatch.com/story/teslas-stock-could-fall-another-26-now-that-a-spacex-merger-is-off-the-table-analyst-says-537bf982?mod=mw_rss_topstories"
 },
 {
+"title": "Wall Street: US-Börsen schließen im Plus – Tesla-Aktie verliert aber weiter",
+"source": "Handelsblatt",
+"pub": "2026-12-08T22:30:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-schliessen-im-plus-tesla-aktie-verliert-aber-weiter/100276054.html"
+},
+{
 "title": "Micron is gearing up for a historic stock-buyback push, ‘but nobody believes it,’ analyst says",
 "source": "MarketWatch",
 "pub": "2026-12-08T22:26:00Z",
@@ -115,13 +227,6 @@
 "url": "https://www.marketwatch.com/story/doj-charges-chinese-executive-working-on-megaspeeds-behalf-of-diverting-nvidia-chips-with-two-others-also-accused-1608f700?mod=mw_rss_topstories"
 },
 {
-"title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
-"source": "MarketWatch",
-"pub": "2026-12-08T22:16:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/aside-from-tech-u-s-stocks-are-actually-holding-up-this-quarter-a54b7bf5?mod=mw_rss_topstories"
-},
-{
 "title": "Fed likely to forge ahead with rate hikes despite warnings from Wall Street",
 "source": "MarketWatch",
 "pub": "2026-12-08T18:44:00Z",
@@ -136,13 +241,6 @@
 "url": "https://www.marketwatch.com/story/the-right-and-wrong-reasons-to-buy-value-stocks-in-2027-bef14cc0?mod=mw_rss_topstories"
 },
 {
-"title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
-"source": "MarketWatch",
-"pub": "2026-12-08T18:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-55-inherited-an-850-000-ira-and-owe-300-000-on-my-house-at-5-5-should-i-pay-off-my-mortgage-d7673123?mod=mw_rss_topstories"
-},
-{
 "title": "This alternative S&P 500 approach has beaten the market as the tech sector has struggled",
 "source": "MarketWatch",
 "pub": "2026-12-08T18:29:00Z",
@@ -155,13 +253,6 @@
 "pub": "2026-12-08T17:54:14Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-finden-neuen-halt-tesla-aktie-aber-verliert-weiter/100276054.html"
-},
-{
-"title": "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
-"source": "MarketWatch",
-"pub": "2026-12-08T17:46:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/my-husbands-family-cut-us-out-of-his-grandmothers-will-and-ghosted-us-were-we-cheated-38aebdf7?mod=mw_rss_topstories"
 },
 {
 "title": "Deep Read: Wie der mächtigste Banker der Schweiz seinen letzten Milliarden-Poker verlor",
@@ -253,13 +344,6 @@
 "pub": "2026-12-08T14:53:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/i-used-to-avoid-returning-things-these-3-tips-helped-me-get-135-back-this-fall-3593c578?mod=mw_rss_topstories"
-},
-{
-"title": "Steuern: Verfassungsgericht kippt beschränkte Verrechnung von Aktienverlusten",
-"source": "Handelsblatt",
-"pub": "2026-12-08T14:16:30Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/steuern-verfassungsgericht-kippt-beschraenkte-verrechnung-von-aktienverlusten/100275574.html"
 },
 {
 "title": "IBM’s stock is sitting in the sweet spot of Washington’s cybersecurity overhaul, analysts say",
@@ -2017,90 +2101,6 @@
 "pub": "2026-11-25T20:00:00Z",
 "region": "us",
 "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm"
-},
-{
-"title": "Börsen: Die Furcht vor einem KI-Crash will nicht weichen: Was kann die Angst der Anleger jetzt stoppen?",
-"source": "Handelsblatt",
-"pub": "2026-11-25T19:01:06Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/boersen-die-angst-vor-einem-ki-crash-haelt-an/100272767.html"
-},
-{
-"title": "Genossenschaftsbanken: Genossenschaftsbanken bündeln Marketing in neuer Firma Coorelity",
-"source": "Handelsblatt",
-"pub": "2026-11-25T17:36:27Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/banken-volksbanken-buendeln-drei-firmen-in-neuer-marketinggesellschaft/100272734.html"
-},
-{
-"title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
-"source": "BCE",
-"pub": "2026-11-25T17:30:00Z",
-"region": "eu",
-"url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html"
-},
-{
-"title": "Prozessauftakt: Anklage erhebt schwere Vorwürfe gegen Jones-Day-Anwälte",
-"source": "Handelsblatt",
-"pub": "2026-11-25T17:24:08Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/prozessauftakt-anklage-erhebt-schwere-vorwuerfe-gegen-jones-day-anwaelte/100272503.html"
-},
-{
-"title": "Märkte Insight: Ist Anthropic nach dem Kursrutsch bereits entzaubert?",
-"source": "Handelsblatt",
-"pub": "2026-11-25T16:11:22Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/aktien-ist-anthropic-nach-dem-kursrutsch-bereits-entzaubert/100271552.html"
-},
-{
-"title": "Deep Read: Kupfer aus Deutschland? Warum der Bergbau vor einem Comeback stehen könnte",
-"source": "Handelsblatt",
-"pub": "2026-11-25T16:05:33Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kupferschiefer-kupfer-aus-deutschland-bergbau-koennte-vor-comeback-stehen/100255103.html"
-},
-{
-"title": "Wall Street: US-Börsen schließen uneinheitlich – Nvidia verliert",
-"source": "Handelsblatt",
-"pub": "2026-11-25T15:58:32Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-schliessen-uneinheitlich-nvidia-verliert/100272701.html"
-},
-{
-"title": "Geldanlage: Aktien, Anleihen, ETFs, Optionen: So klappt es mit dem Nebenverdienst ohne Arbeit",
-"source": "Handelsblatt",
-"pub": "2026-11-25T15:12:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/geldanlage-so-bauen-sie-schritt-fuer-schritt-ihr-passives-einkommen-auf/100188789.html"
-},
-{
-"title": "Geldanlage: Ist jetzt eine gute Zeit für Anleihen, Frau Gomez-Bravo?",
-"source": "Handelsblatt",
-"pub": "2026-11-25T14:49:32Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/anleihen/geldanlage-ist-jetzt-eine-gute-zeit-fuer-anleihen-frau-gomez-bravo/100270186.html"
-},
-{
-"title": "Geldanlage: Die häufigsten Fehler beim Sparen mit ETFs – und wie Sie sie vermeiden",
-"source": "Handelsblatt",
-"pub": "2026-11-25T14:12:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/fonds-etf/geldanlage-wie-diese-fehler-etf-sparern-jedes-jahr-viel-geld-kosten/100154021.html"
-},
-{
-"title": "US-Konjunktur: 3,8 Prozent: Inflationsmaß der Fed legt im Oktober weiter zu",
-"source": "Handelsblatt",
-"pub": "2026-11-25T13:41:32Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/us-konjunktur-inflationsmass-in-den-usa-steigt-weiter/100272700.html"
-},
-{
-"title": "Immobilien: Nach Einstieg bei LEG: Aroundtown-Chef hört überraschend zum Jahresende auf",
-"source": "Handelsblatt",
-"pub": "2026-11-25T12:38:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-aroundtown-bekommt-nach-leg-einstieg-neue-fuehrungsspitze/100272387.html"
 }
 ]
 }
