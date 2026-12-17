@@ -1,7 +1,119 @@
 {
 "updated": "2026-12-17",
-"updated_utc": "2026-12-17T10:46:34+00:00",
+"updated_utc": "2026-12-17T13:39:22+00:00",
 "items": [
+{
+"title": "Dax aktuell: Dax notiert über 25.000 Punkte – EZB hebt Leitzins",
+"source": "Handelsblatt",
+"pub": "2026-12-17T13:30:15Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-notiert-ueber-25.000-punkte-ezb-hebt-leitzins/100278491.html"
+},
+{
+"title": "Geldpolitik: EZB hebt Leitzins im Euro-Raum auf 2,75 Prozent an",
+"source": "Handelsblatt",
+"pub": "2026-12-17T13:29:02Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-leitzins-im-euro-raum-steigt-auf-275-prozent/100277855.html"
+},
+{
+"title": "Geldpolitik: Jetzt live: Dritte Zinserhöhung seit Juni – Das sagt EZB-Chefin Lagarde",
+"source": "Handelsblatt",
+"pub": "2026-12-17T13:28:55Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-jetzt-live-dritte-zinserhoehung-seit-juni-das-sagt-lagarde/100278642.html"
+},
+{
+"title": "Geldanlage: Vier bis acht Prozent Rendite und ein „Notfallkoffer“: So funktionieren die Strategien der Superreichen",
+"source": "Handelsblatt",
+"pub": "2026-12-17T13:24:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/vermoegen-das-koennen-privatanleger-beim-vermoegensschutz-von-reichen-lernen/100217036.html"
+},
+{
+"title": "Monetary policy decisions",
+"source": "BCE",
+"pub": "2026-12-17T13:15:00Z",
+"region": "eu",
+"url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+},
+{
+"title": "Why the E.U. just fined TikTok $2 billion for acting like a ‘slot machine’ — and ordered it to kill infinite scroll",
+"source": "MarketWatch",
+"pub": "2026-12-17T13:06:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/why-the-e-u-just-fined-tiktok-2-billion-for-acting-like-a-slot-machine-and-ordered-it-to-kill-infinite-scroll-a0166743?mod=mw_rss_topstories"
+},
+{
+"title": "Geld. Leben. Looman.: Die Basisrente ist ein übler Bumerang",
+"source": "Handelsblatt",
+"pub": "2026-12-17T12:30:27Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/geldanlage-warum-die-basisrente-ein-uebler-bumerang-ist/100278501.html"
+},
+{
+"title": "Steuern: Wie Sie Ihre Erbschaft anzeigen müssen und wann Strafen drohen",
+"source": "Handelsblatt",
+"pub": "2026-12-17T12:21:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/steuern-recht/recht/finanzamt-diese-fehler-bei-der-erbschaftsteuer-kosten-besonders-viel-geld/100233322.html"
+},
+{
+"title": "‘We were basically flying blind’ — Schwab customers bristle as popular Thinkorswim desktop platform hit with outage",
+"source": "MarketWatch",
+"pub": "2026-12-17T12:17:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-were-basically-flying-blind-schwab-customers-bristle-as-popular-thinkorswim-desktop-platform-hit-with-outage-ee7b726a?mod=mw_rss_topstories"
+},
+{
+"title": "Geldpolitik: Britische Notenbank scheut überraschend vor Zinserhöhung zurück",
+"source": "Handelsblatt",
+"pub": "2026-12-17T12:15:34Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-britische-notenbank-scheut-ueberraschend-vor-zinserhoehung-zurueck/100274356.html"
+},
+{
+"title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
+"source": "MarketWatch",
+"pub": "2026-12-17T12:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories"
+},
+{
+"title": "The two months that could shape Jensen Huang’s future at Nvidia. Here’s why Lutnick’s testimony matters.",
+"source": "MarketWatch",
+"pub": "2026-12-17T12:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/the-two-months-that-could-shape-jensen-huangs-future-at-nvidia-heres-why-lutnicks-testimony-matters-edbdfa92?mod=mw_rss_topstories"
+},
+{
+"title": "Immobilien: Wohnen statt beten: Wenn Kirchen zu Wohnraum werden",
+"source": "Handelsblatt",
+"pub": "2026-12-17T12:12:47Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-wohnen-statt-beten-wenn-kirchen-zu-wohnraum-werden/100271741.html"
+},
+{
+"title": "Moderna’s stock soars as cancer vaccine developed with Merck shows ‘encouraging’ results in bladder cancer",
+"source": "MarketWatch",
+"pub": "2026-12-17T12:11:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/modernas-stock-soars-25-as-cancer-vaccine-developde-with-merck-shows-encouraging-results-in-bladder-cancer-092db6b4?mod=mw_rss_topstories"
+},
+{
+"title": "Amazon’s CEO says AWS can become a $1 trillion business — if it can stomach a $220 billion bill first",
+"source": "MarketWatch",
+"pub": "2026-12-17T11:26:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/amazons-ceo-says-aws-can-become-a-1-trillion-business-if-it-can-stomach-a-220-billion-bill-first-5507d5e1?mod=mw_rss_topstories"
+},
+{
+"title": "Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+"source": "MarketWatch",
+"pub": "2026-12-17T11:26:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/bond-investors-arent-getting-paid-enough-for-deficit-risks-and-the-ai-debt-market-is-shaky-warns-the-founder-of-a-21-billion-hedge-fund-4b7120b9?mod=mw_rss_topstories"
+},
 {
 "title": "Dax aktuell: Dax notiert über 25.000-Punkte – Warten auf EZB-Zinsentscheid",
 "source": "Handelsblatt",
@@ -78,20 +190,6 @@
 "pub": "2026-12-17T01:16:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/my-wife-and-i-bought-a-beach-house-in-orange-county-15-years-ago-heres-why-i-regret-it-71f6c4c1?mod=mw_rss_topstories"
-},
-{
-"title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
-"source": "MarketWatch",
-"pub": "2026-12-17T01:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories"
-},
-{
-"title": "‘We were basically flying blind’ — Schwab customers bristle as popular Thinkorswim desktop platform hit with outage",
-"source": "MarketWatch",
-"pub": "2026-12-16T23:27:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/we-were-basically-flying-blind-schwab-customers-bristle-as-popular-thinkorswim-desktop-platform-hit-with-outage-ee7b726a?mod=mw_rss_topstories"
 },
 {
 "title": "Salesforce’s stock could trail its rivals as AI worries turn into financial reality, analyst warns",
@@ -2003,104 +2101,6 @@
 "pub": "2026-12-08T18:44:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/fed-likely-to-forge-ahead-with-rate-hikes-despite-warnings-from-wall-street-b21eb808?mod=mw_rss_topstories"
-},
-{
-"title": "The right — and wrong — reasons to buy value stocks in 2027",
-"source": "MarketWatch",
-"pub": "2026-12-08T18:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/the-right-and-wrong-reasons-to-buy-value-stocks-in-2027-bef14cc0?mod=mw_rss_topstories"
-},
-{
-"title": "This alternative S&P 500 approach has beaten the market as the tech sector has struggled",
-"source": "MarketWatch",
-"pub": "2026-12-08T18:29:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/this-alternative-s-p-500-approach-has-beaten-the-market-as-the-tech-sector-has-struggled-1d937055?mod=mw_rss_topstories"
-},
-{
-"title": "Wall Street: US-Börsen finden neuen Halt – Tesla-Aktie aber verliert weiter an Wert",
-"source": "Handelsblatt",
-"pub": "2026-12-08T17:54:14Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-finden-neuen-halt-tesla-aktie-aber-verliert-weiter/100276054.html"
-},
-{
-"title": "Deep Read: Wie der mächtigste Banker der Schweiz seinen letzten Milliarden-Poker verlor",
-"source": "Handelsblatt",
-"pub": "2026-12-08T17:34:16Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/ubs-wie-der-maechtigste-banker-der-schweiz-seinen-letzten-milliarden-poker-verlor/100274345.html"
-},
-{
-"title": "Why the risks for a government shutdown this week are rising in Washington",
-"source": "MarketWatch",
-"pub": "2026-12-08T17:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/why-the-risks-for-a-government-shutdown-this-week-are-rising-in-washington-ba7a7864?mod=mw_rss_topstories"
-},
-{
-"title": "Charter’s stock is leading S&P 500 gainers, and Comcast’s isn’t far behind. Here’s why.",
-"source": "MarketWatch",
-"pub": "2026-12-08T17:19:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/charters-stock-is-leading-s-p-500-gainers-and-comcasts-isnt-far-behind-heres-why-0fd40629?mod=mw_rss_topstories"
-},
-{
-"title": "Banken: Größte deutsche Sparkasse besetzt den Spitzenposten neu",
-"source": "Handelsblatt",
-"pub": "2026-12-08T17:06:01Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/banken-groesste-deutsche-sparkasse-besetzt-den-spitzenposten-neu/100276091.html"
-},
-{
-"title": "Dax aktuell: Dax prallt an 26.000-Punkte-Marke ab und schließt im Minus – Industrie-Aktie verliert zweistellig",
-"source": "Handelsblatt",
-"pub": "2026-12-08T16:56:09Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-im-minus-thyssenkrupp-verliert-zweistellig/100275896.html"
-},
-{
-"title": "Börsenzeiten 2027: Wann öffnen die internationalen Börsen?",
-"source": "Handelsblatt",
-"pub": "2026-12-08T16:18:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/trends/boersenzeiten-2027-handel-an-der-boerse-diese-oeffnungszeiten-gelten-international-01/26996816.html"
-},
-{
-"title": "Märkte Insight: Der Bitcoin-Absturz ist unlogisch, richtet aber trotzdem Schaden an",
-"source": "Handelsblatt",
-"pub": "2026-12-08T16:06:57Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/maerkte-insight-bitcoin-absturz-ist-unlogisch-richtet-aber-trotzdem-schaden-an/100275556.html"
-},
-{
-"title": "Cyberangriffe: Finanzbranche unter Druck: Hacker greifen deutsche Fintechs und Konzerne an",
-"source": "Handelsblatt",
-"pub": "2026-12-08T15:48:53Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/fintech-branche-unter-druck-hacker-greifen-deutsche-fintechs-an/100275700.html"
-},
-{
-"title": "Watch out: That letter warning you’re about to lose Medicare coverage may not be a scam",
-"source": "MarketWatch",
-"pub": "2026-12-08T15:01:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/watch-out-that-letter-warning-youre-about-to-lose-medicare-coverage-may-not-be-a-scam-ddfad3f0?mod=mw_rss_topstories"
-},
-{
-"title": "A growing share of retirees say they saved far too little — and rising costs are hitting hard",
-"source": "MarketWatch",
-"pub": "2026-12-08T15:00:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/standard-of-living-drops-in-retirement-as-emergency-savings-lag-and-costs-climb-a45e37da?mod=mw_rss_topstories"
-},
-{
-"title": "I’m 70, on Social Security and working some, but it isn’t enough. What now?",
-"source": "MarketWatch",
-"pub": "2026-12-08T15:00:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-70-on-social-security-and-working-some-but-it-isnt-enough-what-now-e49c2074?mod=mw_rss_topstories"
 }
 ]
 }
