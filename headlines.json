@@ -1,13 +1,90 @@
 {
-"updated": "2026-12-16",
-"updated_utc": "2026-12-16T17:34:55+00:00",
+"updated": "2026-12-17",
+"updated_utc": "2026-12-17T02:55:06+00:00",
 "items": [
+{
+"title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+"source": "MarketWatch",
+"pub": "2026-12-17T01:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories"
+},
+{
+"title": "My wife and I bought a beach house in Orange County 15 years ago. Here’s why I regret it.",
+"source": "MarketWatch",
+"pub": "2026-12-17T01:16:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/my-wife-and-i-bought-a-beach-house-in-orange-county-15-years-ago-heres-why-i-regret-it-71f6c4c1?mod=mw_rss_topstories"
+},
+{
+"title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
+"source": "MarketWatch",
+"pub": "2026-12-17T01:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories"
+},
+{
+"title": "‘We were basically flying blind’ — Schwab customers bristle as popular Thinkorswim desktop platform hit with outage",
+"source": "MarketWatch",
+"pub": "2026-12-16T23:27:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-were-basically-flying-blind-schwab-customers-bristle-as-popular-thinkorswim-desktop-platform-hit-with-outage-ee7b726a?mod=mw_rss_topstories"
+},
+{
+"title": "Salesforce’s stock could trail its rivals as AI worries turn into financial reality, analyst warns",
+"source": "MarketWatch",
+"pub": "2026-12-16T22:48:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/salesforces-stock-could-trail-its-rivals-as-ai-worries-turn-into-financial-reality-analyst-warns-f7a1cb55?mod=mw_rss_topstories"
+},
 {
 "title": "Nvidia’s stock edges higher, but the company’s challenges are mounting",
 "source": "MarketWatch",
-"pub": "2026-12-16T17:16:00Z",
+"pub": "2026-12-16T22:46:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/nvidias-stock-rallies-but-the-companys-challenges-are-mounting-872c87f7?mod=mw_rss_topstories"
+},
+{
+"title": "EZB: Spanier Hernández de Cos wird neuer EZB-Präsident",
+"source": "Handelsblatt",
+"pub": "2026-12-16T22:20:30Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-spanier-hernandez-de-cos-wird-neuer-ezb-praesident/100278445.html"
+},
+{
+"title": "Micron’s earnings report is expected to show major growth — but Wall Street is jittery",
+"source": "MarketWatch",
+"pub": "2026-12-16T21:54:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/microns-earnings-report-is-expected-to-show-major-growth-but-wall-street-is-jittery-beea1707?mod=mw_rss_topstories"
+},
+{
+"title": "For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
+"source": "MarketWatch",
+"pub": "2026-12-16T21:41:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/for-the-first-time-since-1941-the-s-p-500-is-on-pace-to-book-losses-in-each-of-the-final-four-months-of-a-year-55e93c38?mod=mw_rss_topstories"
+},
+{
+"title": "These hardware stocks look like the safest bets in an ‘AI doomsday’ scenario, analyst says",
+"source": "MarketWatch",
+"pub": "2026-12-16T21:13:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/these-hardware-stocks-look-like-the-safest-bets-in-an-ai-doomsday-scenario-analyst-says-2f9760a1?mod=mw_rss_topstories"
+},
+{
+"title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
+"source": "MarketWatch",
+"pub": "2026-12-16T21:00:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-so-stressed-my-wife-wants-to-buy-a-450-000-home-but-we-have-three-children-and-only-80-000-in-cash-whos-right-1efa0ef6?mod=mw_rss_topstories"
+},
+{
+"title": "Staatsfonds-Managerin: Was würden Sie Anlegerinnen und Anlegern nun raten, Frau Mikus?",
+"source": "Handelsblatt",
+"pub": "2026-12-16T18:06:01Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/geldanlage-wann-platzt-die-ki-blase-frau-mikus/100274515.html"
 },
 {
 "title": "‘We’ll never run out of money’: My husband and I are retired with $3 million. Why do I feel guilty about our good fortune?",
@@ -17,18 +94,18 @@
 "url": "https://www.marketwatch.com/story/well-never-run-out-of-money-my-husband-and-i-are-retired-with-3-million-why-do-i-feel-guilty-about-our-success-80faf790?mod=mw_rss_topstories"
 },
 {
-"title": "‘We want to avoid costly mistakes’: My son will receive a $300,000 settlement. How does he protect it from the IRS?",
-"source": "MarketWatch",
-"pub": "2026-12-16T17:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories"
-},
-{
 "title": "US-Börsen: US-Börsen erholen sich – Apple-Deal lässt Micron-Aktien steigen",
 "source": "Handelsblatt",
 "pub": "2026-12-16T17:09:51Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-erholen-sich-apple-deal-laesst-micron-aktien-steigen/100278287.html"
+},
+{
+"title": "US-Börsen: US-Börsen schließen im Plus – Apple-Deal lässt Micron-Aktien steigen",
+"source": "Handelsblatt",
+"pub": "2026-12-16T17:09:51Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-schliessen-im-plus-apple-deal-laesst-micron-aktien-steigen/100278287.html"
 },
 {
 "title": "Micron’s stock pops as the company reveals an $8.5 billion chip deal with Apple",
@@ -38,18 +115,11 @@
 "url": "https://www.marketwatch.com/story/microns-stock-zooms-higher-as-the-company-reveals-an-8-5-billion-chip-deal-with-apple-1fe7bc7a?mod=mw_rss_topstories"
 },
 {
-"title": "Dax aktuell: Dax schließt erneut unter 25.000 Punkten",
+"title": "Dax aktuell: Dax schließt erneut unter 25.000 Punkten – Rüstungs-Aktie größter Verlierer",
 "source": "Handelsblatt",
 "pub": "2026-12-16T16:49:12Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-nach-schwachen-konjunkturdaten-im-minus/100278181.html"
-},
-{
-"title": "‘I cannot get my head around spending’: I retired at 45 with $5 million and no kids — yet I only splurge on business-class flights",
-"source": "MarketWatch",
-"pub": "2026-12-16T16:45:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories"
 },
 {
 "title": "Fed rate hikes may not quickly bring down inflation — and could damage the economy instead",
@@ -57,13 +127,6 @@
 "pub": "2026-12-16T16:42:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/fed-rate-hikes-may-not-quickly-bring-down-inflation-and-could-damage-the-economy-instead-6c5a892a?mod=mw_rss_topstories"
-},
-{
-"title": "Salesforce’s stock could trail its rivals as AI worries turn into financial reality, analyst warns",
-"source": "MarketWatch",
-"pub": "2026-12-16T16:41:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/salesforces-stock-could-trail-its-rivals-as-ai-worries-turn-into-financial-reality-analyst-warns-f7a1cb55?mod=mw_rss_topstories"
 },
 {
 "title": "Geldanlage: KI-Aktien sind out – welche fünf Titel stattdessen gerade bei Hedgefonds besonders beliebt sind",
@@ -94,7 +157,7 @@
 "url": "https://www.marketwatch.com/story/google-unveils-new-ai-cybersecurity-model-that-it-says-is-so-powerful-you-arent-allowed-to-use-it-614789e0?mod=mw_rss_topstories"
 },
 {
-"title": "Berliner Fintech: Kontist bekommt Probleme nach Cyberangriff nicht in den Griff – Kunden drohen mit Kündigung",
+"title": "Berliner Fintech: Kontist bekommt nach Cyberangriff Probleme nicht in den Griff – Kunden drohen mit Kündigung",
 "source": "Handelsblatt",
 "pub": "2026-12-16T15:43:13Z",
 "region": "eu",
@@ -225,13 +288,6 @@
 "pub": "2026-12-16T11:59:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/whats-a-smart-way-to-ask-for-more-severance-pay-im-scared-theyll-retract-the-offer-and-just-fire-me-eb252dc8?mod=mw_rss_topstories"
-},
-{
-"title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
-"source": "MarketWatch",
-"pub": "2026-12-16T11:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-so-stressed-my-wife-wants-to-buy-a-450-000-home-but-we-have-three-children-and-only-80-000-in-cash-whos-right-1efa0ef6?mod=mw_rss_topstories"
 },
 {
 "title": "The scandal that ‘shook Warren to his core’ — and why Buffett passed on Nvidia, according to longtime Berkshire insider Todd Combs",
@@ -729,13 +785,6 @@
 "pub": "2026-12-12T17:57:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/i-inherited-my-dads-roth-ira-five-years-ago-when-did-the-clock-start-for-me-to-empty-it-9147411a?mod=mw_rss_topstories"
-},
-{
-"title": "My wife and I bought a beach house in Orange County 15 years ago. Here’s why I regret it.",
-"source": "MarketWatch",
-"pub": "2026-12-12T17:45:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/my-wife-and-i-bought-a-beach-house-in-orange-county-15-years-ago-heres-why-i-regret-it-71f6c4c1?mod=mw_rss_topstories"
 },
 {
 "title": "Finfluencer Tyler Gardner shares the key to rebalancing your portfolio — and it takes as little as 60 seconds",
@@ -2052,55 +2101,6 @@
 "pub": "2026-12-08T10:04:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/the-real-reason-sister-sister-star-tamera-mowry-housley-is-building-her-dream-farm-in-napa-valley-d6544d5f?mod=mw_rss_topstories"
-},
-{
-"title": "Joe Jonas has sold his luxury condo in Brooklyn’s Olympia Dumbo tower for $6.5 million",
-"source": "MarketWatch",
-"pub": "2026-12-08T10:02:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/joe-jonas-has-sold-his-luxury-condo-in-brooklyns-olympia-dumbo-tower-for-6-5-million-a9275bd5?mod=mw_rss_topstories"
-},
-{
-"title": "Nvidia is scrambling to beat an SEC filing deadline. History says late filers see their stocks struggle.",
-"source": "MarketWatch",
-"pub": "2026-12-08T09:06:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/nvidia-is-scrambling-to-beat-an-sec-filing-deadline-history-says-late-filers-see-their-stocks-struggle-fe25f508?mod=mw_rss_topstories"
-},
-{
-"title": "Immobilien: Das bringt der Nachfolger des Wohn-Riesters",
-"source": "Handelsblatt",
-"pub": "2026-12-08T09:00:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/vorsorge/altersvorsorge-sparen/immobilien-wem-die-eigenheimrente-knapp-90.000-euro-vorteil-bringt/100274243.html"
-},
-{
-"title": "Vermögen: Bin ich schon reich oder nicht? Dieser Rechner liefert die Antwort",
-"source": "Handelsblatt",
-"pub": "2026-12-08T08:53:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/reichtum-wo-steht-ihr-eigenes-vermoegen-im-deutschland-vergleich/100149729.html"
-},
-{
-"title": "Dax aktuell: Dax legt leicht zu – aber erneut geben die USA den Takt vor",
-"source": "Handelsblatt",
-"pub": "2026-12-08T08:21:47Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-legt-leicht-zu-aber-erneut-geben-die-usa-den-takt-vor/100275896.html"
-},
-{
-"title": "Philip R. Lane: Interview with Le Monde",
-"source": "BCE",
-"pub": "2026-12-08T07:30:00Z",
-"region": "eu",
-"url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html"
-},
-{
-"title": "Nikkei, Topix, CSI 300: Asiens Börsen notieren uneinheitlich – KI-Sorgen bremsen",
-"source": "Handelsblatt",
-"pub": "2026-12-08T04:25:35Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-topix-csi-300-asiens-boersen-notieren-uneinheitlich-ki-sorgen-bremsen/100275832.html"
 }
 ]
 }
