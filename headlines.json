@@ -1,20 +1,83 @@
 {
 "updated": "2026-12-18",
-"updated_utc": "2026-12-18T06:45:33+00:00",
+"updated_utc": "2026-12-18T10:15:14+00:00",
 "items": [
+{
+"title": "Nike tests Wall Street’s patience with a turnaround that’s taking years to manifest",
+"source": "MarketWatch",
+"pub": "2026-12-18T10:14:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories"
+},
+{
+"title": "Leitzins: EZB-Prognose sieht 2027 noch eine weitere Zinserhöhung vor",
+"source": "Handelsblatt",
+"pub": "2026-12-18T09:37:27Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/leitzins-ezb-prognose-sieht-2027-noch-eine-weitere-zinserhoehung-vor/100278911.html"
+},
+{
+"title": "The ‘leading indicator of leading indicators’ is flashing warning signs for profit growth next year",
+"source": "MarketWatch",
+"pub": "2026-12-18T09:36:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/the-leading-indicator-of-leading-indicators-is-flashing-warning-signs-for-profit-growth-next-year-41e945a5?mod=mw_rss_topstories"
+},
+{
+"title": "Dax aktuell: Dax notiert leicht im Plus",
+"source": "Handelsblatt",
+"pub": "2026-12-18T09:14:14Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-oeffnet-unveraendert-bei-ueber-25.000-punkten/100278870.html"
+},
+{
+"title": "Nach EZB-Entscheidung: Maechler löst de Cos an der BIZ-Spitze ab",
+"source": "Handelsblatt",
+"pub": "2026-12-18T09:12:48Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/nach-ezb-entscheidung-maechler-loest-de-cos-an-der-biz-spitze-ab/100278903.html"
+},
+{
+"title": "Geldanlage: Aktien, Anleihen, ETFs, Optionen: So klappt es mit dem Nebenverdienst ohne Arbeit",
+"source": "Handelsblatt",
+"pub": "2026-12-18T09:12:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/geldanlage-wie-viel-vermoegen-sie-fuer-ein-passives-einkommen-benoetigen/100188789.html"
+},
+{
+"title": "Why Micron’s stock is dropping after earnings — and weighing down the broader AI trade",
+"source": "MarketWatch",
+"pub": "2026-12-18T09:07:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/why-microns-stock-is-dropping-after-earnings-and-weighing-down-the-broader-ai-trade-02995046?mod=mw_rss_topstories"
+},
+{
+"title": "ECB wage tracker at 2.7% in 2027",
+"source": "BCE",
+"pub": "2026-12-18T09:00:00Z",
+"region": "eu",
+"url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html"
+},
+{
+"title": "Geldpolitik: Bank of Japan hebt Leitzins auf höchsten Stand seit 1995",
+"source": "Handelsblatt",
+"pub": "2026-12-18T08:12:28Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-bank-of-japan-hebt-leitzins-auf-hoechsten-stand-seit-1995/100278810.html"
+},
+{
+"title": "Neobroker: Das steckt hinter Trade Republics Versicherungsoffensive",
+"source": "Handelsblatt",
+"pub": "2026-12-18T07:08:11Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/trade-republic-versicherung-wie-sicher-ist-die-beitragsgarantie/100278715.html"
+},
 {
 "title": "Goldhändler: Neuer Degussa-Chef Betz: „Mir sind keinerlei Verkaufsabsichten bekannt“",
 "source": "Handelsblatt",
 "pub": "2026-12-18T06:21:44Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/goldhaendler-degussa-mir-sind-keinerlei-verkaufsabsichten-bekannt-sagt-ceo-betz/100274891.html"
-},
-{
-"title": "Geldpolitik: Bank of Japan hebt Leitzins auf höchsten Stand seit 1995",
-"source": "Handelsblatt",
-"pub": "2026-12-18T06:10:40Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-bank-of-japan-hebt-leitzins-auf-hoechsten-stand-seit-1995/100278810.html"
 },
 {
 "title": "Märkte Asien: Asiens Börsen im Plus – Yen zieht nach BOJ-Zinserhöhung an",
@@ -43,13 +106,6 @@
 "pub": "2026-12-18T03:00:00Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/commerzbank-bettina-orlopp-ist-die-kaempferin-des-jahres/100275606.html"
-},
-{
-"title": "Nike tests Wall Street’s patience with a turnaround that’s taking years to manifest",
-"source": "MarketWatch",
-"pub": "2026-12-18T02:46:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories"
 },
 {
 "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
@@ -2045,62 +2101,6 @@
 "pub": "2026-12-09T15:54:50Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-anlagen-der-kassenaerzte-waren-laut-nrw-regierung-rechtswidrig/100276138.html"
-},
-{
-"title": "Dax aktuell: Dax schließt im Plus – und kratzt an 26.000-Punkte-Marke",
-"source": "Handelsblatt",
-"pub": "2026-12-09T14:56:26Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-schliesst-im-plus-und-kratzt-an-26.000-punkte-marke/100276239.html"
-},
-{
-"title": "Wall Street: US-Börsen sind kaum bewegt – Für Nvidia endet später eine wichtige Frist",
-"source": "Handelsblatt",
-"pub": "2026-12-09T14:53:06Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-kaum-bewegt-fuer-nvidia-endet-eine-wichtige-frist/100276328.html"
-},
-{
-"title": "This biotech’s stock is rallying as rival delays clinical-trial results for liver-disease drug",
-"source": "MarketWatch",
-"pub": "2026-12-09T14:51:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/this-biotechs-stock-is-rallying-as-rival-delays-clinical-trial-results-for-liver-disease-drug-28c7cf2c?mod=mw_rss_topstories"
-},
-{
-"title": "Deep Read: Ein Start-up aus der Pfalz wird zur Bewährungsprobe der deutschen Rohstoffpolitik",
-"source": "Handelsblatt",
-"pub": "2026-12-09T14:23:18Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/vulcan-energy-bewaehrungsprobe-fuer-die-deutsche-rohstoffpolitik/100270647.html"
-},
-{
-"title": "FIRE: „Wer finanziell unabhängig wird, gerät oft in eine Existenzkrise“",
-"source": "Handelsblatt",
-"pub": "2026-12-09T13:58:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/vorsorge/fruehe-rente-wer-frugal-lebt-und-bewusst-konsumiert-kauft-sich-freiheit/100149007.html"
-},
-{
-"title": "EZB: 3000 Euro – Lagarde bestätigt Obergrenze für digitalen Euro",
-"source": "Handelsblatt",
-"pub": "2026-12-09T13:17:47Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-3000-euro-lagarde-bestaetigt-obergrenze-fuer-digitalen-euro/100276408.html"
-},
-{
-"title": "Joachim Nagel: Inflationsgipfel im Euro-Raum könnte im Frühjahr erreicht sein",
-"source": "Handelsblatt",
-"pub": "2026-12-09T12:48:47Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/joachim-nagel-inflationsgipfel-im-euro-raum-koennte-im-fruehjahr-erreicht-sein/100276386.html"
-},
-{
-"title": "Microsoft runs 1 million AI agents against 200,000 employees. Its security chief says frontier AI labs won’t win the cybersecurity battle.",
-"source": "MarketWatch",
-"pub": "2026-12-09T12:42:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/microsoft-runs-1-million-ai-agents-against-200-000-employees-its-security-chief-says-frontier-ai-labs-wont-win-the-cybersecurity-battle-026aaa4e?mod=mw_rss_topstories"
 }
 ]
 }
