@@ -1,20 +1,62 @@
 {
 "updated": "2026-12-18",
-"updated_utc": "2026-12-18T01:51:40+00:00",
+"updated_utc": "2026-12-18T06:45:33+00:00",
 "items": [
+{
+"title": "Goldhändler: Neuer Degussa-Chef Betz: „Mir sind keinerlei Verkaufsabsichten bekannt“",
+"source": "Handelsblatt",
+"pub": "2026-12-18T06:21:44Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/goldhaendler-degussa-mir-sind-keinerlei-verkaufsabsichten-bekannt-sagt-ceo-betz/100274891.html"
+},
+{
+"title": "Geldpolitik: Bank of Japan hebt Leitzins auf höchsten Stand seit 1995",
+"source": "Handelsblatt",
+"pub": "2026-12-18T06:10:40Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/geldpolitik-bank-of-japan-hebt-leitzins-auf-hoechsten-stand-seit-1995/100278810.html"
+},
+{
+"title": "Märkte Asien: Asiens Börsen im Plus – Yen zieht nach BOJ-Zinserhöhung an",
+"source": "Handelsblatt",
+"pub": "2026-12-18T04:10:41Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/maerkte-asien-asiens-boersen-im-plus-yen-zieht-nach-boj-zinserhoehung-an/100278829.html"
+},
+{
+"title": "Immobilien: Was sich für Käufer, Eigentümer und Mieter 2027 ändert",
+"source": "Handelsblatt",
+"pub": "2026-12-18T03:01:52Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-was-sich-fuer-kaeufer-eigentuemer-und-mieter-2027-aendert/100270967.html"
+},
+{
+"title": "Märkte im Blick: Steht der große Jahresverlierer 2027 vor einem Comeback?",
+"source": "Handelsblatt",
+"pub": "2026-12-18T03:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/kolumnen/gold-steht-der-grosse-jahresverlierer-2027-vor-einem-comeback/100277909.html"
+},
+{
+"title": "Menschen des Jahres: „Machtspiele sind ihr ein Gräuel“ – Dennoch ist Bettina Orlopp die Kämpferin des Jahres",
+"source": "Handelsblatt",
+"pub": "2026-12-18T03:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/commerzbank-bettina-orlopp-ist-die-kaempferin-des-jahres/100275606.html"
+},
+{
+"title": "Nike tests Wall Street’s patience with a turnaround that’s taking years to manifest",
+"source": "MarketWatch",
+"pub": "2026-12-18T02:46:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories"
+},
 {
 "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
 "source": "MarketWatch",
 "pub": "2026-12-18T01:45:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories"
-},
-{
-"title": "Nike’s earnings test Wall Street’s patience with a turnaround that’s taking years to manifest",
-"source": "MarketWatch",
-"pub": "2026-12-18T01:08:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories"
 },
 {
 "title": "Micron’s days of blowout earnings forecasts may be in the past, and its stock is feeling the pressure",
@@ -2059,48 +2101,6 @@
 "pub": "2026-12-09T12:42:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/microsoft-runs-1-million-ai-agents-against-200-000-employees-its-security-chief-says-frontier-ai-labs-wont-win-the-cybersecurity-battle-026aaa4e?mod=mw_rss_topstories"
-},
-{
-"title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
-"source": "MarketWatch",
-"pub": "2026-12-09T12:28:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/aside-from-tech-u-s-stocks-are-actually-holding-up-this-quarter-a54b7bf5?mod=mw_rss_topstories"
-},
-{
-"title": "Why the Dow and S&P 500 are on ‘death cross’ watch on Fed decision day",
-"source": "MarketWatch",
-"pub": "2026-12-09T12:27:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/why-the-dow-and-s-p-500-are-on-death-cross-watch-on-fed-decision-day-8b8a921e?mod=mw_rss_topstories"
-},
-{
-"title": "Pablo Hernández de Cos: Investoren fordern designierten EZB-Chef heraus: Zinsen erhöhen oder Ruf ruinieren",
-"source": "Handelsblatt",
-"pub": "2026-12-09T12:21:28Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-investoren-erwarten-vom-neuen-praesidenten-noch-hoehere-zinsen/100274336.html"
-},
-{
-"title": "Steuern: Verfassungsgericht kippt beschränkte Verrechnung von Aktienverlusten",
-"source": "Handelsblatt",
-"pub": "2026-12-09T12:07:09Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/steuern-verfassungsgericht-kippt-beschraenkte-verrechnung-von-aktienverlusten/100275574.html"
-},
-{
-"title": "Versicherung: Zusätzliche Absicherung für das Alter: Die besten privaten Pflegetagegeld-Versicherungen",
-"source": "Handelsblatt",
-"pub": "2026-12-09T11:42:32Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/ranking-2026-die-besten-privaten-pflegetagegeld-versicherungen/100244626.html"
-},
-{
-"title": "Cybersecurity stocks are having a banner year. Here’s why Michael Burry is betting against two of the biggest winners.",
-"source": "MarketWatch",
-"pub": "2026-12-09T11:24:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/cybersecurity-stocks-are-having-a-banner-year-heres-why-michael-burry-is-betting-against-two-of-the-biggest-winners-92d5b7df?mod=mw_rss_topstories"
 }
 ]
 }
