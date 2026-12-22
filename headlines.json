@@ -1,7 +1,28 @@
 {
 "updated": "2026-12-22",
-"updated_utc": "2026-12-22T03:39:45+00:00",
+"updated_utc": "2026-12-22T07:44:56+00:00",
 "items": [
+{
+"title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+"source": "MarketWatch",
+"pub": "2026-12-22T05:35:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories"
+},
+{
+"title": "Börse am 22. Dezember: Dax vorbörslich stabil: Sieben Punkte, die für Anleger wichtig sind",
+"source": "Handelsblatt",
+"pub": "2026-12-22T05:03:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-und-boerse-aktuell-sieben-punkte-die-fuer-anleger-heute-wichtig-sind/100002161.html"
+},
+{
+"title": "Nikkei, Topix, Kospi: US-Chip-Restriktionen belasten asiatische Börsen – Auto-Werte stützen Nikkei",
+"source": "Handelsblatt",
+"pub": "2026-12-22T04:42:03Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-topix-kospi-us-chip-restriktionen-belasten-asiatische-boersen-auto-werte-stuetzen-nikkei/100279625.html"
+},
 {
 "title": "Investoren: Private Equity: Sekundärmarkt-Fonds boomen – doch Insider äußern Kritik",
 "source": "Handelsblatt",
@@ -22,13 +43,6 @@
 "pub": "2026-12-21T23:45:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/i-almost-blew-a-gasket-i-put-5-000-in-a-529-for-my-nephew-his-mother-then-adopted-a-1-000-dog-do-i-retaliate-c0cb96fb?mod=mw_rss_topstories"
-},
-{
-"title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
-"source": "MarketWatch",
-"pub": "2026-12-21T23:35:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories"
 },
 {
 "title": "SpaceX shares are landing in ‘Trump accounts.’ This is the best way to use that investment.",
@@ -2087,20 +2101,6 @@
 "pub": "2026-12-10T21:24:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/has-nvidia-reached-peak-negativity-wall-street-is-divided-as-10-q-lays-bare-the-mounting-risks-98d73d62?mod=mw_rss_topstories"
-},
-{
-"title": "Wall Street: Dow Jones schließt 3,1 Prozent niedriger",
-"source": "Handelsblatt",
-"pub": "2026-12-10T19:48:34Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-dow-jones-schliesst-31-prozent-niedriger/100276733.html"
-},
-{
-"title": "Wall Street: US-Börsen schließen nach Inflationsdaten und KI-Sorgen tief im Minus",
-"source": "Handelsblatt",
-"pub": "2026-12-10T19:48:34Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-dow-schliesst-nach-inflationsdaten-und-ki-sorgen-tief-im-minus/100276733.html"
 }
 ]
 }
