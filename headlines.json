@@ -1,13 +1,34 @@
 {
 "updated": "2026-12-23",
-"updated_utc": "2026-12-23T03:01:12+00:00",
+"updated_utc": "2026-12-23T07:26:49+00:00",
 "items": [
 {
-"title": "Genossenschaftsbank: VR Plus Altmark baut ihr Warengeschäft deutlich ab",
+"title": "Börse am 23. Dezember: Vier Punkte, die für Anleger heute wichtig sind",
+"source": "Handelsblatt",
+"pub": "2026-12-23T05:38:01Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-und-boerse-aktuell-vier-punkte-die-fuer-anleger-heute-wichtig-sind/100002161.html"
+},
+{
+"title": "Nikkei und Topix: Asiatische Börsen geben nach – US-Sanktionspläne setzen Tech-Werte unter Druck",
+"source": "Handelsblatt",
+"pub": "2026-12-23T04:35:49Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-und-topix-asiatische-boersen-geben-nach-us-sanktionsplaene-setzen-tech-werte-unter-druck/100279883.html"
+},
+{
+"title": "Genossenschaftsbank: Angeschlagene VR Plus Altmark baut ihr Warengeschäft deutlich ab",
 "source": "Handelsblatt",
 "pub": "2026-12-23T03:00:00Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/genossenschaftsbank-vr-plus-altmark-baut-ihr-warengeschaeft-deutlich-ab/100279588.html"
+},
+{
+"title": "Aktie im Blick: Das gibt es nur einmal – mehr als 1000 Prozent seit Ende 2023",
+"source": "Handelsblatt",
+"pub": "2026-12-23T03:00:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/aktie-im-blick-das-gibt-es-nur-einmal-mehr-als-1000-prozent-seit-ende-2023/100279418.html"
 },
 {
 "title": "Is it fair to ask a family member for a loan right before Christmas?",
@@ -85,6 +106,13 @@
 "pub": "2026-12-22T18:02:41Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/aktien-wir-erleben-gerade-einen-realitaetscheck/100276478.html"
+},
+{
+"title": "Interview: UBS-Strategin Sonja Laud zu KI und Börse: „Wir erleben gerade einen Realitätscheck“",
+"source": "Handelsblatt",
+"pub": "2026-12-22T18:02:41Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/ki-und-aktien-wir-erleben-gerade-einen-realitaetscheck/100276478.html"
 },
 {
 "title": "Dax aktuell: Dax setzt Gewinnserie fort – und schließt knapp unter 26.000 Punkten",
@@ -2073,34 +2101,6 @@
 "pub": "2026-12-11T16:08:00Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/geldanlage-neue-angst-um-den-kiboom-finanzierungssorgen-belasten-boersen/100276990.html"
-},
-{
-"title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-"source": "Reserva Federal",
-"pub": "2026-12-11T16:00:00Z",
-"region": "us",
-"url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm"
-},
-{
-"title": "Wall Street: Wall Street stabilisiert sich nach Ausverkauf – Gamestop-Aktie fällt zweistellig",
-"source": "Handelsblatt",
-"pub": "2026-12-11T15:50:59Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-stabilisiert-sich-nach-ausverkauf/100277033.html"
-},
-{
-"title": "Should I start tax-loss harvesting and sell my mutual funds by Dec. 31? My financial adviser says yes.",
-"source": "MarketWatch",
-"pub": "2026-12-11T15:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories"
-},
-{
-"title": "Björn Dahler: „Makler sollten ihre Angebote teilen und stärker zusammenarbeiten“",
-"source": "Handelsblatt",
-"pub": "2026-12-11T14:52:50Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/immobilien/bjoern-dahler-makler-sollten-ihre-angebote-teilen-und-staerker-zusammenarbeiten/100273216.html"
 }
 ]
 }
