@@ -1,7 +1,14 @@
 {
 "updated": "2026-12-24",
-"updated_utc": "2026-12-24T03:04:05+00:00",
+"updated_utc": "2026-12-24T07:37:07+00:00",
 "items": [
+{
+"title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+"source": "BCE",
+"pub": "2026-12-24T07:00:00Z",
+"region": "eu",
+"url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html"
+},
 {
 "title": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
 "source": "MarketWatch",
@@ -2094,13 +2101,6 @@
 "pub": "2026-12-12T22:30:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/im-68-and-giving-my-grandkids-money-when-they-turn-25-and-the-rest-when-i-die-heres-why-7b23e4a9?mod=mw_rss_topstories"
-},
-{
-"title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
-"source": "MarketWatch",
-"pub": "2026-12-12T19:50:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/the-iran-war-is-costing-american-families-2-340-each-the-feds-rate-hikes-could-make-things-worse-098c7a97?mod=mw_rss_topstories"
 }
 ]
 }
