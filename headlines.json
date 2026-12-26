@@ -1,16 +1,37 @@
 {
 "updated": "2026-12-26",
-"updated_utc": "2026-12-26T10:47:20+00:00",
+"updated_utc": "2026-12-26T13:37:59+00:00",
 "items": [
 {
-"title": "Versicherung: Zu knapp kalkuliert – Cyberversicherer müssen Preise erhöhen",
+"title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
+"source": "MarketWatch",
+"pub": "2026-12-26T13:01:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories"
+},
+{
+"title": "These two professors say the unlikely solutions to America’s affordability crisis may come from the world’s poorest countries",
+"source": "MarketWatch",
+"pub": "2026-12-26T12:35:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/these-two-professors-say-the-unlikely-solutions-to-americas-affordability-crisis-may-come-from-the-worlds-poorest-countries-effb44cb?mod=mw_rss_topstories"
+},
+{
+"title": "Euro: Gekommen, um zu bleiben – 25 Jahre Euro-Bargeld",
+"source": "Handelsblatt",
+"pub": "2026-12-26T10:56:58Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/geldpolitik/euro-gekommen-um-zu-bleiben-25-jahre-euro-bargeld/100280306.html"
+},
+{
+"title": "Versicherung: Wie die aktuelle Angriffswelle den Markt für Cyberversicherungen verändert",
 "source": "Handelsblatt",
 "pub": "2026-12-26T09:01:36Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-zu-knapp-kalkuliert-cyberversicherer-muessen-preise-erhoehen/100278511.html"
 },
 {
-"title": "Interview: Metzler-Chef Gerhard Wiesheu: „Wir brauchen noch härtere Rentenreformen“",
+"title": "Interview: Metzler-Chef: „Ich sehe keine dystopische Zukunft, in der die KI Arbeitsplätze in großem Stil zerstört“",
 "source": "Handelsblatt",
 "pub": "2026-12-26T08:01:34Z",
 "region": "eu",
@@ -386,13 +407,6 @@
 "pub": "2026-12-23T13:30:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/retailers-are-patenting-tech-that-could-use-your-data-to-set-in-store-prices-and-takes-it-further-online-de179efa?mod=mw_rss_topstories"
-},
-{
-"title": "These two professors say the unlikely solutions to America’s affordability crisis may come from the world’s poorest countries",
-"source": "MarketWatch",
-"pub": "2026-12-23T13:00:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/these-two-professors-say-the-unlikely-solutions-to-americas-affordability-crisis-may-come-from-the-worlds-poorest-countries-effb44cb?mod=mw_rss_topstories"
 },
 {
 "title": "Humana’s stock is surging thanks to Medicare Advantage. Here’s what could test it next year.",
@@ -2087,20 +2101,6 @@
 "pub": "2026-12-15T16:13:51Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/immobilienbank-aareal-bank-verliert-kurzfristig-ihren-chef-christian-ricken/100278068.html"
-},
-{
-"title": "US-Börsen: Wall Street erholt sich nach positiven KI-Zahlen",
-"source": "Handelsblatt",
-"pub": "2026-12-15T15:35:05Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-wall-street-erholt-sich-nach-positiven-ki-zahlen/100277990.html"
-},
-{
-"title": "Broadcom’s stock is this analyst’s top chip pick as Anthropic and OpenAI spend enormous amounts",
-"source": "MarketWatch",
-"pub": "2026-12-15T15:28:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/broadcoms-stock-is-this-analysts-top-chip-pick-as-anthropic-and-openai-spend-enormous-amounts-b2405818?mod=mw_rss_topstories"
 }
 ]
 }
