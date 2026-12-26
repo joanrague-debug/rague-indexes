@@ -1,20 +1,48 @@
 {
-"updated": "2026-12-25",
-"updated_utc": "2026-12-25T14:16:16+00:00",
+"updated": "2026-12-26",
+"updated_utc": "2026-12-26T02:45:00+00:00",
 "items": [
+{
+"title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+"source": "MarketWatch",
+"pub": "2026-12-25T20:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
+},
+{
+"title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
+"source": "MarketWatch",
+"pub": "2026-12-25T20:12:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories"
+},
+{
+"title": "I’m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of ‘How to Win Friends and Influence People’?",
+"source": "MarketWatch",
+"pub": "2026-12-25T19:15:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories"
+},
+{
+"title": "Is it fair to ask a family member for a loan right before Christmas?",
+"source": "MarketWatch",
+"pub": "2026-12-25T18:33:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories"
+},
+{
+"title": "Kupfer 2027: Erst Rekorde, dann Crash – was folgt 2027 für den Kupferpreis?",
+"source": "Handelsblatt",
+"pub": "2026-12-25T15:00:24Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kupfer-2027-erst-rekorde-dann-crash-was-folgt-2027-fuer-den-kupferpreis/100273679.html"
+},
 {
 "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
 "source": "MarketWatch",
 "pub": "2026-12-25T13:30:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories"
-},
-{
-"title": "I’m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of ‘How to Win Friends and Influence People’?",
-"source": "MarketWatch",
-"pub": "2026-12-25T12:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories"
 },
 {
 "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
@@ -108,13 +136,6 @@
 "url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-weihnachts-rally-an-der-wall-street-us-maerkte-schliessen-im-plus/100280145.html"
 },
 {
-"title": "Is it fair to ask a family member for a loan right before Christmas?",
-"source": "MarketWatch",
-"pub": "2026-12-24T13:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories"
-},
-{
 "title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
 "source": "MarketWatch",
 "pub": "2026-12-24T13:15:00Z",
@@ -148,13 +169,6 @@
 "pub": "2026-12-24T12:46:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/i-dont-want-to-exchange-holiday-gifts-with-my-friends-anymore-how-can-i-get-out-of-it-cf36030a?mod=mw_rss_topstories"
-},
-{
-"title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
-"source": "MarketWatch",
-"pub": "2026-12-24T12:15:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories"
 },
 {
 "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
@@ -260,13 +274,6 @@
 "pub": "2026-12-23T21:44:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027-5713d15e?mod=mw_rss_topstories"
-},
-{
-"title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-"source": "MarketWatch",
-"pub": "2026-12-23T21:30:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories"
 },
 {
 "title": "Cyberbedrohung: Finanzfirmen schränken vor Weihnachten ihre Digitaldienste ein",
@@ -2094,13 +2101,6 @@
 "pub": "2026-12-15T15:22:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/nvidia-reportedly-gives-amazon-extra-time-to-pay-billions-for-ai-chips-testing-the-ai-boom-0b94a813?mod=mw_rss_topstories"
-},
-{
-"title": "A new Social Security proposal would raise taxes — but also benefits for the ‘most vulnerable’",
-"source": "MarketWatch",
-"pub": "2026-12-15T15:14:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/a-new-social-security-proposal-would-raise-taxes-but-also-benefits-for-the-most-vulnerable-ce97e2b9?mod=mw_rss_topstories"
 }
 ]
 }
