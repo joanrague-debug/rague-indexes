@@ -1,7 +1,21 @@
 {
 "updated": "2026-12-26",
-"updated_utc": "2026-12-26T02:45:00+00:00",
+"updated_utc": "2026-12-26T10:47:20+00:00",
 "items": [
+{
+"title": "Versicherung: Zu knapp kalkuliert – Cyberversicherer müssen Preise erhöhen",
+"source": "Handelsblatt",
+"pub": "2026-12-26T09:01:36Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-zu-knapp-kalkuliert-cyberversicherer-muessen-preise-erhoehen/100278511.html"
+},
+{
+"title": "Interview: Metzler-Chef Gerhard Wiesheu: „Wir brauchen noch härtere Rentenreformen“",
+"source": "Handelsblatt",
+"pub": "2026-12-26T08:01:34Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/privatbank-metzler-chef-gerhard-wiesheu-ich-sehe-keine-apokalypse/100274007.html"
+},
 {
 "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
 "source": "MarketWatch",
@@ -2087,20 +2101,6 @@
 "pub": "2026-12-15T15:28:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/broadcoms-stock-is-this-analysts-top-chip-pick-as-anthropic-and-openai-spend-enormous-amounts-b2405818?mod=mw_rss_topstories"
-},
-{
-"title": "Why Oracle’s earnings beat could bring good news for the AI trade",
-"source": "MarketWatch",
-"pub": "2026-12-15T15:23:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/why-oracles-earnings-beat-could-bring-good-news-for-the-ai-trade-43988288?mod=mw_rss_topstories"
-},
-{
-"title": "Nvidia reportedly gives Amazon extra time to pay billions for chips — testing the AI boom",
-"source": "MarketWatch",
-"pub": "2026-12-15T15:22:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/nvidia-reportedly-gives-amazon-extra-time-to-pay-billions-for-ai-chips-testing-the-ai-boom-0b94a813?mod=mw_rss_topstories"
 }
 ]
 }
