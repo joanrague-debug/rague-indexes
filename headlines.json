@@ -1,7 +1,42 @@
 {
 "updated": "2026-12-29",
-"updated_utc": "2026-12-29T04:33:45+00:00",
+"updated_utc": "2026-12-29T08:29:46+00:00",
 "items": [
+{
+"title": "Altersvorsorge: Die Tücken des Altersvorsorgedepots im Erbfall",
+"source": "Handelsblatt",
+"pub": "2026-12-29T07:45:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/steuern-recht/steuern/vermoegen-das-sollten-erben-beim-neuen-altersvorsorgedepot-beachten/100267569.html"
+},
+{
+"title": "Immobilien: Zinsen rauf, Preise runter – das Eigenheim wird erschwinglicher",
+"source": "Handelsblatt",
+"pub": "2026-12-29T07:17:19Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-zinsen-rauf-preise-runter-das-eigenheim-wird-erschwinglicher/100279792.html"
+},
+{
+"title": "Börsenausblick: „Zeigt uns den Beweis“ – im neuen Jahr muss der KI-Boom an der Wall Street liefern",
+"source": "Handelsblatt",
+"pub": "2026-12-29T07:08:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/aktien-welche-chancen-und-risiken-erwarten-anleger-2027-an-den-us-boersen/100274495.html"
+},
+{
+"title": "Naturgefahren: Versicherer schätzen Schäden durch Unwetter auf 4,2 Milliarden Euro",
+"source": "Handelsblatt",
+"pub": "2026-12-29T06:12:53Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/naturgefahren-versicherer-schaetzen-schaeden-durch-unwetter-auf-42-milliarden-euro/100280775.html"
+},
+{
+"title": "We fear our 401(k) will run out — so why do we treat our paychecks as infinite?",
+"source": "MarketWatch",
+"pub": "2026-12-29T05:30:00Z",
+"region": "us",
+"url": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories"
+},
 {
 "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
 "source": "MarketWatch",
@@ -22,13 +57,6 @@
 "pub": "2026-12-29T03:00:00Z",
 "region": "eu",
 "url": "https://www.handelsblatt.com/finanzen/geldpolitik/boersen-wo-duerften-die-zinsen-2027-weiter-steigen-und-wo-nicht/100274415.html"
-},
-{
-"title": "We fear our 401(k) will run out — so why do we treat our paychecks as infinite?",
-"source": "MarketWatch",
-"pub": "2026-12-29T02:39:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories"
 },
 {
 "title": "The year’s most popular Moneyist letter came from a Walmart worker in his 70s",
@@ -2073,34 +2101,6 @@
 "pub": "2026-12-16T09:23:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/did-new-york-fed-president-john-williams-just-tip-the-central-banks-hand-goldman-sachs-thinks-so-865311a8?mod=mw_rss_topstories"
-},
-{
-"title": "Großbritannien: Britische Inflation bleibt überraschend stabil",
-"source": "Handelsblatt",
-"pub": "2026-12-16T09:12:31Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/grossbritannien-britische-inflation-bleibt-ueberraschend-stabil/100278199.html"
-},
-{
-"title": "Konjunktur: Deutsche Wirtschaft sinkt auf Viermonatstief",
-"source": "Handelsblatt",
-"pub": "2026-12-16T09:07:35Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/konjunktur-deutsche-wirtschaft-sinkt-auf-viermonatstief/100278221.html"
-},
-{
-"title": "Versicherung: Naturkatastrophen verursachen 90 Milliarden Dollar Schaden",
-"source": "Handelsblatt",
-"pub": "2026-12-16T09:02:05Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/versicherer/versicherung-naturkatastrophen-verursachen-90-milliarden-dollar-schaden/100277952.html"
-},
-{
-"title": "Geldanlage: Passives Einkommen mit Anleihen: Mit diesen ETFs bekommen Sie acht Mal im Jahr Zinsen",
-"source": "Handelsblatt",
-"pub": "2026-12-16T08:59:00Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/fonds-etf/etfs-wie-sie-mit-firmenanleihen-ein-zusatzeinkommen-erzielen/100229874.html"
 }
 ]
 }
