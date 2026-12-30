@@ -1,7 +1,35 @@
 {
 "updated": "2026-12-30",
-"updated_utc": "2026-12-30T03:07:21+00:00",
+"updated_utc": "2026-12-30T08:04:36+00:00",
 "items": [
+{
+"title": "Deep Read: So verändern 12.000 neue Millionäre San Francisco",
+"source": "Handelsblatt",
+"pub": "2026-12-30T07:48:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/immobilien/immobilien-so-veraendern-12.000-neue-ki-millionaere-san-francisco/100276908.html"
+},
+{
+"title": "Geldanlage: Wie Gutverdiener ihr Altersvorsorgedepot noch besser machen",
+"source": "Handelsblatt",
+"pub": "2026-12-30T06:42:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/vorsorge/versicherung/altersvorsorgedepot-wie-gutverdiener-am-besten-fuer-die-rente-vorsorgen-koennen/100256477.html"
+},
+{
+"title": "Aktien, Anleihen, Bitcoin: Die große Handelsblatt-Bilanz: Das wurde in diesem Jahr aus 100.000 Euro Startkapital",
+"source": "Handelsblatt",
+"pub": "2026-12-30T06:35:00Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/anlagestrategie/trends/geldanlage-was-wurde-2026-aus-100.000-euro-startkapital/100274066.html"
+},
+{
+"title": "Nikkei, Kospi, CSI 300: Asiens Börsen uneinheitlich – Sorgen über Cyberangriffe belasten Tech-Werte",
+"source": "Handelsblatt",
+"pub": "2026-12-30T04:22:23Z",
+"region": "eu",
+"url": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/nikkei-kospi-csi-300-asiens-boersen-uneinheitlich-sorgen-ueber-cyberangriffe-belasten-tech-werte/100280995.html"
+},
 {
 "title": "Geldanlage: Steigen die Renditen von Staatsanleihen 2027 weiter?",
 "source": "Handelsblatt",
@@ -2073,34 +2101,6 @@
 "pub": "2026-12-16T22:48:00Z",
 "region": "us",
 "url": "https://www.marketwatch.com/story/salesforces-stock-could-trail-its-rivals-as-ai-worries-turn-into-financial-reality-analyst-warns-f7a1cb55?mod=mw_rss_topstories"
-},
-{
-"title": "Nvidia’s stock edges higher, but the company’s challenges are mounting",
-"source": "MarketWatch",
-"pub": "2026-12-16T22:46:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/nvidias-stock-rallies-but-the-companys-challenges-are-mounting-872c87f7?mod=mw_rss_topstories"
-},
-{
-"title": "EZB: Spanier Hernández de Cos wird neuer EZB-Präsident",
-"source": "Handelsblatt",
-"pub": "2026-12-16T22:20:30Z",
-"region": "eu",
-"url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-spanier-hernandez-de-cos-wird-neuer-ezb-praesident/100278445.html"
-},
-{
-"title": "Micron’s earnings report is expected to show major growth — but Wall Street is jittery",
-"source": "MarketWatch",
-"pub": "2026-12-16T21:54:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/microns-earnings-report-is-expected-to-show-major-growth-but-wall-street-is-jittery-beea1707?mod=mw_rss_topstories"
-},
-{
-"title": "For the first time since 1941, the S&P 500 is on pace to book losses in each of the final four months of a year",
-"source": "MarketWatch",
-"pub": "2026-12-16T21:41:00Z",
-"region": "us",
-"url": "https://www.marketwatch.com/story/for-the-first-time-since-1941-the-s-p-500-is-on-pace-to-book-losses-in-each-of-the-final-four-months-of-a-year-55e93c38?mod=mw_rss_topstories"
 }
 ]
 }
