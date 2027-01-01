@@ -1,62 +1,62 @@
 {
  "current": {
-  "t": "2026-12-30 16:00:00-05:00",
-  "ndx": 27555.18359375,
+  "t": "2026-12-31 16:00:00-05:00",
+  "ndx": 27264.361328125,
   "exposure": 0.761,
   "exposure_prev": 0.761,
-  "exposure_target": 0.8401761811242575,
+  "exposure_target": 0.8343246461811371,
   "score": 48.526315789473685,
-  "rv20": 0.27375210719760246,
-  "base": 0.7305879835863109,
-  "rr": 0.6163079000327408,
+  "rv20": 0.2756720672855031,
+  "base": 0.7254996923314236,
+  "rr": 0.6544682258111315,
   "adj": 1.15,
   "regime": [
-   6.322054804211296e-14,
-   0.00024821801441084906,
-   0.999751781985526
+   5.956108062736473e-14,
+   0.00017058058321018442,
+   0.9998294194167302
   ],
-  "vxn": 21.709999084472656,
-  "qqq": 669.6300048828125,
-  "eurusd": 1.0675777196884155,
+  "vxn": 23.049999237060547,
+  "qqq": 662.52001953125,
+  "eurusd": 1.062925100326538,
   "tone": null,
   "nfci": -0.458,
-  "move": 89.13999938964844,
+  "move": 88.63999938964844,
   "h": {
    "1": {
-    "up": 0.5526920886142422,
-    "co": 0.5284138421872072,
-    "dd2": 0.10385571500045881,
-    "dd3": 0.011347080248455588,
+    "up": 0.5534418658242274,
+    "co": 0.5314371127165954,
+    "dd2": 0.11861593180788235,
+    "dd3": 0.011887228145364385,
     "dd5": 0.0,
-    "q10": -0.011030951688620826,
-    "q50": 0.0020865924764685256,
-    "q90": 0.01567764987654188,
-    "r": 0.0008219257579185069,
-    "rv": 0.11478269100189209
+    "q10": -0.012800129946003902,
+    "q50": 0.002572608059892377,
+    "q90": 0.017400231370562846,
+    "r": 0.0007747929194010794,
+    "rv": 0.14238320291042328
    },
    "3": {
-    "up": 0.5793480669073261,
-    "co": 0.5843994113284492,
-    "dd2": 0.298456572095429,
-    "dd3": 0.09985738338816522,
-    "dd5": 0.013090926267139629,
-    "q10": -0.021003268452145726,
-    "q50": 0.004775112354018529,
-    "q90": 0.024966661035246515,
-    "r": 0.0031764458399266005,
-    "rv": 0.11697997897863388
+    "up": 0.5858008084187869,
+    "co": 0.5829108994416806,
+    "dd2": 0.3134317786262944,
+    "dd3": 0.10951288151119205,
+    "dd5": 0.013016866037159394,
+    "q10": -0.023243612800485713,
+    "q50": 0.005501653128771142,
+    "q90": 0.02663241169621733,
+    "r": 0.0036236895248293877,
+    "rv": 0.1309346705675125
    },
    "5": {
-    "up": 0.626139561215053,
-    "co": 0.612970345905388,
-    "dd2": 0.3956299044436964,
-    "dd3": 0.20461349343682267,
-    "dd5": 0.04502191257648645,
-    "q10": -0.023899265841573165,
-    "q50": 0.006078176635702812,
-    "q90": 0.03343585682440289,
-    "r": 0.0048419455997645855,
-    "rv": 0.13755349814891815
+    "up": 0.6342020353964949,
+    "co": 0.6226417010673319,
+    "dd2": 0.4169990422959453,
+    "dd3": 0.21319325874489273,
+    "dd5": 0.04555690266240494,
+    "q10": -0.02544508206758542,
+    "q50": 0.007883709479448128,
+    "q90": 0.03688090389555229,
+    "r": 0.005617985501885414,
+    "rv": 0.15936388075351715
    }
   }
  },
@@ -1908,7 +1908,7 @@
    "Claude"
   ]
  ],
- "updated_utc": "2026-12-31T03:10:00+00:00",
+ "updated_utc": "2027-01-01T03:17:52+00:00",
  "live": [
   {
    "timestamp_decision": "2026-11-25 16:00:00-05:00",
@@ -2341,6 +2341,24 @@
    "model_version": 1.4,
    "news_in_models": false,
    "data_status": "{\"yahoo\": \"ok (2026-12-30) \u00b7 33 s\", \"fred\": \"ok (API) \u00b7 32 s\", \"gdelt\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28nasdaq%20OR%20%22nasdaq%20100%22%20OR%20%22tech%20stocks%22%20OR%20nvidia%20OR%20microsoft%20OR%20apple%20OR%20semiconductor%29%20sourcelang%3Aenglish&format=csv&timespan=3months&mode=timelinetone \u00b7 92 s\", \"bce\": \"ok \u00b7 28 s\", \"yahoo_eu\": \"ok (sin datos: ^V2TX,V2TX.DE,^SX7E) \u00b7 69 s\", \"gdelt_eu\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22euro%20stoxx%22%20OR%20eurozone%20OR%20%22euro%20zone%22%20OR%20ECB%20OR%20%22european%20stocks%22%20OR%20DAX%20OR%20%22CAC%2040%22%20OR%20Lagarde%29%20sourcelang%3Aenglish&format=csv&mode=timelinetone&timespan=3months \u00b7 89 s\", \"gdelt_eu_paises\": \"ok (sin datos: FR (HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?quer),GM,NL,SP,IT) \u00b7 91 s\", \"gdelt_us_macro\": \"ok \u00b7 34 s\", \"alphavantage\": \"ok (QQQ: diferencia m\u00e1x. con Yahoo 0.00 %; SPY: diferencia m\u00e1x. con Yahoo 0.00 %) \u00b7 30 s\", \"visitas\": \"ok (163 visitas acumuladas) \u00b7 1 s\", \"titulares\": \"ok (33 nuevos, 300 en total; fallan CoinDesk: HTTP 429 en https://www.coindesk.com/arc/outboundfeeds/rss/) \u00b7 16 s\"}"
+  },
+  {
+   "timestamp_decision": "2026-12-31 16:00:00-05:00",
+   "logged_utc": "2027-01-01T03:17:52+00:00",
+   "ndx_close": 27264.36,
+   "exposure_target": 0.8343,
+   "exposure": 0.761,
+   "rague_index": 48.5,
+   "rr": 0.6545,
+   "p_dd3_1": 0.0119,
+   "p_dd3_3": 0.1095,
+   "p_dd3_5": 0.2132,
+   "p_up_1": 0.5534,
+   "p_up_3": 0.5858,
+   "p_up_5": 0.6342,
+   "model_version": 1.4,
+   "news_in_models": false,
+   "data_status": "{\"yahoo\": \"ok (2026-12-31) \u00b7 28 s\", \"fred\": \"ok (API) \u00b7 5 s\", \"gdelt\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28nasdaq%20OR%20%22nasdaq%20100%22%20OR%20%22tech%20stocks%22%20OR%20nvidia%20OR%20microsoft%20OR%20apple%20OR%20semiconductor%29%20sourcelang%3Aenglish&format=csv&timespan=3months&mode=timelinetone \u00b7 82 s\", \"bce\": \"ok \u00b7 17 s\", \"yahoo_eu\": \"ok (sin datos: ^V2TX,V2TX.DE,^SX7E) \u00b7 66 s\", \"gdelt_eu\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22euro%20stoxx%22%20OR%20eurozone%20OR%20%22euro%20zone%22%20OR%20ECB%20OR%20%22european%20stocks%22%20OR%20DAX%20OR%20%22CAC%2040%22%20OR%20Lagarde%29%20sourcelang%3Aenglish&format=csv&mode=timelinetone&timespan=3months \u00b7 88 s\", \"gdelt_eu_paises\": \"ok (sin datos: NL (HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?quer),FR,GM,SP,IT) \u00b7 85 s\", \"gdelt_us_macro\": \"error: HTTP 429 en https://api.gdeltproject.org/api/v2/doc/doc?query=%28Fed%20OR%20%22Federal%20Reserve%22%20OR%20Powell%20OR%20inflation%20OR%20payrolls%20OR%20%22S%26P%20500%22%20OR%20recession%20OR%20%22Wall%20Street%22%29%20sourcecountry%3AUS&format=csv&mode=timelinetone&timespan=3months \u00b7 83 s\", \"alphavantage\": \"ok (QQQ: diferencia m\u00e1x. con Yahoo 0.00 %; SPY: diferencia m\u00e1x. con Yahoo 0.00 %) \u00b7 30 s\", \"visitas\": \"ok (163 visitas acumuladas) \u00b7 0 s\", \"titulares\": \"ok (33 nuevos, 300 en total; fallan CoinDesk: HTTP 429 en https://www.coindesk.com/arc/outboundfeeds/rss/) \u00b7 16 s\"}"
   }
  ],
  "etf_prices": {
@@ -2358,19 +2376,19 @@
   }
  },
  "risews": {
-  "timestamp_decision": "2026-12-30 16:00:00-05:00",
-  "logged_utc": "2026-12-31T03:12:09+00:00",
-  "spx_close": 7331.44,
-  "exposure_target": 0.7305,
+  "timestamp_decision": "2026-12-31 16:00:00-05:00",
+  "logged_utc": "2027-01-01T03:20:17+00:00",
+  "spx_close": 7265.61,
+  "exposure_target": 0.7229,
   "exposure": 0.7093,
   "risews_index": 43.1,
-  "rr": 0.1987,
+  "rr": 0.2201,
   "p_dd3_1": 0.0,
-  "p_dd3_3": 0.0238,
-  "p_dd3_5": 0.0555,
+  "p_dd3_3": 0.0274,
+  "p_dd3_5": 0.0598,
   "model_version": "risews-2",
   "exposure_prev": 0.7093,
-  "sessions_logged": 23,
+  "sessions_logged": 24,
   "first_logged": "2026-11-27 16:00:00-05:00"
  }
 }
